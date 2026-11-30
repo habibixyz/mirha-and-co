@@ -1096,7 +1096,7 @@ export default function AboutPage() {
         </section>
 
         {/* COLLABORATIONS / BRAND REGISTRATION */}
-        <section className="section rose" style={{ borderTop: "1px solid var(--rule)" }}>
+        <section id="collab" className="section rose" style={{ borderTop: "1px solid var(--rule)" }}>
           <div className="inner" style={{ maxWidth: "800px", margin: "0 auto", textAlign: "center" }}>
             <p className="eyebrow" style={{ justifyContent: "center" }}>Enterprise Partnerships</p>
             <h2 className="section-title">

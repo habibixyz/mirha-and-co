@@ -111,7 +111,7 @@ export default function PrivacyPage() {
  <div className="policy-page">
  <div className="policy-container">
  <header className="policy-header">
- <span className="last-updated">Last Updated: June 7, 2026</span>
+ <span className="last-updated">Last Updated: November 30, 2026</span>
  <h1>Privacy Policy</h1>
  </header>
 
@@ -146,7 +146,7 @@ export default function PrivacyPage() {
  We do not sell, rent, or lease your personal information. We only share data with trusted third-party services necessary for our Platform's operations:
  </p>
  <ul>
- <li><strong>Payment Processing</strong>: We do not store credit card numbers. All payment transactions are handled securely by PCI-compliant payment gateways, including <strong>Paddle</strong> and <strong>Razorpay</strong>.</li>
+ <li><strong>Payment Processing</strong>: We do not store credit card numbers. All payment transactions are handled securely by PCI-compliant payment gateways, including <strong>Dodo Payments</strong> and <strong>Razorpay</strong>.</li>
  <li><strong>Database and Hosting</strong>: Your account metadata and skin log records are securely hosted using cloud storage partners (such as Supabase).</li>
  </ul>
 

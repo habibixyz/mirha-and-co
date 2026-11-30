@@ -1202,23 +1202,43 @@ export async function submitLeadAction(email: string, type: string, data?: strin
  `;
  } else if (type === "collab") {
  const parsedData = data ? JSON.parse(data) : {};
- subject = "Product Submission Received — Mirha & Co. 🌸";
+ subject = "Brand Collaboration Request Received — Mirha & Co. 🌸";
  htmlContent = `
  <div style="font-family: 'DM Sans', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 20px; color: #161412;">
- <h2 style="font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: #161412; margin-bottom: 1rem; font-weight: normal;">We've received your brand submission!</h2>
+ <h2 style="font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: #161412; margin-bottom: 1rem; font-weight: normal;">We've received your brand collaboration inquiry!</h2>
  <p style="font-size: 1rem; line-height: 1.6;">Hi ${parsedData.contactName || "there"},</p>
- <p style="font-size: 1rem; line-height: 1.6;">Thank you for submitting <strong>${parsedData.brandName || "your brand"}</strong> for review on Mirha & Co.</p>
- <p style="font-size: 1rem; line-height: 1.6;">Our Curation Board audits all submissions based on active ingredient concentrations, clinical evidence, and climate suitability. We will be in touch within 5-7 business days if your products match our editorial parameters.</p>
+ <p style="font-size: 1rem; line-height: 1.6;">Thank you for reaching out about featuring <strong>${parsedData.brandName || "your brand"}</strong> on Mirha & Co.</p>
+ <p style="font-size: 1rem; line-height: 1.6;">Our team is reviewing your submission and will get back to you within 2-3 business days to discuss editorial placements, routine features, and campaign options.</p>
  <div style="background: #f6f4f2; border: 1px dashed #a27b5c; padding: 15px 20px; border-radius: 8px; margin: 20px 0; font-size: 0.9rem;">
  <strong>Submission Details:</strong><br/>
  • Brand: ${parsedData.brandName || "N/A"}<br/>
  • Product Link: ${parsedData.productUrl || "N/A"}<br/>
- • Key Actives: ${parsedData.actives || "N/A"}
+ • Key Actives / Notes: ${parsedData.actives || "N/A"}
  </div>
- <p style="font-size: 0.95rem; line-height: 1.6;">Please note: Mirha & Co. does not accept paid sponsorship for placements. Curation is entirely merit-based.</p>
- <p style="font-size: 0.9rem; color: #756b63; margin-top: 30px;">Best regards,<br/>The Mirha & Co. Curation Board</p>
+ <p style="font-size: 0.9rem; color: #756b63; margin-top: 30px;">Best regards,<br/>The Mirha & Co. Partnerships Team</p>
  </div>
  `;
+
+    // Send instant notification email to admin
+    try {
+      await resend.emails.send({
+        from: process.env.PASSWORD_RESET_FROM,
+        to: "tanizcoldz@gmail.com",
+        subject: `New Brand Collab Inquiry: ${parsedData.brandName || "Unknown Brand"}`,
+        html: `
+        <div style="font-family: sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 8px;">
+          <h2 style="color: #fc2779; margin-bottom: 16px;">New Brand Collaboration Submission</h2>
+          <p><strong>Brand:</strong> ${parsedData.brandName || "N/A"}</p>
+          <p><strong>Contact Name:</strong> ${parsedData.contactName || "N/A"}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Product URL:</strong> ${parsedData.productUrl || "N/A"}</p>
+          <p><strong>Key Actives / Notes:</strong> ${parsedData.actives || "N/A"}</p>
+        </div>
+        `
+      });
+    } catch (adminEmailError) {
+      console.error("Failed to send collab admin notification email:", adminEmailError);
+    }
   } else if (type === "b2b_api") {
     const parsedData = data ? JSON.parse(data) : {};
     subject = "B2B API Integration Request — Mirha & Co. 🌸";

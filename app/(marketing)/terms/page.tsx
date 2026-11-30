@@ -111,7 +111,7 @@ export default function TermsPage() {
  <div className="policy-page">
  <div className="policy-container">
  <header className="policy-header">
- <span className="last-updated">Last Updated: June 7, 2026</span>
+ <span className="last-updated">Last Updated: November 30, 2026</span>
  <h1>Terms of Service</h1>
  </header>
 
@@ -147,7 +147,7 @@ export default function TermsPage() {
  </p>
  <ul>
  <li><strong>Billing</strong>: Subscriptions are billed on a recurring monthly or annual basis, or as one-off transaction fees, depending on the plan chosen.</li>
- <li><strong>Payment Processors</strong>: We use secure third-party payment processors (such as Paddle and Razorpay) to handle transaction billing. By initiating a payment, you agree to comply with the terms of our billing partners.</li>
+ <li><strong>Payment Processors</strong>: We use secure third-party payment processors (such as Dodo Payments and Razorpay) to handle transaction billing. By initiating a payment, you agree to comply with the terms of our billing partners.</li>
  <li><strong>Auto-Renewal</strong>: Subscriptions will automatically renew at the end of each billing period unless cancelled through your dashboard subscription settings before the renewal date.</li>
  </ul>
 
@@ -171,9 +171,9 @@ export default function TermsPage() {
  To the fullest extent permitted by applicable law, in no event shall Mirha & Co. or its creators be liable for any direct, indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of the Platform or products purchased through affiliate links.
  </p>
 
- <h2>7. Affiliate Link Disclosure</h2>
+ <h2>7. Affiliate &amp; Brand Partnership Disclosure</h2>
  <p>
- Mirha & Co. contains links to external retail platforms (including Amazon India). Purchases made through these affiliate links earn us a referral commission at no additional cost to you. Product suggestions are provided based on ingredient compatibility logic and objective data analysis.
+ Mirha &amp; Co. is a participant in the Amazon Associates Program and contains affiliate links to external retail platforms (including Amazon India and Amazon US/global storefronts). Purchases made through these links earn us a referral commission at no additional cost to you. Product prices and availability displayed on the Platform are subject to change on the retailer&apos;s site. Where we feature brand collaborations or sponsored campaigns (submitted via our <code>/collab</code> form), such partnerships do not alter our educational disclosures.
  </p>
 
  <h2>8. Contact Us</h2>

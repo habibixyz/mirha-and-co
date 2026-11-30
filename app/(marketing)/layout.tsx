@@ -10,6 +10,7 @@ import { GlobalizationProvider } from "@/components/GlobalizationContext";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import SiteHeader from "@/components/SiteHeader";
 import NewsletterForm from "@/components/NewsletterForm";
+import FooterCollabForm from "@/components/FooterCollabForm";
 import BackToTop from "@/components/BackToTop";
 import dynamic from "next/dynamic";
 
@@ -339,6 +340,15 @@ export default async function RootLayout({
       Mirha &amp; Co.
     </a>
   </div>
+  <p style={{
+  fontSize: "0.72rem",
+  color: "rgba(255,255,255,0.38)",
+  lineHeight: 1.6,
+  maxWidth: "250px",
+  marginTop: "1rem",
+  }}>
+  Amazon Associates participant. We earn from qualifying purchases at no extra cost to you.
+  </p>
   </div>
 
  <div>
@@ -349,17 +359,13 @@ export default async function RootLayout({
  color: "rgba(255,255,255,0.4)",
  marginBottom: "1rem",
  }}>Company</p>
- <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+ <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
  <Link href="/about" className="footer-link">About Us</Link>
+ <Link href="/collab" className="footer-link" style={{ color: "#fc2779", fontWeight: 600 }}>Brand Collaborations</Link>
+ <Link href="/blog" className="footer-link">Our Blog</Link>
  <Link href="/pricing" className="footer-link">Pricing Plans</Link>
  <Link href="/b2b" className="footer-link">B2B SaaS API</Link>
- <Link href="/contact" className="footer-link" style={{ color: "#fc2779", fontWeight: 600 }}>Contact &amp; Support</Link>
- <Link href="/blog" className="footer-link">Our Blog</Link>
- <Link href="/tools/analysis" className="footer-link" style={{ color: "#fc2779", fontWeight: 600 }}>Free Skin Scan (1/Day)</Link>
- <Link href="/makeup" className="footer-link" style={{ color: "#fc2779", fontWeight: 600 }}>Clean Makeup Lab</Link>
- <Link href="/tools/ingredients" className="footer-link">Ingredient Checker</Link>
- <Link href="/tools/hard-water" className="footer-link">Hard Water Test</Link>
- <Link href="/tools/dupes" className="footer-link">Dupe Finder</Link>
+ <Link href="/contact" className="footer-link">Contact &amp; Support</Link>
  </div>
  </div>
 
@@ -370,35 +376,19 @@ export default async function RootLayout({
  textTransform: "uppercase",
  color: "rgba(255,255,255,0.4)",
  marginBottom: "1rem",
- }}>Topics</p>
- <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
- {["Beauty", "Skincare", "Hair", "Wellness", "Lifestyle", "Makeup"].map((t) => (
- <Link
- key={t}
- href={`/blog/category/${t.toLowerCase().replace(" ", "-")}`}
- className="footer-link"
- >{t}</Link>
- ))}
+ }}>Free Tools</p>
+ <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+ <Link href="/makeup" className="footer-link">Batch &amp; Makeup Lab</Link>
+ <Link href="/tools/analysis" className="footer-link">Free Skin Scan (1/Day)</Link>
+ <Link href="/tools/ingredients" className="footer-link">Ingredient Checker</Link>
+ <Link href="/tools/hard-water" className="footer-link">Hard Water Test</Link>
+ <Link href="/tools/dupes" className="footer-link">Dupe Finder</Link>
+ <Link href="/tools/routine" className="footer-link">Climate Routine Quiz</Link>
  </div>
  </div>
 
  <div className="footer-col-full">
- <p style={{
- fontSize: "0.65rem",
- letterSpacing: "0.2em",
- textTransform: "uppercase",
- color: "rgba(255,255,255,0.4)",
- marginBottom: "1rem",
- }}>Disclosure</p>
- <p style={{
- fontSize: "0.78rem",
- color: "rgba(255,255,255,0.4)",
- lineHeight: 1.7,
- }}>
- Mirha &amp; Co. is a participant in the Amazon Associates Program. We earn from
- qualifying purchases at no extra cost to you. We only recommend products we
- genuinely believe in.
- </p>
+ <FooterCollabForm />
  </div>
  </div>
 

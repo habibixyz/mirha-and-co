@@ -15,6 +15,147 @@ export interface HighIntentPost {
 
 export const HIGH_INTENT_POSTS: HighIntentPost[] = [
   {
+    slug: "indian-d2c-skincare-4-step-genz-reset",
+    title: "No 10-Step Nonsense: 4 Indian D2C Skincare Bottles That Actually Do What They Claim",
+    category: "SKINCARE",
+    excerpt: "Tired of influencers pushing 9 serums a week? Here are 4 Indian D2C staples under ₹600 each—from Minimalist, Dot & Key, Formularx, and Deconstruct—that actually earn shelf space.",
+    readTime: "5 min",
+    date: "November 2026",
+    thumbnail: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/d2c_genz_human_banner.jpg",
+    tags: ["indian d2c", "minimalist", "dot & key", "formularx", "deconstruct", "gen z skincare", "routine", "india"],
+    asins: [
+      "B09VLDY46B",
+      "B0FG2PQVK5",
+      "B0BNLHLGF9",
+      "B0B45RB1RV"
+    ],
+    sections: [
+      {
+        title: "Why Gen-Z Is Over 10-Step Routines",
+        body: [
+          "Indian skincare feeds used to feel exhausting: double cleanse, three toners, two acids, snail mucin, slugging, and somehow you still broke out by Friday.",
+          "The newer wave of Indian D2C brands flipped that script. You do not need a shelf full of glass bottles—you just need four things that actually work in Indian weather: a solid wash, a non-sticky hydrator, a barrier moisturizer, and an SPF you do not dread putting on.",
+          "Here are four genuinely good Indian D2C picks that cost **under ₹1,700 total** for the entire routine."
+        ]
+      },
+      {
+        title: "The 4-Bottle Cheat Sheet",
+        body: [
+          "| Step | Brand & Pick | Price | Why It Works |",
+          "| :--- | :--- | :--- | :--- |",
+          "| **1. Cleanse** | **Minimalist** 7% ALA + Glycolic Wash | ₹380 | Clears dullness without stripping |",
+          "| **2. Hydrate** | **Dot & Key** Watermelon Hyaluronic Serum | ₹400 | Water-light bounce, zero stickiness |",
+          "| **3. Repair** | **Formularx** Barrier Relief Moisturizer | ₹594 | Ceramide gel-cream that calms redness |",
+          "| **4. Protect** | **Deconstruct** Gel Sunscreen SPF 50 | ₹281 | Matte gel finish, zero white cast |"
+        ]
+      },
+      {
+        title: "1. Minimalist — The No-Drama Morning Reset",
+        body: [
+          "Most brightening face washes smell like synthetic orange candy and leave your skin feeling squeaky-dry. **Minimalist 7% ALA + Glycolic Brightening Face Wash** skips the fragrance and uses gentle exfoliating acids to lift dead skin and sweat.",
+          "**Skip if:** You already use strong leave-on exfoliating toners every single night. Otherwise, it is one of the cleanest ₹380 washes on the market."
+        ],
+        sectionAsins: ["B09VLDY46B"]
+      },
+      {
+        title: "2. Dot & Key — Hydration That Doesn't Melt in Humidity",
+        body: [
+          "Heavy hyaluronic serums can feel weirdly tacky in Mumbai or Chennai heat. **Dot & Key Watermelon Hyaluronic Serum** absorbs in seconds and gives that fresh, plump look under moisturizer or makeup without feeling like glue.",
+          "**Best for:** College days, AC offices, and anyone who wants quick hydration without spending ₹1,500+ on imported serums."
+        ],
+        sectionAsins: ["B0FG2PQVK5"]
+      },
+      {
+        title: "3. Formularx — The Cult-Favorite Barrier Fix",
+        body: [
+          "Ask any Indian skincare community which indie brand punches way above its weight, and **Formularx** always comes up. Their **Barrier Relief Lightweight Moisturizer** packs ceramides and cholesterol into a featherlight gel-cream that fixes flaky patches without clogging pores.",
+          "**Why it stands out:** Rich enough to calm irritated skin, light enough that oily skin will not hate it."
+        ],
+        sectionAsins: ["B0BNLHLGF9"]
+      },
+      {
+        title: "4. Deconstruct — The ₹281 SPF That Changed the Game",
+        body: [
+          "The #1 reason people skip sunscreen is the greasy, grey-cast mess. **Deconstruct Gel Sunscreen SPF 50 PA++++** goes on like a light gel, disappears completely on brown skin, and stays comfortably matte.",
+          "**Want the full 4-step routine?** None of these four overlap, so you can grab your favorite single step or add all four together below."
+        ],
+        sectionAsins: ["B0B45RB1RV"]
+      },
+      {
+        title: "Brand Partnerships & Authenticity Checks",
+        body: [
+          "Always check your product dates with our free [Batch Code & Expiry Checker](/makeup), or match these picks to your city's humidity using the [Climate Routine Quiz](/tools/routine).",
+          "**Want to collaborate or feature your skincare brand?** Fill out our quick [Brand Collab Form](/collab) and we'll get back to you."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "viral-kbeauty-4-bottles-worth-the-hype-india",
+    title: "TikTok Made Them Famous: 4 Viral K-Beauty Bottles That Actually Survive Indian Humidity",
+    category: "SKINCARE",
+    excerpt: "Half of viral Korean skincare feels like syrup in Indian summer. These 4 hyped bottles from TIRTIR, SKIN1004, mixsoon, and Isntree actually earn their price tag.",
+    readTime: "6 min",
+    date: "November 2026",
+    thumbnail: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/kbeauty_human_banner.jpg",
+    tags: ["k-beauty", "tirtir", "skin1004", "mixsoon", "isntree", "glass skin", "viral skincare", "india"],
+    asins: [
+      "B0CHVHGTDJ",
+      "B06Y15D1LH",
+      "B08ZXVVY8M",
+      "B08D3L4BQP"
+    ],
+    sections: [
+      {
+        title: "Pretty Packaging vs. Real Indian Weather",
+        body: [
+          "K-beauty owns Instagram Reels right now. Every week there is a new milky toner, bean essence, or glass-skin ampoule promising instant glow.",
+          "The problem? Seoul weather is dry and cool for most of the year. When you layer thick Korean creams in 80% Indian humidity, half of them just sit on top of your face like sweat.",
+          "We narrowed down the viral wave to **4 K-beauty icons** that stay weightless, calm redness, and actually work as a complete 4-step routine in India."
+        ]
+      },
+      {
+        title: "1. TIRTIR Milk Skin Toner — Instant Glow, Travel Size",
+        body: [
+          "**TIRTIR** blew up globally for its red cushion foundation, but its **Milk Skin Toner (2% Niacinamide)** is the real everyday hero. It gives that soft, bouncy 'glass skin' sheen in two pats without needing five layers.",
+          "**Smart tip:** Start with the 50ml bottle (₹778) before buying the giant size—a few drops go a long way."
+        ],
+        sectionAsins: ["B0CHVHGTDJ"]
+      },
+      {
+        title: "2. SKIN1004 Centella Ampoule — Zero-Sting Calm",
+        body: [
+          "If your skin gets red after sun exposure, threading, or trying too many actives, **SKIN1004 Madagascar Centella Ampoule (100ml)** feels like cold water for irritated skin. Zero fragrance, zero oiliness, and it layers under literally anything.",
+          "**Skip if:** You want instant brightening overnight. This is pure barrier-calming hydration, and it does that job better than almost anything else."
+        ],
+        sectionAsins: ["B06Y15D1LH"]
+      },
+      {
+        title: "3. mixsoon Bean Essence — Gentle Texture Polish",
+        body: [
+          "**mixsoon Bean Essence** went viral for a reason: massaged onto clean skin, it gently loosens flaky texture and sebaceous filaments without harsh walnut scrubs or burning acids. Used lightly as an essence, it leaves skin noticeably smoother.",
+          "**The honest catch:** It is the splurge item on this list (₹3,799), so only pick it up if texture and gentle daily glow are your main goals."
+        ],
+        sectionAsins: ["B08ZXVVY8M"]
+      },
+      {
+        title: "4. Isntree Watery Sun Gel — The Invisible Korean SPF",
+        body: [
+          "There is a reason **Isntree Hyaluronic Acid Watery Sun Gel SPF 50+ PA++++** never leaves K-beauty best-seller lists. It feels like a cooling gel moisturizer, leaves zero white cast on deeper Indian skin tones, and never pills under tint or concealer.",
+          "**Pair or pick:** Every pick here fills a different step (Toner → Ampoule → Essence → SPF), so you can grab one hero or add all four below."
+        ],
+        sectionAsins: ["B08D3L4BQP"]
+      },
+      {
+        title: "Verify Imported K-Beauty Before You Unseal",
+        body: [
+          "Imported Korean bottles are heavily resold online—always verify the stamped manufacture or `EXP` code in our [Batch Code & Expiry Checker](/makeup) as soon as your parcel arrives.",
+          "**Want to collaborate or feature your brand?** Submit your product or campaign inquiry on our [Brand Collab Form](/collab)."
+        ]
+      }
+    ]
+  },
+  {
     slug: "cerave-vs-cetaphil-vs-la-roche-posay-vs-bioderma-india-guide",
     title: "CeraVe vs. Cetaphil vs. La Roche-Posay vs. Bioderma: Which Derm Brand Is Actually Worth Your Money in India?",
     category: "SKINCARE",
