@@ -5,7 +5,7 @@ import { CheckCircle2, CalendarPlus, ChevronRight, LogOut, BrainCircuit, Lock, S
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
-import { logoutAction, toggleRoutineStep, getJournalAnalysis, saveJournalEntry, loadDefaultRoutines, updateRoutine } from "@/app/(saas)/actions";
+import { logoutAction, deleteAccountAction, toggleRoutineStep, getJournalAnalysis, saveJournalEntry, loadDefaultRoutines, updateRoutine } from "@/app/(saas)/actions";
 import { DashboardStats } from "./DashboardStats";
 
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1331,6 +1331,110 @@ export function DashboardClient({ user, routines, recentJournal, stats, isPro = 
           </Link>
         </motion.div>
       </div>
+
+      <DeleteAccountCard />
     </motion.div>
+  );
+}
+
+function DeleteAccountCard() {
+  const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [errMsg, setErrMsg] = useState("");
+
+  async function handleConfirmDelete() {
+    setDeleting(true);
+    setErrMsg("");
+    const res = await deleteAccountAction();
+    if (res && "error" in res && res.error) {
+      setErrMsg(res.error);
+      setDeleting(false);
+    }
+  }
+
+  return (
+    <div
+      style={{
+        marginTop: "2rem",
+        padding: "1.1rem 1.4rem",
+        borderRadius: "12px",
+        border: "1px solid var(--dash-border, rgba(0,0,0,0.08))",
+        background: "var(--dash-card-bg, transparent)",
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: "1rem",
+      }}
+    >
+      <div>
+        <div style={{ fontSize: "0.88rem", fontWeight: 700 }}>
+          {confirming ? "Are you sure you really want to delete your account?" : "Account & Data Privacy"}
+        </div>
+        <div style={{ fontSize: "0.78rem", color: confirming ? "#e11d48" : "var(--dash-muted, #8c8179)", marginTop: "2px" }}>
+          {confirming
+            ? "This will permanently erase your account, saved routines, and skin journal entries. This cannot be undone."
+            : "Permanently delete your account, saved routines, and skin journal entries at any time."}
+        </div>
+        {errMsg && (
+          <div style={{ fontSize: "0.75rem", color: "#e11d48", marginTop: "4px" }}>{errMsg}</div>
+        )}
+      </div>
+
+      {!confirming ? (
+        <button
+          type="button"
+          onClick={() => setConfirming(true)}
+          style={{
+            padding: "8px 14px",
+            borderRadius: "8px",
+            border: "1px solid rgba(225, 29, 72, 0.4)",
+            background: "transparent",
+            color: "#e11d48",
+            fontSize: "0.78rem",
+            fontWeight: 600,
+            cursor: "pointer",
+          }}
+        >
+          Delete Account
+        </button>
+      ) : (
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <button
+            type="button"
+            disabled={deleting}
+            onClick={() => setConfirming(false)}
+            style={{
+              padding: "8px 12px",
+              borderRadius: "8px",
+              border: "1px solid var(--dash-border, rgba(0,0,0,0.15))",
+              background: "transparent",
+              color: "inherit",
+              fontSize: "0.78rem",
+              cursor: "pointer",
+            }}
+          >
+            No, Keep Account
+          </button>
+          <button
+            type="button"
+            disabled={deleting}
+            onClick={handleConfirmDelete}
+            style={{
+              padding: "8px 14px",
+              borderRadius: "8px",
+              border: "none",
+              background: "#e11d48",
+              color: "#ffffff",
+              fontSize: "0.78rem",
+              fontWeight: 700,
+              cursor: deleting ? "wait" : "pointer",
+            }}
+          >
+            {deleting ? "Deleting..." : "Yes, Delete Permanently"}
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

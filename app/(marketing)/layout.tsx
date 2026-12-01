@@ -11,6 +11,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import SiteHeader from "@/components/SiteHeader";
 import NewsletterForm from "@/components/NewsletterForm";
 import FooterCollabForm from "@/components/FooterCollabForm";
+import CookieBanner from "@/components/CookieBanner";
 import BackToTop from "@/components/BackToTop";
 import dynamic from "next/dynamic";
 
@@ -415,6 +416,7 @@ export default async function RootLayout({
  <span>Beauty · Skincare · Wellness · Lifestyle</span>
  </div>
  </footer>
+ <CookieBanner />
  <SpeedInsights />
  <Analytics />
  </body>

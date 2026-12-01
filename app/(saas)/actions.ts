@@ -852,6 +852,23 @@ export async function logoutAction() {
  await logout();
  redirect("/login");
 }
+
+export async function deleteAccountAction() {
+  const session = await getSession();
+  if (!session?.userId) {
+    return { error: "Not authenticated." };
+  }
+  try {
+    await prisma.user.delete({
+      where: { id: session.userId },
+    });
+    await logout();
+  } catch (err) {
+    console.error("Failed to delete account:", err);
+    return { error: "Could not delete account. Please contact support." };
+  }
+  redirect("/");
+}
 // ? BRAIN: AI SEARCH ADVICE
 import { getLocalSearchAdvice, searchMirha } from "@/lib/searchIndex";
 
