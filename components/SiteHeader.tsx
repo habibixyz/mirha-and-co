@@ -7,6 +7,7 @@ import { Menu, X, Loader2 } from "lucide-react";
 import { useGlobalization } from "./GlobalizationContext";
 import GlobalizationSwitcher from "./GlobalizationSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
+import { SantaLogoWordmark } from "./ChristmasVibe";
 
 const InstagramIcon = ({ size = 18 }: { size?: number }) => (
   <svg
@@ -161,9 +162,9 @@ export default function SiteHeader() {
           </nav>
         </div>
 
-        {/* Center — Brand Logo (untouched) */}
+        {/* Center — Brand Logo */}
         <div className="site-header-logo-wrapper notranslate">
-          <Link href="/" className="site-header-logo notranslate text-black transition-colors dark:text-white">MIRHA &amp; CO.</Link>
+          <Link href="/" className="site-header-logo notranslate text-black transition-colors dark:text-white"><SantaLogoWordmark /></Link>
         </div>
 
         {/* Right — 4 balanced items: Pricing, B2B API, About, Launch App CTA + Theme */}
