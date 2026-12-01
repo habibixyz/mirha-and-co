@@ -640,7 +640,7 @@ export default function RoutineQuiz() {
           background: #f2ebe2;
           color: #7d6d60;
           font-weight: 600;
-          flex-shrink: 0;
+          max-width: 100%;
           border: 1px solid transparent;
         }
         .rq-option-btn.active .rq-option-badge {
@@ -1130,7 +1130,7 @@ export default function RoutineQuiz() {
 
                   {/* Option Text */}
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '4px' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '6px 8px', marginBottom: '6px' }}>
                       <span className="rq-option-label" style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
                         {answer.label}
                         {isPrimary && (
