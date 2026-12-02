@@ -336,14 +336,32 @@ export default function MakeupPage() {
               Cosmetic Freshness, AI Look Audits &amp; Everyday Routines
             </h3>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 text-xs leading-relaxed">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-xs leading-relaxed">
               
               <div className="space-y-1.5 rounded-2xl bg-[#faf8f5] p-4 dark:bg-neutral-800/40">
                 <h4 className="font-bold text-neutral-900 dark:text-white text-sm">
-                  How do I find the batch code on my cosmetic bottle?
+                  How do I find the batch code on my bottle or box?
                 </h4>
                 <p className="text-neutral-600 dark:text-neutral-400">
-                  Look on the base of the bottle, jar, or the crimped seal of the tube. Unlike long 12-digit barcodes, batch codes are short (3 to 6 characters), often stamped in dot-matrix ink or debossed directly into the plastic or glass.
+                  Check the bottom of glass bottles, the crimped top seal of tubes, or embossed near the barcode on the outer box. Unlike long 12-digit barcodes, batch codes are short (3 to 6 characters) stamped in dot-matrix ink or pressed into the packaging.
+                </p>
+              </div>
+
+              <div className="space-y-1.5 rounded-2xl bg-[#faf8f5] p-4 dark:bg-neutral-800/40">
+                <h4 className="font-bold text-neutral-900 dark:text-white text-sm">
+                  How do global brands format their batch codes?
+                </h4>
+                <p className="text-neutral-600 dark:text-neutral-400">
+                  <strong>L&apos;Or&eacute;al, CeraVe &amp; La Roche-Posay</strong> use 6 characters (e.g. <code className="font-mono">28X401</code>). <strong>M&middot;A&middot;C, Est&eacute;e Lauder, Clinique &amp; La Mer</strong> use 3 characters (<code className="font-mono">A34</code>). <strong>Dior &amp; LVMH</strong> use 4 characters (<code className="font-mono">4B01</code>), while <strong>K-Beauty</strong> brands print <code className="font-mono">EXP</code> or <code className="font-mono">YYYYMMDD</code> directly.
+                </p>
+              </div>
+
+              <div className="space-y-1.5 rounded-2xl bg-[#faf8f5] p-4 dark:bg-neutral-800/40">
+                <h4 className="font-bold text-neutral-900 dark:text-white text-sm">
+                  Unopened shelf life vs. Period After Opening (PAO)?
+                </h4>
+                <p className="text-neutral-600 dark:text-neutral-400">
+                  Most sealed cosmetics stay fresh for 30–36 months from manufacture. Once opened, follow the open-jar <strong>PAO</strong> symbol on the back of your product (typically <strong>6M</strong> for mascara/liquid liners, <strong>12M</strong> for creams/serums, and <strong>24M</strong> for dry powders).
                 </p>
               </div>
 
@@ -370,7 +388,7 @@ export default function MakeupPage() {
                   How do I prevent my foundation from looking ashy or grey?
                 </h4>
                 <p className="text-neutral-600 dark:text-neutral-400">
-                  Ashiness occurs when cool-toned (pink) foundations are applied to warm golden or olive undertones. Use our Seasonal Color Harmonizer to check your neck undertone match before purchasing.
+                  Ashiness occurs when cool-toned (pink) foundations are applied to warm golden or olive undertones. Use our Best Colors tool to check your neck undertone match before purchasing.
                 </p>
               </div>
 

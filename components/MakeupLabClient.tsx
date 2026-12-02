@@ -515,6 +515,23 @@ export default function MakeupLabClient() {
   const [batchCodeInput, setBatchCodeInput] = useState("A34");
   const brandDropdownRef = useRef<HTMLDivElement>(null);
 
+  // Support ?brand=dior or ?brand=cerave deep links
+  useEffect(() => {
+    try {
+      const param = new URLSearchParams(window.location.search).get("brand")?.trim().toLowerCase();
+      if (!param) return;
+      const match = BRANDS.find(
+        (b) => b.id.toLowerCase() === param || b.name.toLowerCase() === param || b.name.toLowerCase().includes(param)
+      );
+      if (match) {
+        setSelectedBrandId(match.id);
+        setBatchCodeInput(match.example);
+      }
+    } catch {
+      // ignore URL parsing errors
+    }
+  }, []);
+
   // Close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
