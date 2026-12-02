@@ -34,7 +34,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { city } = await params;
   const data = getCityData(city);
-  const ogImage = "https://www.mirhaandco.com/opengraph-image.png";
+  const ogImage = "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg";
   const pageUrl = `https://www.mirhaandco.com/water-quality/${city}`;
 
   return {

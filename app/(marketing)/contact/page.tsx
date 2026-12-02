@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg",
         width: 1200,
         height: 630,
         alt: "Mirha & Co. Contact Support",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact | Mirha & Co.",
     description: "Get in touch with the Mirha & Co. team.",
-    images: ["/og-image.png"],
+    images: ["https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg"],
   },
 };
 

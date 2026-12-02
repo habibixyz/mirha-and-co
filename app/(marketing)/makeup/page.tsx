@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.mirhaandco.com/opengraph-image.png",
+        url: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg",
         width: 1200,
         height: 630,
         alt: "All-in-One Makeup Lab - Mirha & Co.",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
       "Free all-in-one beauty lab: check factory batch codes for 70+ brands, audit your makeup look with private on-device AI vision, and get custom 3-step morning routines.",
     site: "@mirhaandco",
     creator: "@mirhaandco",
-    images: ["https://www.mirhaandco.com/opengraph-image.png"],
+    images: ["https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg"],
   },
 };
 

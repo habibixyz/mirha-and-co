@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg",
         width: 1200,
         height: 630,
         alt: "Mirha & Co. Global B2B AI Skincare API",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title: "B2B SaaS — Global Climate & Hard Water Skincare API | Mirha & Co.",
     description:
       "Embed a climate-aware AI skincare assistant on your store. Personalized for global cities, tap water, and weather.",
-    images: ["/og-image.png"],
+    images: ["https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg"],
   },
   robots: {
     index: true,

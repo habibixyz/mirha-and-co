@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   );
   const ogImage = hasValidThumb
     ? (thumb.startsWith("http") ? thumb : `https://www.mirhaandco.com${thumb}`)
-    : "https://www.mirhaandco.com/opengraph-image.png";
+    : "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg";
 
   let isoDate = new Date().toISOString();
   try {

@@ -68,7 +68,7 @@ export async function generateMetadata() {
       siteName: "Mirha & Co.",
       images: [
         {
-          url: "/og-image.png",
+          url: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg",
           width: 1200,
           height: 630,
           alt: "Mirha & Co. Skincare and Wellness",
@@ -81,7 +81,7 @@ export async function generateMetadata() {
       card: "summary_large_image",
       title: "Mirha & Co. — Beauty, Wellness & The Good Life",
       description: "Honest reviews, curated finds, and the products worth your money. Beauty and wellness for women who know what they want.",
-      images: ["/og-image.png"],
+      images: ["https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg"],
     },
   };
 }
@@ -111,7 +111,7 @@ export default async function RootLayout({
  "@type": "Organization",
  name: "Mirha & Co.",
  url: siteUrl,
- logo: `${siteUrl}/og-image.png`,
+ logo: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg",
  sameAs: ["https://www.instagram.com/mirha_andco/", "https://www.linkedin.com/company/mirhaandco/"],
  },
  {
