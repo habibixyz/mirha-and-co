@@ -97,4 +97,26 @@ Write-Host "Recommend: $($r.StatusCode)"  # Must be 200, success: true
 ## 8. Strictly Prohibited Visual Elements
 * **NEVER use the sparkle emoji (`✨`) anywhere on the website, in components, copy, banners, blog titles, or badges.** This is a permanent brand design rule.
 
+## 9. Release Branch Isolation (Keep Local `main` & Private Files Unpushed)
+* Local `main` contains unpushed **Mirha Circle** commits and untracked personal files (`TANVIR_KHAN_CV.*`, `image.png`).
+* **NEVER run `git add .` or push directly from local `main`** to `origin` (`github`) or `gitlab`.
+* Always deploy production changes via a clean release branch:
+  1. `git fetch origin`
+  2. `git stash push -u -m "<msg>" -- <only-intended-files>`
+  3. `git checkout -b release-<name> origin/main`
+  4. `git stash pop`, `git add <only-intended-files>`, `git commit`, push `HEAD:main` to `origin` and `gitlab`
+  5. `git checkout main`, `git cherry-pick release-<name>`, and delete the temporary `release-<name>` branch.
+
+## 10. Dashboard Entry Point & Type-Check Gate
+* `/dashboard` (`app/(saas)/dashboard/page.tsx`) renders **`components/DashboardClient.tsx`** — **NOT** `app/(saas)/dashboard/DashboardClient.tsx`. Always edit `components/DashboardClient.tsx` for dashboard UI changes.
+* Always run `npx tsc --noEmit` (must exit with code `0`) before staging or committing any `.ts` / `.tsx` changes.
+
+## 11. Lead Notifications, Account Deletion & Compliance
+* **NEVER remove** the admin email notification to `tanizcoldz@gmail.com` inside `submitLeadAction` (`app/(saas)/actions.ts`) for `type === "collab"` or `type === "b2b_api"`.
+* **NEVER remove** the 2-step confirmation guard on `DeleteAccountCard` (`components/DashboardClient.tsx`) or the `session.userId` ownership check in `deleteAccountAction`.
+* Keep `components/CookieBanner.tsx` mounted in `app/(marketing)/layout.tsx` and keep holiday overlays isolated inside `components/ChristmasVibe.tsx` (`CHRISTMAS_ENABLED` toggle).
+
+## 12. OpenGraph / Social Share Image
+* Default OpenGraph & Twitter share previews must point to the Supabase CDN banner (`https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg`), never unhosted local files.
+
 
