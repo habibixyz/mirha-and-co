@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { POSTS, getRelevantImage } from "@/lib/posts";
 import MoleculeWrapper from "@/components/MoleculeWrapper";
 import BlogSearchClient from "./BlogSearchClient";
 import RegionalGuidesSelector from "@/components/RegionalGuidesSelector";
-import { cookies, headers } from "next/headers";
 import { getLocalizedContent, Currency } from "@/lib/globalization";
 import { prisma } from "@/lib/prisma";
 
@@ -51,9 +51,7 @@ const paths = [
 ];
 
 export default async function BlogIndex() {
-  const cookieStore = await cookies();
-  const headerStore = await headers();
-  const currency = (cookieStore.get("mirha_currency")?.value || headerStore.get("x-default-currency") || "INR") as Currency;
+  const currency: Currency = "INR";
   const localizeContent = (text: string) => getLocalizedContent(text, currency);
 
   // Fetch views
@@ -883,7 +881,7 @@ export default async function BlogIndex() {
  <section className="featured-band">
   <a href={"/blog/" + topFeatured.slug} className="featured-card">
   <div className="featured-image-col">
-  <img src={topFeatured.imageSrc} alt={topFeatured.title} loading="eager" />
+  <Image src={topFeatured.imageSrc} alt={topFeatured.title} fill priority fetchPriority="high" sizes="(max-width: 768px) 100vw, 480px" />
   {topFeatured.slug === "the-4-step-barrier-sun-reset-skincare-guide" ? (
     <span className="featured-badge" style={{ background: "rgba(20, 18, 16, 0.9)", color: "#93c5fd", border: "1px solid rgba(147, 197, 253, 0.4)", letterSpacing: "0.14em", textTransform: "uppercase" }}>✦ Winter &amp; Smog Barrier Reset</span>
   ) : (
