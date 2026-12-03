@@ -2383,7 +2383,7 @@ export const HIGH_INTENT_POSTS: HighIntentPost[] = [
     date: "June 2026",
     thumbnail: "VS",
     tags: ["plum", "dot and key", "skincare comparison", "vitamin c", "hyaluronic acid", "indian beauty"],
-    asins: ["B095PRGHDX", "B0FG2PQVK5", "B0BLK4YRSN"],
+    asins: ["B095PRGHDX", "B0FG2PQVK5"],
     sections: [
       {
         title: "The Indian Skincare Boom: Clean Beauty vs Sensory Aesthetics",
@@ -2393,15 +2393,24 @@ export const HIGH_INTENT_POSTS: HighIntentPost[] = [
         ]
       },
       {
-        title: "Comparing the Hero Products",
+        title: "1. Plum 15% Vitamin C — Clinical & Fragrance-Free",
+        sectionAsins: ["B095PRGHDX"],
         body: [
-          "Plum's 15% Vitamin C serum is highly clinical and stable, utilizing pure Ethyl Ascorbic Acid to target dullness. Dot & Key's Watermelon Hyaluronic serum is lightweight and highly hydrating, focusing on plumping dehydrated skin with a delightful sensory experience. In the sunscreen space, Dot & Key's Vitamin C + E sunscreen is a popular moisturizing option."
+          "Plum's 15% Vitamin C serum is clinical and stable, utilizing pure Ethyl Ascorbic Acid to target dullness and uneven tone without heavy perfume."
+        ]
+      },
+      {
+        title: "2. Dot & Key Watermelon Hyaluronic — Lightweight Hydration",
+        sectionAsins: ["B0FG2PQVK5"],
+        body: [
+          "Dot & Key's Watermelon Hyaluronic serum is lightweight and hydrating, focusing on plumping dehydrated skin with a refreshing gel texture that sits comfortably in Indian humidity."
         ]
       },
       {
         title: "The Verdict",
         body: [
-          "Choose Plum if you want high-performance, clinical actives (like stable vitamin C or niacinamide) that focus on skin correction with minimal fragrance. Choose Dot & Key if you want a fun, scent-forward routine that focuses on hydration, soft textures, and light skin brightening."
+          "Choose Plum if you want high-performance, clinical actives (like stable vitamin C or niacinamide) that focus on skin correction with minimal fragrance. Choose Dot & Key if you want a fun, scent-forward routine that focuses on hydration, soft textures, and light skin brightening.",
+          "Want to build a full routine around Dot & Key without 10 steps? Check out our [4-Step Indian D2C Reset](/blog/indian-d2c-skincare-4-step-genz-reset) or match products to your city's weather with our [Climate Routine Quiz](/tools/routine)."
         ]
       }
     ]
@@ -3285,19 +3294,29 @@ export const HIGH_INTENT_POSTS: HighIntentPost[] = [
         title: "Comparing the Hair Care Giants",
         body: [
           "L'Oreal Paris and TRESemmé are two of the most popular drugstore hair care brands in India. Both offer salon-inspired shampoo formulations targeting split ends, color protection, and dryness.",
-          "Why L'Oreal Paris focuses heavily on molecular repair and color protection using chemical science, TRESemmé focuses on taming frizz and smoothing curls using proteins and argan oil."
+          "While L'Oreal Paris focuses heavily on molecular repair and color protection using chemical science, TRESemmé focuses on taming frizz and smoothing curls using keratin proteins and argan oil."
         ]
       },
       {
-        title: "Frizz Control Face-Off: Keratin vs Oil Formula",
+        title: "1. L'Oréal Paris Total Repair 5 — For Damage & Dry Hair",
+        sectionAsins: ["B008KH31QU"],
         body: [
-          "TRESemmé's Keratin Smooth shampoo is formulated with keratin protein and argan oil to provide deep frizz control in high humidity. L'Oreal Paris's classic ranges focus on deep hydration, making them highly suitable for chemically treated or colored hair."
+          "L'Oreal Paris's Total Repair 5 range uses pro-keratin and ceramides to target split ends, roughness, and heat-damaged strands—making it ideal for dry or chemically treated hair."
         ]
       },
       {
-        title: "Which One Should You Choose?",
+        title: "2. TRESemmé Keratin Smooth — For Frizz Control",
+        sectionAsins: ["B07L3ZCJ53"],
         body: [
-          "Choose TRESemmé if your primary goal is to control frizz, tame flyaways, and achieve a sleek, straight blowout look. Choose L'Oreal Paris if you have colored hair, are dealing with severe heat damage, and want molecular repair formulas. Pair with a lightweight sunscreen to protect your hair scalp from UV damage."
+          "TRESemmé's Keratin Smooth shampoo is formulated with keratin protein and argan oil to deliver smooth frizz control in high humidity without weighing down your length."
+        ]
+      },
+      {
+        title: "Which One Should You Choose? (Plus Post-Wash Shine)",
+        sectionAsins: ["B08MGMF9ZL"],
+        body: [
+          "Choose TRESemmé if your primary goal is to control frizz, tame flyaways, and achieve a sleek, straight blowout look. Choose L'Oreal Paris if you have colored hair, are dealing with severe heat damage, and want molecular repair formulas.",
+          "If dryness persists even after switching shampoos, your tap water may be the culprit—read our [Hard Water & Scalp Guide](/blog/hard-water-dandruff-scalp) or verify your L'Oréal bottle's manufacture date in our [Batch Code Checker](/makeup?brand=loreal)."
         ]
       }
     ]
@@ -4268,6 +4287,7 @@ export const HIGH_INTENT_POSTS: HighIntentPost[] = [
     sections: [
       {
         title: "The Surfactant Showdown: Micelles vs. Ceramides",
+        sectionAsins: ["B01CCGW4OE"],
         body: [
           "If your skin is dry, irritated, or recovering from a ruined barrier (too many active acids), you've likely had someone recommend either Cetaphil Gentle Skin Cleanser or CeraVe Hydrating Cleanser. They look similar — both are milky, non-foaming, lotion-like cleansers that don't lather. But chemically, they are built on completely different ideas.",
           "Cetaphil relies on a classic, ultra-minimalist micellar formulation. It uses cetyl alcohol and stearyl alcohol to suspend dirt and lipids, allowing them to be wiped or rinsed off without disrupting the stratum corneum. It is designed to do exactly one job: clean without irritating. It doesn't attempt to treat or rebuild.",
@@ -4276,6 +4296,7 @@ export const HIGH_INTENT_POSTS: HighIntentPost[] = [
       },
       {
         title: "The Hard Water Performance Gap",
+        sectionAsins: ["B0CTTV91Z6"],
         body: [
           "In Indian cities like Bangalore, Mumbai, or Delhi, tap water minerals (calcium and magnesium) present a massive challenge. When hard water hits standard cleansers, it creates a sticky mineral deposit (soap scum) that clings to your pores, leading to dryness and breakouts.",
           "Cetaphil's minimalist formula is highly liquid and slippery. In hard water, it rinses off easily without leaving a residue, making it a safe choice for highly sensitized skin. CeraVe's lotion texture is slightly richer and more emollient. While it provides excellent hydration, you must ensure you rinse thoroughly with lukewarm water to prevent any ceramide-film buildup in very hard water zones."
@@ -4283,11 +4304,12 @@ export const HIGH_INTENT_POSTS: HighIntentPost[] = [
       },
       {
         title: "Which Gentle Cleanser Should You Choose?",
-        sectionAsins: ["B01CCGW4OE", "B0CTTV91Z6", "B08475HN8L"],
+        sectionAsins: ["B08475HN8L"],
         body: [
           "The choice depends on your specific skin condition:",
           "- Choose Cetaphil Gentle Skin Cleanser if your skin is actively stinging, damaged, or extremely allergy-prone. Its minimalist ingredient list has virtually zero triggers.",
-          "- Choose CeraVe if you have chronic dryness or a compromised skin barrier and want a cleanser that actively leaves your skin feeling plump and hydrated rather than just clean. Pair it with a rich barrier shield like Bioderma Atoderm Intensive Baume for nighttime recovery."
+          "- Choose CeraVe if you have chronic dryness or a compromised skin barrier and want a cleanser that actively leaves your skin feeling plump and hydrated rather than just clean. Pair it with a rich barrier shield like Bioderma Atoderm Intensive Baume for nighttime recovery.",
+          "Buying imported CeraVe online? Always check the stamped code on the bottle in our [CeraVe Batch Code Checker](/makeup?brand=cerave), or compare all four pharmacy brands in our [CeraVe vs. Cetaphil vs. La Roche-Posay vs. Bioderma Guide](/blog/cerave-vs-cetaphil-vs-la-roche-posay-vs-bioderma-india-guide)."
         ]
       }
     ]
