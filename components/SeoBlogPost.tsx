@@ -10,6 +10,16 @@ type Section = {
   sectionAsins?: string[];
 };
 
+const BUNDLE_ELIGIBLE_SLUGS = new Set([
+  "indian-d2c-skincare-4-step-genz-reset",
+  "viral-kbeauty-4-bottles-worth-the-hype-india",
+  "cerave-vs-cetaphil-vs-la-roche-posay-vs-bioderma-india-guide",
+  "3-product-lazy-skincare-routine",
+  "korean-glass-skin-routine-india",
+  "the-4-step-barrier-sun-reset-skincare-guide",
+  "gta-6-gamer-skincare-dark-circles-headset-acne-india",
+]);
+
 // ── Inline markdown: **bold**, *italic*, `code`, [text](url)
 function renderInline(text: string): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
@@ -1031,13 +1041,13 @@ export async function SeoBlogPost({
           );
         })}
 
-        {/* 1-Click Amazon Bundle Bar for concise 2-5 product routine guides */}
-        {asins && asins.length >= 2 && asins.length <= 5 && (
+        {/* 1-Click Amazon Bundle Bar — only shown on verified non-overlapping routine guides */}
+        {slug && BUNDLE_ELIGIBLE_SLUGS.has(slug) && asins && asins.length >= 2 && asins.length <= 5 && (
           <div className="bundle-cta-card">
             <div>
-              <p className="bundle-cta-title">Want all {asins.length} picks together?</p>
+              <p className="bundle-cta-title">Want the complete {asins.length}-step routine?</p>
               <p className="bundle-cta-sub">
-                Add all {asins.length} featured products to your Amazon cart in one click.
+                None of these {asins.length} steps overlap—add them to your Amazon cart in one click.
               </p>
             </div>
             <a
