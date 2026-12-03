@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { runCatalogAuditAgent, CatalogProduct } from "@/lib/agents/catalogAuditAgent";
+import { redisRateLimit, getClientIp } from "@/lib/redisRateLimit";
 
 const DEFAULT_SAMPLE_CATALOG: CatalogProduct[] = [
   { id: "SKU-101", name: "Gentle Hydrating Cleanser", category: "Cleanser", ingredients: ["Squalane", "Glycerin", "EDTA"], price: 24.0 },
@@ -9,6 +10,14 @@ const DEFAULT_SAMPLE_CATALOG: CatalogProduct[] = [
 
 export async function POST(req: NextRequest) {
   try {
+    const ip = getClientIp(req);
+    if (await redisRateLimit(`rl:agent-catalog:${ip}`, 20, 60)) {
+      return NextResponse.json(
+        { success: false, error: "Too many requests. Please wait a minute and try again." },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json().catch(() => ({}));
     const products: CatalogProduct[] = body.products || DEFAULT_SAMPLE_CATALOG;
 
