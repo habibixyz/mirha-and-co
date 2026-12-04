@@ -1,28 +1,20 @@
-image: node:20-alpine
+image: node:20
 
 stages:
-  - build
-
-variables:
-  DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/mirha_db?schema=public"
-  JWT_SECRET: "ci-build-jwt-secret-key-32-chars-long"
-  NEXT_PUBLIC_SITE_URL: "https://www.mirhaandco.com"
+  - verify
 
 cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
-    - .npm/
     - node_modules/
-    - .next/cache/
 
-build_job:
-  stage: build
-  before_script:
-    - apk add --no-cache libc6-compat openssl
+verify_job:
+  stage: verify
   script:
-    - npm install --legacy-peer-deps
-    - npx prisma generate
-    - npx next build
-  only:
-    - main
-    - merge_requests
+    - npm install
+    - npx next typegen
+    - npx tsc --noEmit
+    - npm run test:auth
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
