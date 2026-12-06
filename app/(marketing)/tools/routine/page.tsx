@@ -1,5 +1,10 @@
+import { Suspense } from "react";
 import RoutineQuiz from "@/components/RoutineQuiz";
 
 export default function RoutinePage() {
- return <RoutineQuiz />;
+  return (
+    <Suspense fallback={null}>
+      <RoutineQuiz />
+    </Suspense>
+  );
 }

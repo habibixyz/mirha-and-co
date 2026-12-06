@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Check, Copy, RefreshCw, KeyRound, Mail, AlertCircle, ChevronDown, ChevronUp } from "lucide-react";
@@ -36,7 +36,7 @@ interface KeyDetails {
   allowedOrigins?: string;
 }
 
-export default function B2BDashboardPage() {
+function B2BDashboardContent() {
   const searchParams = useSearchParams();
   const isWelcome = searchParams.get("welcome") === "true";
 
@@ -378,6 +378,14 @@ export function SkincareRecs({ postalCode, skinType = "${skinType}" }) {
       <p>Water: {recs.diagnostics?.waterHardnessCategory} ({recs.diagnostics?.waterHardnessPpm} PPM)</p>
       <p>Top pick: {recs.recommendation?.cleanser?.name}</p>
     </div>
+  );
+}
+
+export default function B2BDashboardPage() {
+  return (
+    <Suspense fallback={null}>
+      <B2BDashboardContent />
+    </Suspense>
   );
 }`;
       case "Shopify":
@@ -877,5 +885,13 @@ export function SkincareRecs({ postalCode, skinType = "${skinType}" }) {
       </div>
 
     </div>
+  );
+}
+
+export default function B2BDashboardPage() {
+  return (
+    <Suspense fallback={null}>
+      <B2BDashboardContent />
+    </Suspense>
   );
 }
