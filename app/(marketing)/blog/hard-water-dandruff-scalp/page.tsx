@@ -3,7 +3,7 @@ import BlogProductCard from "@/components/BlogProductCard";
 import Link from "next/link";
 import BlogFooterTools from "@/components/BlogFooterTools";
 
-export const revalidate = 60;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Hard Water & Dandruff: Why Your Scalp Keeps Drying Out | Mirha & Co.",

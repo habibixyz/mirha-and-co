@@ -17,7 +17,7 @@ export function generateStaticParams() {
   return allSlugs.map((slug) => ({ slug }));
 }
 
-export const revalidate = 60;
+export const revalidate = 86400;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;

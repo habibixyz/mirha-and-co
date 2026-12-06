@@ -4,7 +4,6 @@ import Script from "next/script";
 import "../globals.css";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { cookies, headers } from "next/headers";
 import { Locale, Currency } from "@/lib/globalization";
 import { GlobalizationProvider } from "@/components/GlobalizationContext";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -87,18 +86,14 @@ export async function generateMetadata() {
 }
 
 
-export default async function RootLayout({
+export default function RootLayout({
  children,
 }: {
  children: React.ReactNode;
 }) {
- const cookieStore = await cookies();
- const headerStore = await headers();
- 
- const locale = (cookieStore.get("mirha_locale")?.value || "en") as Locale;
- const currency = (cookieStore.get("mirha_currency")?.value || headerStore.get("x-default-currency") || "INR") as Currency;
- const hasSession = !!cookieStore.get("mirha_session")?.value;
- const isRtl = locale === "ar";
+ const locale = "en" as Locale;
+ const currency = "INR" as Currency;
+ const isRtl = false;
  const siteUrl = "https://www.mirhaandco.com";
 
   // 🪔 Navratri 2026 — auto-expires Oct 20
@@ -218,7 +213,7 @@ export default async function RootLayout({
   {/* Auto scroll-to-top on route changes so navigation always shows top of page */}
   <ScrollToTopOnNavigate />
   {children}
-  <DashboardPromoModal hasSession={hasSession} />
+  <DashboardPromoModal />
  <BackToTop />
  </GlobalizationProvider>
  </ThemeProvider>

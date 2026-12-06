@@ -42,16 +42,32 @@ export function GlobalizationProvider({
   const [currency, setCurrencyState] = useState<Currency>(initialCurrency);
   const router = useRouter();
 
-  // Client-side auto-update fallback for visitors from other countries
+  // Client-side cookie sync + auto-update fallback for visitors from other countries
   useEffect(() => {
-    const hasCurrencyCookie = document.cookie.split(";").some((item) => item.trim().startsWith("mirha_currency="));
-    if (!hasCurrencyCookie) {
+    const getCookie = (name: string) => {
+      const match = document.cookie
+        .split(";")
+        .map((c) => c.trim())
+        .find((c) => c.startsWith(`${name}=`));
+      return match ? decodeURIComponent(match.slice(name.length + 1)) : undefined;
+    };
+
+    const savedLocale = getCookie("mirha_locale") as Locale | undefined;
+    if (savedLocale && savedLocale !== locale) {
+      setLocaleState(savedLocale);
+    }
+
+    const savedCurrency = getCookie("mirha_currency") as Currency | undefined;
+    if (savedCurrency) {
+      if (savedCurrency !== currency) {
+        setCurrencyState(savedCurrency);
+      }
+    } else {
       const detected = detectPreferredCurrency();
       if (detected !== currency) {
         setCurrencyState(detected);
-        document.cookie = `mirha_currency=${detected}; path=/; max-age=31536000; SameSite=Lax`;
-        router.refresh();
       }
+      document.cookie = `mirha_currency=${detected}; path=/; max-age=31536000; SameSite=Lax`;
     }
   }, []);
 

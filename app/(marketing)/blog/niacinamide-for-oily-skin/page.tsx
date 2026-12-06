@@ -3,7 +3,7 @@ import BlogProductCard from "@/components/BlogProductCard";
 import Link from "next/link";
 import BlogFooterTools from "@/components/BlogFooterTools";
 
-export const revalidate = 60;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
  title: "Niacinamide for Oily Skin in India — How It Actually Controls Oil",

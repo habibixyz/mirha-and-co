@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Layers, Droplet, Flower, Coins, Compass } from "lucide-react";
-import { cookies } from "next/headers";
 import { PRODUCTS } from "@/lib/products";
+
+export const revalidate = 86400;
 import { Locale, DICTIONARY, RTL_LOCALES } from "@/lib/globalization";
 import FaceScannerUI from "@/components/FaceScannerUI";
 import heroIndianFace from "@/components/hero_indian_face.png";
@@ -69,9 +70,8 @@ function EditorPick({ product }: { product: Product }) {
   );
 }
 
-export default async function BeautyShopPage() {
-  const cookieStore = await cookies();
-  const locale = (cookieStore.get("mirha_locale")?.value || "en") as Locale;
+export default function BeautyShopPage() {
+  const locale = "en" as Locale;
   const isRtl = RTL_LOCALES.includes(locale);
   const t = (key: string) => DICTIONARY[locale]?.[key] || DICTIONARY.en[key] || key;
 

@@ -4,12 +4,12 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { X, ArrowRight, Layers } from "lucide-react";
 
-export default function DashboardPromoModal({ hasSession }: { hasSession: boolean }) {
+export default function DashboardPromoModal({ hasSession = false }: { hasSession?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     // Don't show if user is already logged in
-    if (hasSession) return;
+    if (hasSession || document.cookie.includes("mirha_session=")) return;
 
     // Check if user dismissed it in this session or previously
     const dismissed = localStorage.getItem("mirha_promo_dismissed");

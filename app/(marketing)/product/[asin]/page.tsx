@@ -2,8 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, BookOpen } from "lucide-react";
-import { cookies } from "next/headers";
 import { PRODUCTS } from "@/lib/products";
+
+export const revalidate = 86400;
 import {
  Locale,
  Currency,
@@ -228,9 +229,8 @@ export default async function ProductPage({ params }: { params: Promise<{ asin: 
  const isVeg = isVegan(product);
  const isCF = isCrueltyFree(product);
 
- const cookieStore = await cookies();
- const locale = (cookieStore.get("mirha_locale")?.value || "en") as Locale;
- const currency = (cookieStore.get("mirha_currency")?.value || "INR") as Currency;
+ const locale = "en" as Locale;
+ const currency = "INR" as Currency;
  const isRtl = RTL_LOCALES.includes(locale);
 
  const t = (key: string) => DICTIONARY[locale]?.[key] || DICTIONARY.en[key] || key;
