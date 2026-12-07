@@ -886,8 +886,11 @@ const mappedHighIntent = HIGH_INTENT_POSTS.map(p => ({
 }));
 
 export const POSTS: Post[] = [
-  // GTA 6 Gamer Skincare & High Intent Series (Placed at absolute top per workspace rule 5)
+  // Global US/UK/CA/AU & High Intent Series (Placed at absolute top per workspace rule 5)
   ...mappedHighIntent.filter(p => [
+    "hard-water-skin-hair-loss-us-uk-canada-australia-2026",
+    "la-roche-posay-anthelios-vs-cerave-sunscreen-us-uk-guide",
+    "retinol-vs-adapalene-vs-azelaic-acid-clinical-guide",
     "indian-d2c-skincare-4-step-genz-reset",
     "viral-kbeauty-4-bottles-worth-the-hype-india",
     "cerave-vs-cetaphil-vs-la-roche-posay-vs-bioderma-india-guide",

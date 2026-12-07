@@ -14,11 +14,11 @@ export const revalidate = 300;
 export const metadata: Metadata = {
  title: "Skincare Journal, Guides & Reviews | Mirha & Co.",
  description:
- "Honest, science-backed skincare guides, ingredient analyses, and budget-friendly beauty recommendations built specifically for Indian skin types and weather conditions.",
+ "Honest, science-backed skincare guides, ingredient analyses, and climate-matched recommendations built for global skin types, hard water, and weather across the US, UK, Canada, Australia, and India.",
  openGraph: {
  title: "Skincare Journal, Guides & Reviews | Mirha & Co.",
  description:
- "Honest, science-backed skincare guides, ingredient analyses, and budget-friendly beauty recommendations built specifically for Indian skin types and weather conditions.",
+ "Honest, science-backed skincare guides, ingredient analyses, and climate-matched recommendations built for global skin types, hard water, and weather across the US, UK, Canada, Australia, and India.",
  url: "https://www.mirhaandco.com/blog",
  siteName: "Mirha & Co.",
  type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
  card: "summary_large_image",
  title: "Skincare Journal, Guides & Reviews | Mirha & Co.",
  description:
- "Honest, science-backed skincare guides, ingredient analyses, and budget-friendly beauty recommendations built specifically for Indian skin types and weather conditions.",
+ "Honest, science-backed skincare guides, ingredient analyses, and climate-matched recommendations built for global skin types, hard water, and weather across the US, UK, Canada, Australia, and India.",
  },
 };
 

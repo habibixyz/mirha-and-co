@@ -396,6 +396,40 @@ export default function MakeupPage() {
             </div>
           </div>
 
+          {/* Global Brand Deep Links (US / UK / CA / AU) */}
+          <div className="rounded-3xl border border-black/5 bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-neutral-900">
+            <h3 className="font-serif text-xl font-normal text-neutral-900 sm:text-2xl dark:text-white">
+              Most-Checked Global Brands (US, UK, Canada &amp; Australia)
+            </h3>
+            <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
+              Jump straight to batch-code decoding and shelf-life checks for top international skincare and beauty brands.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
+              {[
+                { label: "CeraVe", id: "cerave" },
+                { label: "La Roche-Posay", id: "la-roche-posay" },
+                { label: "The Ordinary", id: "the-ordinary" },
+                { label: "Dior", id: "dior" },
+                { label: "Chanel", id: "chanel" },
+                { label: "Charlotte Tilbury", id: "charlotte-tilbury" },
+                { label: "M·A·C Cosmetics", id: "mac" },
+                { label: "Estée Lauder", id: "estee-lauder" },
+                { label: "Clinique", id: "clinique" },
+                { label: "Rare Beauty", id: "rare-beauty" },
+                { label: "Fenty Beauty", id: "fenty" },
+                { label: "Neutrogena", id: "neutrogena" },
+              ].map((b) => (
+                <Link
+                  key={b.id}
+                  href={`/makeup?brand=${b.id}`}
+                  className="rounded-full border border-black/10 bg-[#faf8f5] px-3.5 py-1.5 text-neutral-800 transition hover:border-[#fc2779] hover:text-[#fc2779] dark:border-white/10 dark:bg-neutral-800 dark:text-neutral-200"
+                >
+                  {b.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
           {/* Section 4: Internal Links to Diagnostic Beauty Ecosystem */}
           <div className="rounded-3xl border border-black/5 bg-neutral-900 p-6 text-white sm:p-8 dark:border-white/10 dark:bg-neutral-950">
             <div className="flex flex-wrap items-center justify-between gap-4">
