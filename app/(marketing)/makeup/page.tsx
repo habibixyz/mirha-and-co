@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import MakeupLabClient from "@/components/MakeupLabClient";
+import AdSlot from "@/components/AdSlot";
 import { 
   ShieldCheck, 
   Clock, 
@@ -442,6 +443,12 @@ export default function MakeupPage() {
               </Link>
             </div>
           </div>
+
+          <AdSlot
+            slot={process.env.NEXT_PUBLIC_ADSENSE_MAKEUP_SLOT}
+            format="auto"
+            minHeight={100}
+          />
 
         </div>
       </section>

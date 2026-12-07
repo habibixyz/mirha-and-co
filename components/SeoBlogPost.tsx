@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BlogFooterTools from "@/components/BlogFooterTools";
 import { AffiliateCard } from "@/components/AffiliateCard";
+import AdSlot from "@/components/AdSlot";
 import { getLocalizedContent, getAmazonCartBundleUrl, Currency } from "@/lib/globalization";
 import { getRelatedPosts } from "@/lib/blog-utils";
 
@@ -1022,7 +1023,7 @@ export async function SeoBlogPost({
           <hr className="hero-meta-sep" />
         </header>
 
-        {sections.map((section) => {
+        {sections.map((section, idx) => {
           const blocks = parseBody(section.body);
           return (
             <section className="post-section" key={section.title}>
@@ -1037,9 +1038,23 @@ export async function SeoBlogPost({
                   ))}
                 </div>
               )}
+              {idx === 0 && (
+                <AdSlot
+                  slot={process.env.NEXT_PUBLIC_ADSENSE_BLOG_SLOT}
+                  format="fluid"
+                  layout="in-article"
+                  minHeight={120}
+                />
+              )}
             </section>
           );
         })}
+
+        <AdSlot
+          slot={process.env.NEXT_PUBLIC_ADSENSE_BLOG_SLOT}
+          format="auto"
+          minHeight={100}
+        />
 
         {/* 1-Click Amazon Bundle Bar — only shown on verified non-overlapping routine guides */}
         {slug && BUNDLE_ELIGIBLE_SLUGS.has(slug) && asins && asins.length >= 2 && asins.length <= 5 && (

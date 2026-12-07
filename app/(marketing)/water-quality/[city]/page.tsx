@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { CITIES, GLOBAL_CITIES } from "@/lib/programmatic-posts";
 import CityWaterQualityClient from "./CityWaterQualityClient";
+import AdSlot from "@/components/AdSlot";
 import { getCityData } from "@/lib/water-data";
 
 interface PageProps {
@@ -73,5 +74,16 @@ export default async function WaterQualityCityPage({ params }: PageProps) {
   const citySlug = city || "london";
   const data = getCityData(citySlug);
 
-  return <CityWaterQualityClient data={data} citySlug={citySlug} />;
+  return (
+    <>
+      <CityWaterQualityClient data={data} citySlug={citySlug} />
+      <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 20px 24px" }}>
+        <AdSlot
+          slot={process.env.NEXT_PUBLIC_ADSENSE_WATER_SLOT}
+          format="auto"
+          minHeight={100}
+        />
+      </div>
+    </>
+  );
 }

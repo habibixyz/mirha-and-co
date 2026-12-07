@@ -160,6 +160,12 @@ export default function RootLayout({
     className={`${dmSans.variable} ${playfairDisplay.variable} ${bebasNeue.variable}`}
   >
     <head suppressHydrationWarning>
+      <meta name="google-adsense-account" content="ca-pub-3875311247701868" />
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868"
+        crossOrigin="anonymous"
+      />
       <script
         id="theme-init"
         suppressHydrationWarning
