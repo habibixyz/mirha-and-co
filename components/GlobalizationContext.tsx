@@ -82,8 +82,8 @@ export function GlobalizationProvider({
     document.cookie = `googtrans=/en/${targetLang}; path=/; domain=${window.location.hostname}`;
     document.cookie = `googtrans=/en/${targetLang}; path=/`;
 
-    // Inject Google Translate script dynamically if not present
-    if (!document.getElementById("google-translate-script")) {
+    // Only inject Google Translate when a non-English locale is active (avoids blocking English LCP/INP)
+    if (locale !== "en" && !document.getElementById("google-translate-script")) {
       const script = document.createElement("script");
       script.id = "google-translate-script";
       script.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";

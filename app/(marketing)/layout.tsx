@@ -197,7 +197,7 @@ export default function RootLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <Script strategy="afterInteractive" src="https://www.dwin1.com/2904237.js" />
+      <Script strategy="lazyOnload" src="https://www.dwin1.com/2904237.js" />
 
  <ThemeProvider>
  <GlobalizationProvider initialLocale={locale} initialCurrency={currency}>
