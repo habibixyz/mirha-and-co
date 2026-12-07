@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Brain, BookOpen, Fingerprint, Star, Coins } from "lucide-react";
-import FaceScannerUI from "@/components/FaceScannerUI";
+import { Brain, BookOpen, Fingerprint, Star, Coins, Droplets, ShieldCheck } from "lucide-react";
 import CollabForm from "@/components/CollabForm";
 
 export const metadata = {
   title: "About | Mirha & Co.",
   description:
-    "Mirha & Co. is a global skincare intelligence platform and headless B2B API provider. We license a climate-aware, ingredient-intelligent skincare recommendation engine to enterprise beauty brands worldwide.",
+    "Mirha & Co. is an independent global skincare research desk and climate-intelligence platform serving readers across the US, UK, Canada, Australia, and India.",
 };
 
 export default function AboutPage() {
@@ -715,7 +714,7 @@ export default function AboutPage() {
       grid-column: span 1 !important;
     }
     .ecosystem-card:last-child {
-      grid-column: span 2 !important;
+      grid-column: span 1 !important;
     }
 
     .hero-img {
@@ -812,44 +811,51 @@ export default function AboutPage() {
 
             <div>
               <p className="hero-copy">
-                The beauty industry is loud, crowded, and rarely explains how climate changes what your skin needs. We analyze skincare formulations to bring clarity back to your choices.
+                Beauty marketing rarely explains how local tap water, humidity, and UV index change what your skin needs. We combine clinical formulation research with free diagnostic tools for readers across the US, UK, Canada, Australia, and India.
               </p>
-            </div>
-
-            <div className="img-wrap hero-img" style={{ position: "relative", overflow: "hidden", background: "radial-gradient(circle, #1a1615 0%, #080707 100%)", border: "1px solid rgba(255,255,255,0.06)" }}>
-              <FaceScannerUI />
             </div>
           </div>
         </section>
 
         <div className="strip">
-          No Hype • Deep Ingredient Research • Climate-Aware Curation • Simple Routines
+          Independent Research • 75+ City Water Audits • 70+ Brand Batch Checker • Climate-Aware Routines
         </div>
 
         {/* ECOSYSTEM */}
         <section className="section rose">
           <div className="inner">
-            <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto" }}>
-              <p className="eyebrow" style={{ justifyContent: "center" }}>The Ecosystem</p>
+            <div style={{ textAlign: "center", maxWidth: "760px", margin: "0 auto" }}>
+              <p className="eyebrow" style={{ justifyContent: "center" }}>The Global Platform</p>
               <h2 className="section-title" style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)" }}>
-                Skincare shouldn&apos;t be a guessing game.<span>A clean database built for reality.</span>
+                Skincare shouldn&apos;t be guesswork.<span>Built for real climates worldwide.</span>
               </h2>
             </div>
 
             <div className="ecosystem-grid">
               <div className="ecosystem-card">
-                <div className="eco-icon"><Brain size={24} /></div>
-                <h3>Curated Science Database</h3>
+                <div className="eco-icon"><Droplets size={24} /></div>
+                <h3>Global Water Audits</h3>
                 <p>
-                  We compile clinical literature, formulation science, and user data into a clean, searchable index. You get straight, hype-free answers about what works, without marketing fluff.
+                  Check tap water hardness (PPM), pH, and mineral load across 75+ cities in the US, UK, Canada, Australia, UAE, and India before choosing a cleanser.{" "}
+                  <Link href="/water-quality" style={{ color: "var(--rose)", fontWeight: 600, textDecoration: "none" }}>Explore cities →</Link>
+                </p>
+              </div>
+
+              <div className="ecosystem-card">
+                <div className="eco-icon"><ShieldCheck size={24} /></div>
+                <h3>Batch &amp; Expiry Lab</h3>
+                <p>
+                  Decode stamped factory batch codes across 70+ global luxury, K-beauty, and pharmacy brands to verify shelf life and freshness in seconds.{" "}
+                  <Link href="/makeup" style={{ color: "var(--rose)", fontWeight: 600, textDecoration: "none" }}>Check a code →</Link>
                 </p>
               </div>
 
               <div className="ecosystem-card">
                 <div className="eco-icon"><BookOpen size={24} /></div>
-                <h3>Climate-Aware Builder</h3>
+                <h3>Climate Routine Builder</h3>
                 <p>
-                  A cream that works in dry winters will clog pores in tropical humidity. We build recommendations based on regional tap water hardness and seasonal climate realities.
+                  A moisturizer built for dry winters will clog pores in coastal humidity. Build a 60-second routine matched to your local weather and water.{" "}
+                  <Link href="/tools/routine" style={{ color: "var(--rose)", fontWeight: 600, textDecoration: "none" }}>Build routine →</Link>
                 </p>
               </div>
 
@@ -857,23 +863,26 @@ export default function AboutPage() {
                 <div className="eco-icon"><Fingerprint size={24} /></div>
                 <h3>Ingredient Checker</h3>
                 <p>
-                  Layering active chemicals shouldn&apos;t be guesswork. Analyze conflicts instantly and generate structured, pH-balanced AM/PM routines to protect your skin barrier.
+                  Layering retinoids, acids, and brightening serums shouldn&apos;t cause barrier burns. Catch ingredient clashes before you apply them.{" "}
+                  <Link href="/tools/ingredients" style={{ color: "var(--rose)", fontWeight: 600, textDecoration: "none" }}>Check actives →</Link>
                 </p>
               </div>
 
-              <div className="ecosystem-card wide">
+              <div className="ecosystem-card">
+                <div className="eco-icon"><Brain size={24} /></div>
+                <h3>Clinical Research Desk</h3>
+                <p>
+                  Plain-English breakdowns of UV filters, retinoids, and barrier repair—written without hype or sponsored spin.{" "}
+                  <Link href="/blog" style={{ color: "var(--rose)", fontWeight: 600, textDecoration: "none" }}>Read journal →</Link>
+                </p>
+              </div>
+
+              <div className="ecosystem-card">
                 <div className="eco-icon"><Coins size={24} /></div>
                 <h3>Beauty Dupe Finder</h3>
                 <p>
-                  Save on marketing, pay for active ingredients. Swap premium luxury products for their drugstore active-equivalents and calculate your annual savings.
-                </p>
-              </div>
-
-              <div className="ecosystem-card wide" style={{ border: "1px solid rgba(252, 39, 121, 0.25)", background: "rgba(252, 39, 121, 0.02)" }}>
-                <div className="eco-icon" style={{ background: "rgba(252, 39, 121, 0.08)", color: "#fc2779" }}><Star size={24} /></div>
-                <h3 style={{ color: "#fc2779" }}>Enterprise B2B API</h3>
-                <p>
-                  We license our headless skincare recommendation engine to beauty brands and marketplaces worldwide via a simple REST API. Enterprise clients get a dedicated API key, monthly call quotas, and climate-aware product recommendations that adapt to their customers&apos; local tap water hardness and humidity. <a href="/b2b" style={{ color: "#fc2779", fontWeight: 600, textDecoration: "none" }}>View pricing →</a>
+                  Compare luxury skincare and makeup formulas against proven pharmacy alternatives with similar active profiles.{" "}
+                  <Link href="/tools/dupes" style={{ color: "var(--rose)", fontWeight: 600, textDecoration: "none" }}>Find dupes →</Link>
                 </p>
               </div>
             </div>
@@ -1002,53 +1011,13 @@ export default function AboutPage() {
         </section>
 
         {/* MEET THE FOUNDER */}
-        <section className="section rose" style={{ borderTop: "1px solid var(--rule)" }}>
-          <div className="inner" style={{ maxWidth: "880px", margin: "0 auto" }}>
-            <div className="founder-card">
-              <div className="founder-avatar">
-                <Image 
-                  src="/images/tanvir.png" 
-                  alt="Tanvir Khan — Founder" 
-                  fill 
-                  style={{ objectFit: "cover" }}
-                  sizes="80px"
-                />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <p className="eyebrow" style={{ marginBottom: "0.25rem" }}>Behind the Brand</p>
-                <h3 style={{ 
-                  fontFamily: "var(--font-playfair), serif", 
-                  fontSize: "1.5rem", 
-                  fontWeight: 700, 
-                  marginBottom: "0.45rem",
-                  color: "var(--ink)"
-                }}>
-                  Tanvir Khan <span style={{ fontSize: "0.85rem", fontWeight: 400, color: "var(--rose)", display: "inline-block", marginLeft: "6px" }}>— Founder</span>
-                </h3>
-                <p style={{ 
-                  fontSize: "0.94rem", 
-                  lineHeight: "1.65", 
-                  color: "var(--muted)",
-                  margin: 0
-                }}>
-                  With over 8 years of sourcing operations experience managing premium beauty brands (including MAC, Kama Ayurveda, and Forest Essentials), Tanvir created Mirha &amp; Co. to demystify skincare formulations and bring climate-aware, science-backed transparency directly to consumers and brands globally.
-                </p>
-                <div style={{ marginTop: "0.85rem", display: "flex", gap: "1.2rem", fontSize: "0.82rem", flexWrap: "wrap" }}>
-                  <a href="mailto:tanizcoldz@gmail.com" style={{ color: "var(--rose)", textDecoration: "none", fontWeight: 600 }}>tanizcoldz@gmail.com</a>
-                  <a href="https://www.linkedin.com/in/tanvir-khan-849b003a6/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--rose)", textDecoration: "none", fontWeight: 600 }}>LinkedIn →</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* HONESTY & ETHICS */}
         <section className="section honesty-section">
           <div className="inner two-col">
             <div>
-              <p className="eyebrow">Our Baseline</p>
+              <p className="eyebrow">Editorial Standards</p>
               <h2 className="section-title">
-                Honest curation.
+                Honest research.
                 <span style={{ color: "var(--rose)" }}>No pretending.</span>
               </h2>
               <div className="img-wrap side-img" style={{ height: "300px", marginTop: "1.5rem" }}>
@@ -1068,7 +1037,7 @@ export default function AboutPage() {
                   <h3>Real Curation, Not Fake Testing</h3>
                 </div>
                 <p>
-                  We don&apos;t pretend to personally test thousands of bottles in a laboratory. Our picks are based on deep clinical literature, formulation analysis, and aggregate user reviews. We tell you exactly where the facts come from.
+                  We don&apos;t pretend to personally test thousands of bottles in a laboratory. Our picks are based on clinical literature, formulation analysis, and verified regional data. We tell you exactly where the facts come from.
                 </p>
               </div>
 
@@ -1078,35 +1047,81 @@ export default function AboutPage() {
                   <h3>Education, Not Medical Advice</h3>
                 </div>
                 <p>
-                  We share skincare science and ingredient analysis to help you understand your products. But serious skin concerns, breakouts, or persistent irritation require a dermatologist. We are here to educate, not to diagnose.
+                  We share skincare science and ingredient analysis to help you understand your products. Persistent acne, rosacea, or medical skin concerns require a licensed dermatologist.
                 </p>
               </div>
 
               <div className="honesty-card">
                 <div className="honesty-card-header">
                   <span className="honesty-badge">03</span>
-                  <h3>Transparent Affiliation</h3>
+                  <h3>Transparent Disclosures</h3>
                 </div>
                 <p>
-                  We use affiliate links to support the platform&apos;s hosting and maintenance costs. But our recommendations are completely unbiased. If a highly-rated sunscreen leaves a visible white cast or breaks people out, we say so.
+                  Affiliate links and advertising help keep our diagnostic tools free for everyone worldwide. Our editorial picks remain independent—if a popular sunscreen leaves a white cast or clogs pores, we say so.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* COLLABORATIONS / BRAND REGISTRATION */}
+        {/* COLLABORATIONS / BRAND PARTNERSHIPS */}
         <section id="collab" className="section rose" style={{ borderTop: "1px solid var(--rule)" }}>
-          <div className="inner" style={{ maxWidth: "800px", margin: "0 auto", textAlign: "center" }}>
-            <p className="eyebrow" style={{ justifyContent: "center" }}>Enterprise Partnerships</p>
+          <div className="inner" style={{ maxWidth: "760px", margin: "0 auto", textAlign: "center" }}>
+            <p className="eyebrow" style={{ justifyContent: "center" }}>Brands, Partnerships &amp; Investor Relations</p>
             <h2 className="section-title">
-              Integrate the API
-              <span style={{ fontSize: "clamp(1.6rem, 4vw, 2.8rem)" }}>Power your recommendations with Mirha&nbsp;&amp;&nbsp;Co.</span>
+              Feature Your Brand on Mirha &amp; Co.
+              <span style={{ fontSize: "clamp(1.35rem, 3.4vw, 2.2rem)" }}>Product listings, global sponsorships &amp; strategic inquiries.</span>
             </h2>
-            <p style={{ color: "var(--muted)", marginBottom: "2rem", fontSize: "0.98rem", lineHeight: "1.7" }}>
-              Are you an enterprise beauty brand or marketplace looking to integrate a climate-aware skincare recommendation engine into your platform? We provide a headless B2B API that sends your customers personalised routines based on their local water hardness, humidity and temperature — all via a simple REST call. Interested in a pilot or a custom SLA? Reach out directly at <strong style={{ color: "var(--rose)" }}>tanizcoldz@gmail.com</strong> or submit your details below.
+            <p style={{ color: "var(--muted)", marginBottom: "1rem", fontSize: "0.96rem", lineHeight: "1.7" }}>
+              Building a skincare or beauty brand? Submit your products for formulation indexing, climate-matched placement, or editorial spotlights reaching readers across the US, UK, Canada, Australia, and India—or explore our{" "}
+              <Link href="/b2b" style={{ color: "var(--rose)", fontWeight: 600, textDecoration: "none" }}>climate recommendation API</Link>.
+            </p>
+            <p style={{ color: "var(--muted)", marginBottom: "2rem", fontSize: "0.9rem", lineHeight: "1.6" }}>
+              For brand placements, press, or strategic &amp; investor inquiries, contact{" "}
+              <strong style={{ color: "var(--rose)" }}>tanizcoldz@gmail.com</strong> or submit your details below.
             </p>
             <CollabForm />
+          </div>
+        </section>
+
+        {/* FOUNDER NOTE — CLEANLY PLACED AT THE BOTTOM */}
+        <section className="section" style={{ borderTop: "1px solid var(--rule)", paddingTop: "3.5rem", paddingBottom: "3.5rem" }}>
+          <div className="inner" style={{ maxWidth: "880px", margin: "0 auto" }}>
+            <div className="founder-card">
+              <div className="founder-avatar">
+                <Image 
+                  src="/images/tanvir.png" 
+                  alt="Tanvir Khan — Founder" 
+                  fill 
+                  style={{ objectFit: "cover" }}
+                  sizes="80px"
+                />
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <p className="eyebrow" style={{ marginBottom: "0.25rem" }}>Behind the Platform</p>
+                <h3 style={{ 
+                  fontFamily: "var(--font-playfair), serif", 
+                  fontSize: "1.45rem", 
+                  fontWeight: 700, 
+                  marginBottom: "0.45rem",
+                  color: "var(--ink)"
+                }}>
+                  Founded by Tanvir Khan
+                </h3>
+                <p style={{ 
+                  fontSize: "0.93rem", 
+                  lineHeight: "1.65", 
+                  color: "var(--muted)",
+                  margin: 0
+                }}>
+                  Drawing on over 8 years of sourcing and operations experience across beauty brands including MAC, Kama Ayurveda, and Forest Essentials, Tanvir built Mirha &amp; Co. to bring climate-aware, transparent skincare research to readers worldwide.
+                </p>
+                <div style={{ marginTop: "0.85rem", display: "flex", gap: "1.2rem", fontSize: "0.82rem", flexWrap: "wrap" }}>
+                  <a href="mailto:tanizcoldz@gmail.com" style={{ color: "var(--rose)", textDecoration: "none", fontWeight: 600 }}>tanizcoldz@gmail.com</a>
+                  <a href="https://www.linkedin.com/in/tanvir-khan-849b003a6/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--rose)", textDecoration: "none", fontWeight: 600 }}>LinkedIn →</a>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1115,18 +1130,18 @@ export default function AboutPage() {
           <div className="cta-box">
             <h2>Your routine, simplified.</h2>
             <p>
-              Stop guessing. Compare ingredients, understand formulations, and build a routine that actually matches your skin&apos;s needs.
+              Explore our global skincare guides, check your city&apos;s tap water hardness, or verify product batch codes in seconds.
             </p>
 
             <div className="btn-row">
-              <Link href="/b2b" className="btn primary">
-                View B2B Enterprise API
+              <Link href="/blog" className="btn primary">
+                Explore Research Journal
               </Link>
               <Link href="/tools/routine" className="btn secondary">
                 Build a Routine
               </Link>
-              <Link href="/tools/ingredients" className="btn secondary">
-                Check Ingredients
+              <Link href="/makeup" className="btn secondary">
+                Check Batch Expiry
               </Link>
             </div>
           </div>
