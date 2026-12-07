@@ -24,6 +24,7 @@ import {
 import { QuizAnswers, RoutineRecommendation, generateRoutine } from '@/lib/routineEngine';
 import RoutineResult from './RoutineResult';
 import { useRoutineAnalytics } from '@/lib/hooks/useRoutineAnalytics';
+import { useGlobalization } from './GlobalizationContext';
 import { useSearchParams } from 'next/navigation';
 
 interface AnswerOption {
@@ -130,14 +131,14 @@ const QUIZ_STEPS: StepConfig[] = [
         label: 'Under ₹500 / product',
         badge: 'Pharmacy & Drugstore',
         iconName: 'tag',
-        description: 'Smart essential formulations with proven actives (The Derma Co, Simple, Sebamed).',
+        description: 'Smart essential formulations with proven actives (Simple, Sebamed, CeraVe, The Derma Co).',
       },
       {
         id: 'under_1000',
         label: 'Under ₹1,000 / product',
         badge: 'Clinical Favorite',
         iconName: 'zap',
-        description: 'Cult clinical actives & derm brands (The Ordinary, Minimalist, Re\'equil, Formularx).',
+        description: 'Cult clinical actives & derm brands (The Ordinary, La Roche-Posay, Minimalist, Formularx).',
       },
       {
         id: 'under_2000',
@@ -151,9 +152,11 @@ const QUIZ_STEPS: StepConfig[] = [
 ];
 
 const CLIMATE_PRESETS = [
-  { city: "Mumbai (Summer/Monsoon)", temp: 38, humidity: 82, label: "💧 Mumbai", countryCode: "IN" },
-  { city: "Delhi (Winter)", temp: 12, humidity: 25, label: "❄️ Delhi", countryCode: "IN" },
-  { city: "Bangalore (Moderate)", temp: 24, humidity: 50, label: "🍃 Bangalore", countryCode: "IN" },
+  { city: "New York (Temperate)", temp: 22, humidity: 55, label: "New York", countryCode: "US" },
+  { city: "London (Cool/Damp)", temp: 14, humidity: 78, label: "London", countryCode: "GB" },
+  { city: "Sydney (Coastal UV)", temp: 23, humidity: 65, label: "Sydney", countryCode: "AU" },
+  { city: "Mumbai (Summer/Monsoon)", temp: 38, humidity: 82, label: "Mumbai", countryCode: "IN" },
+  { city: "Delhi (Winter)", temp: 12, humidity: 25, label: "Delhi", countryCode: "IN" },
 ];
 
 function RenderQuizIcon({ name, isSelected }: { name: string; isSelected: boolean }) {
@@ -193,6 +196,7 @@ function RenderQuizIcon({ name, isSelected }: { name: string; isSelected: boolea
 
 export default function RoutineQuiz() {
   const { trackQuizStart, trackQuizComplete } = useRoutineAnalytics();
+  const { formatPrice } = useGlobalization();
 
   const [climate, setClimate] = useState<{ temp: number; humidity: number; city: string; countryCode?: string } | undefined>({
     temp: 38,
@@ -1132,7 +1136,13 @@ export default function RoutineQuiz() {
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '6px 8px', marginBottom: '6px' }}>
                       <span className="rq-option-label" style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
-                        {answer.label}
+                        {answer.id === 'under_500'
+                          ? `Under ${formatPrice(500)} / product`
+                          : answer.id === 'under_1000'
+                          ? `Under ${formatPrice(1000)} / product`
+                          : answer.id === 'under_2000'
+                          ? `Under ${formatPrice(2000)} / product`
+                          : answer.label}
                         {isPrimary && (
                           <span className="rq-concern-order-badge">
                             {answers.secondaryConcern ? '1 · Primary' : 'Selected'}

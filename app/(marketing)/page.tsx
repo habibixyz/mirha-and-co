@@ -1644,7 +1644,7 @@ export default function BeautyShopPage() {
 
         <ShopFilterClientLazy />
 
-        {/* ── Cultural Protocol & Field Guide ── */}
+        {/* ── Global Clinical Field Guides ── */}
         <section className="section" style={{ paddingTop: "28px", paddingBottom: "28px" }}>
           <div
             className="section-head"
@@ -1654,43 +1654,91 @@ export default function BeautyShopPage() {
             }}
           >
             <div>
-              <p className="eyebrow" style={{ color: "#fc2779" }}>Cultural Field Guide</p>
-              <h2>Late-Night Screens &amp; Climate Protocols.</h2>
+              <p className="eyebrow" style={{ color: "#fc2779" }}>Clinical Field Guides</p>
+              <h2>Global Skincare &amp; Climate Protocols.</h2>
             </div>
-            <span>Field-tested routines for screen fatigue, humidity &amp; all-nighters.</span>
+            <span>Evidence-based guides for hard water, daily UV filters &amp; clinical actives.</span>
           </div>
 
-          <div className="gta-spotlight-section">
-            <Link
-              href="/blog/gta-6-gamer-skincare-dark-circles-headset-acne-india"
-              className="gta-spotlight-card"
-            >
-              <Image
-                src="https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/gta6_minimalist_studio_banner.jpg"
-                alt="The GTA 6 All-Nighter Skincare Guide - Beat Gamer Skin, Dark Circles & Headset Acne in Indian Weather"
-                fill
-                className="gta-spotlight-img"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 760px, 760px"
-              />
-              <div className="gta-spotlight-overlay">
-                <div className="gta-spotlight-info">
-                  <span className="gta-spotlight-badge">
-                    <span className="gta-pulse-dot" />
-                    GTA VI Survival Protocol
-                  </span>
-                  <h3 className="gta-spotlight-title">
-                    How to Beat 'Gamer Skin', Dark Circles &amp; Headset Acne
-                  </h3>
-                  <p className="gta-spotlight-desc">
-                    Field-tested night routine for screen fatigue, AC dehydration &amp; Indian humidity.
-                  </p>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "16px",
+              marginTop: "12px",
+            }}
+          >
+            {[
+              {
+                href: "/blog/hard-water-skin-hair-loss-us-uk-canada-australia-2026",
+                img: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/hard_water_mineral_fix_banner.jpg",
+                tag: "US · UK · CA · AU",
+                title: "Hard Water Acne & Hair Shedding: The Mineral Fix",
+              },
+              {
+                href: "/blog/la-roche-posay-anthelios-vs-cerave-sunscreen-us-uk-guide",
+                img: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/clinical_daily_spf_banner.jpg",
+                tag: "Clinical SPF",
+                title: "La Roche-Posay vs. CeraVe vs. Neutrogena SPF Guide",
+              },
+              {
+                href: "/blog/retinol-vs-adapalene-vs-azelaic-acid-clinical-guide",
+                img: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/retinol_adapalene_azelaic_banner.jpg",
+                tag: "Actives Guide",
+                title: "Retinol vs. Adapalene vs. Azelaic Acid: Where to Start",
+              },
+            ].map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  borderRadius: "14px",
+                  overflow: "hidden",
+                  border: "1px solid rgba(155, 126, 107, 0.22)",
+                  background: "rgba(255, 255, 255, 0.04)",
+                  textDecoration: "none",
+                }}
+              >
+                <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9" }}>
+                  <Image
+                    src={guide.img}
+                    alt={guide.title}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, 360px"
+                    style={{ objectFit: "cover" }}
+                  />
                 </div>
-                <span className="gta-spotlight-cta">
-                  <span>Read Guide</span>
-                  <ArrowRight size={13} />
-                </span>
-              </div>
-            </Link>
+                <div style={{ padding: "14px 16px" }}>
+                  <span
+                    style={{
+                      display: "inline-block",
+                      fontSize: "10px",
+                      fontWeight: 700,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "#fc2779",
+                      marginBottom: "6px",
+                    }}
+                  >
+                    {guide.tag}
+                  </span>
+                  <h3
+                    style={{
+                      margin: 0,
+                      fontSize: "15px",
+                      lineHeight: 1.35,
+                      fontWeight: 600,
+                      color: "inherit",
+                    }}
+                  >
+                    {guide.title}
+                  </h3>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 
@@ -1707,8 +1755,8 @@ export default function BeautyShopPage() {
               <p>We look at actives, texture and routine fit before the label hype.</p>
             </div>
             <div>
-              <small>Indian reality</small>
-              <p>Humidity, sun, hard water, budget and availability matter here.</p>
+              <small>Climate reality</small>
+              <p>Humidity, UV index, tap water hardness, budget and availability matter here.</p>
             </div>
             <div>
               <small>Avoid-if notes</small>
