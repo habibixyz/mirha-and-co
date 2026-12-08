@@ -161,6 +161,10 @@ export default function RootLayout({
   >
     <head suppressHydrationWarning>
       <meta name="google-adsense-account" content="ca-pub-3875311247701868" />
+      <meta
+        name="impact-site-verification"
+        {...({ value: "a3367bbe-5eff-4d50-975c-576c66e4d428" } as Record<string, string>)}
+      />
       <script
         async
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3875311247701868"
