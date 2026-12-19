@@ -418,6 +418,12 @@ export default function MakeupPage() {
                 { label: "Rare Beauty", id: "rare-beauty" },
                 { label: "Fenty Beauty", id: "fenty" },
                 { label: "Neutrogena", id: "neutrogena" },
+                { label: "Glossier", id: "glossier" },
+                { label: "NARS Cosmetics", id: "nars" },
+                { label: "Kiehl's", id: "kiehls" },
+                { label: "Lancôme", id: "lancome" },
+                { label: "YSL Beauty", id: "ysl" },
+                { label: "Drunk Elephant", id: "drunk-elephant" },
               ].map((b) => (
                 <Link
                   key={b.id}

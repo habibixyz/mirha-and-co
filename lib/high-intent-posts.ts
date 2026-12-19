@@ -15,6 +15,147 @@ export interface HighIntentPost {
 
 export const HIGH_INTENT_POSTS: HighIntentPost[] = [
   {
+    slug: "chelating-shampoos-hard-water-hair-us-uk-canada-australia",
+    title: "Best Chelating Shampoos for Hard Water Hair Loss & Brassiness (US, UK, CA & AU)",
+    category: "HAIR",
+    excerpt: "Living in London, Phoenix, Los Angeles, Calgary, or Perth and noticing brittle, brassy, or tangling hair that regular shampoo won't fix? Here is how chelating cleansers remove metal and calcium buildup.",
+    readTime: "7 min",
+    date: "December 2026",
+    thumbnail: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/chelating_shampoo_hard_water_editorial.jpg",
+    tags: ["chelating shampoo", "hard water hair", "metal dx", "us", "uk", "canada", "australia", "hair breakage", "brassiness"],
+    asins: ["B09B1FXGR3"],
+    sections: [
+      {
+        title: "Why Regular Clarifying Shampoos Fail in Hard-Water Cities",
+        body: [
+          "If your hair feels gummy at the roots, turns brassy weeks after a salon gloss, or snaps easily when wet in **London**, **Los Angeles**, **Phoenix**, **Houston**, **Calgary**, or **Perth**, a standard clarifying shampoo will not solve it.",
+          "Regular clarifying shampoos use strong detergents to strip leftover dry shampoo, silicone, and scalp oil. They do **not** break the bond between hair keratin and dissolved metal ions—specifically **calcium, magnesium, iron, and copper** carried by tap water and old household pipes.",
+          "Over weeks, those positively charged minerals wedge inside the outer hair cuticle. Strands become stiff, lose elasticity, fade color faster, and tangle easily during brushing—which looks alarming in the shower drain even when your follicles are healthy."
+        ]
+      },
+      {
+        title: "What a Chelating Shampoo Actually Does (In Plain English)",
+        body: [
+          "A **chelating ingredient** acts like a microscopic claw: it wraps around dissolved metal and calcium ions on the hair shaft and neutralizes their electrical charge so water can rinse them cleanly down the drain.",
+          "On ingredient labels, look for **Glicoamine**, **Disodium EDTA**, **Tetrasodium EDTA**, **Sodium Gluconate**, or **Citric Acid** high enough in the formula to bind minerals during a 1–2 minute lather.",
+          "Why does **Glicoamine** (used in L'Oréal's Metal DX system) get so much attention from colorists? Most chelators only rinse surface mineral film, whereas glicoamine is small enough to penetrate inside the hair fiber and neutralize trapped copper before it causes oxidative breakage."
+        ]
+      },
+      {
+        title: "Clarifying vs. Chelating: Which Bottle Do You Need?",
+        body: [
+          "| Type | What It Removes | How Often to Use | Best Pick |",
+          "| :--- | :--- | :--- | :--- |",
+          "| **Clarifying Shampoo** | Silicone, hairspray, dry shampoo, scalp oil | Every 1–2 weeks | Gentle sulfate-free clarifying wash |",
+          "| **Chelating Shampoo** | Calcium, magnesium, copper, iron, chlorine | Every 1–2 weeks (or weekly above 250 ppm) | **L'Oréal Professionnel Metal DX Cleansing Cream** |",
+          "If you wash daily in very hard water (above 200 ppm), using a chelating shampoo every single day can dry out lengths. Rotate it **once every 7 to 10 days** alongside a hydrating everyday shampoo, and always follow with a light conditioner from mid-lengths down."
+        ],
+        sectionAsins: ["B09B1FXGR3"]
+      },
+      {
+        title: "How to Wash Hard-Water Hair Without Stripping Your Scalp",
+        body: [
+          "**1. Saturate hair thoroughly with lukewarm water first**, then work a coin-sized amount of chelating cream shampoo into your scalp for 60 seconds so it has time to bind minerals.",
+          "**2. Keep conditioner off the scalp if you get buildup easily**, focusing on the damp ends where calcium leaves cuticles roughest.",
+          "**3. Check your city water profile** in our [Global Tap Water Quality Audit](/water-quality/london) to see whether your area sits in the Soft (<60 ppm) or Very Hard (>180 ppm) range."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "winter-indoor-heating-skin-barrier-repair-us-uk-canada",
+    title: "Winter Heating Skin Barrier Repair: Stop Flaking & Tightness in New York, London & Toronto",
+    category: "SKINCARE",
+    excerpt: "When outdoor wind drops below freezing and indoor radiators pull indoor humidity under 25%, lightweight summer gels stop working. Here is the exact 3-step barrier protocol that stops winter flaking.",
+    readTime: "7 min",
+    date: "December 2026",
+    thumbnail: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/winter_barrier_cream_editorial.jpg",
+    tags: ["winter skincare", "skin barrier", "dry skin", "ceramides", "hyaluronic acid", "us", "uk", "canada", "eczema"],
+    asins: ["B01MYEZPC8", "B099MJH88B"],
+    sections: [
+      {
+        title: "Why Indoor Heating Wrecks Skin Faster Than Cold Wind",
+        body: [
+          "Across **New York**, **Boston**, **Chicago**, **Toronto**, **Montreal**, **Calgary**, and **London**, winter skin complaints follow the exact same timeline: you survive the cold commute fine, step into a heated apartment or office where indoor relative humidity sits around **15% to 25%**, and by evening your cheeks feel tight, red, and sting when you apply serum.",
+          "Here is the trap most people fall into: **applying a water-light hyaluronic acid serum onto dry skin inside a heated room actually pulls moisture out of deeper skin layers** if you do not seal it immediately with a richer cream.",
+          "Cold air holds very little water, and central heating drops indoor humidity even further. When that dry air pulls water off your face, your outer skin barrier develops microscopic cracks, letting irritants in and making even gentle cleansers sting."
+        ]
+      },
+      {
+        title: "What Works vs. What Makes Winter Dryness Worse",
+        body: [
+          "| Habit / Step | What Happens in Winter | Better Swap |",
+          "| :--- | :--- | :--- |",
+          "| **Foaming gel cleanser 2x/day** | Strips scarce surface lipids | Warm-water rinse in AM, gentle cream wash in PM |",
+          "| **Nightly glycolic or salicylic toner** | Over-exfoliates dry, slow-healing skin | Pause acids to 1 night/week until flaking stops |",
+          "| **Hyaluronic acid left unsealed** | Evaporates fast in 20% indoor humidity | Apply on damp skin, lock immediately with cream |"
+        ]
+      },
+      {
+        title: "The 3-Step Damp-Skin Winter Barrier Protocol",
+        body: [
+          "**Step 1 — Hydrate on damp skin (never bone-dry):** Right after patting your face so it is still slightly damp, press 2–3 drops of a humectant serum like **The Ordinary Hyaluronic Acid 2% + B5** across your cheeks and forehead. Vitamin B5 (panthenol) calms tightness while hyaluronic acid pulls water into the top layer.",
+          "**Step 2 — Seal within 30 seconds:** Immediately layer a fragrance-free, non-comedogenic barrier cream such as **Cetaphil Moisturising Cream** (rich in glycerin, niacinamide, and emollients). Locking the humectant in before it dries keeps moisture trapped for hours next to radiators.",
+          "**Step 3 — Keep morning SPF on:** Snow and winter cloud cover still let UV rays through, especially UVA that slows barrier recovery. Use a gentle daily sunscreen every morning."
+        ],
+        sectionAsins: ["B01MYEZPC8", "B099MJH88B"]
+      },
+      {
+        title: "Adjust Your Routine by City Climate",
+        body: [
+          "Living in **Vancouver** (cool and damp) vs. **Calgary** or **Boston** (cold, dry, or heated indoors) requires completely different moisturizer weights. Run your city in our [Climate Routine Builder](/tools/routine) or check local winter water hardness in [Global Water Audits](/water-quality/toronto)."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "azelaic-acid-vs-niacinamide-redness-post-acne-marks",
+    title: "Azelaic Acid vs. Niacinamide for Redness, Rosacea & Post-Acne Marks: Which One First?",
+    category: "SKINCARE",
+    excerpt: "Both fade post-breakout marks and calm blotchy skin, yet they work very differently. Here is how to pick between azelaic acid, niacinamide, and tranexamic acid—or layer them safely.",
+    readTime: "7 min",
+    date: "December 2026",
+    thumbnail: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/azelaic_niacinamide_redness_editorial.jpg",
+    tags: ["azelaic acid", "niacinamide", "tranexamic acid", "redness", "rosacea", "hyperpigmentation", "us", "uk", "canada", "australia"],
+    asins: ["B0DL92QM79", "B0CTTV91Z6"],
+    sections: [
+      {
+        title: "Why Red Marks and Brown Marks Need Different Solutions",
+        body: [
+          "After a pimple heals, two completely different marks can stay behind for months: **pink or red flat spots** (lingering dilated blood vessels under thin skin, common in fair-to-medium skin) and **brown or greyish dark spots** (excess melanin pigment, common in medium, olive, and deep skin tones).",
+          "People across the US, UK, Canada, and Australia often ask whether to buy **Azelaic Acid** or **Niacinamide** first. Both are gentle compared to harsh bleaching creams or strong retinoids, and both play nicely with daily sunscreen—but each shines at a different job."
+        ]
+      },
+      {
+        title: "How Each Ingredient Works (Without the Textbook Jargon)",
+        body: [
+          "**Azelaic Acid (10% OTC; 15%–20% Rx):** Calms overactive blood-vessel flushing (which is why dermatologists love it for rosacea), gently unclogs pores, and slows down pigment cells only where they are overproducing melanin.",
+          "**Niacinamide (4%–10% Vitamin B3):** Stops excess pigment packets from transferring up into visible surface skin cells, dials down midday oiliness, and tells your skin to produce more of its own natural ceramides.",
+          "**Tranexamic Acid (TXA, 2%–5%):** Works upstream of melanin production to calm stubborn post-inflammatory dark spots and melasma patches—and pairs seamlessly alongside niacinamide in modern serums like **Anua Niacinamide 10% + TXA 4%**."
+        ]
+      },
+      {
+        title: "Which One Should You Start First?",
+        body: [
+          "| Primary Skin Complaint | Best First Pick | Why It Wins |",
+          "| :--- | :--- | :--- |",
+          "| **Flushing, rosacea bumps, red post-acne marks** | **Azelaic Acid (10%–15%)** | Directly calms vascular redness and inflammation |",
+          "| **Brown post-acne dark spots + oily T-zone** | **Niacinamide + TXA Serum** | Blocks pigment transfer while balancing sebum |",
+          "| **Easily irritated or peeling skin barrier** | **Niacinamide (4%–5%) in Moisturizer** | Strengthens ceramides before adding any acid |"
+        ],
+        sectionAsins: ["B0DL92QM79", "B0CTTV91Z6"]
+      },
+      {
+        title: "Can You Use Azelaic Acid and Niacinamide Together?",
+        body: [
+          "**Yes—they are one of the safest, most effective duos in skincare.** Neither deactivates the other, and neither makes you sun-sensitive.",
+          "**Simple daily pairing:** Apply a niacinamide + TXA serum or a lightweight ceramide gel like **CeraVe Oil Control Gel Cream** in the morning under SPF 50, and use azelaic acid on dry skin at night 3–5 times a week.",
+          "Want to check whether your other serums conflict? Test your whole shelf in our [Ingredient Compatibility Checker](/tools/ingredients) or verify bottle freshness in the [Global Batch Code Checker](/makeup)."
+        ]
+      }
+    ]
+  },
+  {
     slug: "hard-water-skin-hair-loss-us-uk-canada-australia-2026",
     title: "Hard Water Acne & Hair Shedding in the US, UK, Canada & Australia: The Mineral Fix",
     category: "SKINCARE",
