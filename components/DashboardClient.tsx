@@ -150,7 +150,14 @@ export function DashboardClient({ user, routines, recentJournal, stats, isPro = 
     }
   };
 
-  const [checkedStepsMap, setCheckedStepsMap] = useState<Record<string, number[]>>({});
+  const [checkedStepsMap, setCheckedStepsMap] = useState<Record<string, number[]>>(() => {
+    const initialList = Array.isArray(routines) ? routines : [];
+    const map: Record<string, number[]> = {};
+    initialList.forEach((r: any) => {
+      map[r.id] = r.metadata?.logs?.[today] || [];
+    });
+    return map;
+  });
   const [quickRating, setQuickRating] = useState<number>(0);
   const [quickHover, setQuickHover] = useState<number>(0);
   const [quickSubmitting, setQuickSubmitting] = useState(false);

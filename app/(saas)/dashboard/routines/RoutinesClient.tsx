@@ -71,7 +71,7 @@ const QUICK_REGIMEN_PRESETS = [
 
 function parseStepInfo(rawStep: string, defaultStepIdx: number, routineName: string) {
   let role = "";
-  let name = rawStep;
+  let name = rawStep.trim();
   let actives = "";
 
   const isPm = routineName.toLowerCase().includes("evening") || routineName.toLowerCase().includes("night") || routineName.toLowerCase().includes("pm");
@@ -79,7 +79,7 @@ function parseStepInfo(rawStep: string, defaultStepIdx: number, routineName: str
   if (rawStep.includes(":")) {
     const parts = rawStep.split(":");
     role = parts[0].trim();
-    name = parts.slice(1).join(":").trim();
+    name = parts.slice(1).join(":").trim() || role;
   } else {
     if (defaultStepIdx === 0) role = isPm ? "Double Cleanse" : "Gentle Cleanse";
     else if (defaultStepIdx === 1) role = isPm ? "Active Treatment" : "Hydrate & Target";
@@ -87,7 +87,7 @@ function parseStepInfo(rawStep: string, defaultStepIdx: number, routineName: str
     else role = isPm ? "Night Nourish" : "UV Defense";
   }
 
-  // Derive key actives heuristics for presentation
+  // Derive key actives heuristics only when an actual active/SPF is mentioned
   const lower = name.toLowerCase();
   if (lower.includes("snail") || lower.includes("mucin")) actives = "96% Snail Secretion · Sodium Hyaluronate";
   else if (lower.includes("centella") || lower.includes("cica")) actives = "Centella Asiatica · Hyaluronic Complex";
@@ -95,13 +95,77 @@ function parseStepInfo(rawStep: string, defaultStepIdx: number, routineName: str
   else if (lower.includes("ceramide") || lower.includes("barrier")) actives = "Ceramides NP/AP/EOP · Peptides";
   else if (lower.includes("sebamed") || lower.includes("gel")) actives = "Allantoin · Panthenol · Aloe Barbadensis";
   else if (lower.includes("low ph") || lower.includes("morning")) actives = "Tea Tree Leaf Oil · Betaine Salicylate";
-  else if (lower.includes("sun") || lower.includes("spf")) actives = "Broad Spectrum SPF 50+ PA++++";
+  else if ((lower.includes("sun") || lower.includes("spf")) && !GENERIC_STEP_NAMES.has(lower)) actives = "Broad Spectrum SPF 50+ PA++++";
   else if (lower.includes("niacinamide")) actives = "Niacinamide 10% · Zinc PCA 1%";
   else if (lower.includes("vitamin c")) actives = "L-Ascorbic Acid 15% · Ferulic Acid";
   else if (lower.includes("hyalur")) actives = "Multi-Molecular Hyaluronic Acid";
-  else actives = "Dermatologically Tested Actives";
+  else if (lower.includes("retinol") || lower.includes("retinoid")) actives = "Encapsulated Retinol · Barrier Lipids";
+  else actives = "";
 
   return { role, name, actives };
+}
+
+const GENERIC_STEP_NAMES = new Set([
+  "cleanser", "gentle cleanser", "double cleanse", "gentle cleanse", "face wash",
+  "toner", "essence", "toner / essence", "hydrate & target",
+  "serum", "treatment serum", "active treatment",
+  "moisturizer", "moisturiser", "barrier restore", "night nourish", "night cream", "eye cream",
+  "sunscreen", "spf", "sunscreen / spf", "uv defense", "exfoliant"
+]);
+
+const STOP_WORDS = new Set([
+  "the", "for", "with", "and", "skin", "face", "care", "gel", "cream",
+  "serum", "cleanser", "toner", "moisturizer", "moisturiser", "sunscreen",
+  "essence", "lotion", "wash", "daily", "hydrating", "gentle"
+]);
+
+function matchRoutineProduct(stepName: string) {
+  const clean = stepName.trim().toLowerCase().replace(/\s+/g, " ");
+  if (clean.length < 3 || GENERIC_STEP_NAMES.has(clean)) {
+    return undefined;
+  }
+
+  const tokens = clean
+    .replace(/[^a-z0-9%\s]/g, " ")
+    .split(/\s+/)
+    .filter((t) => t.length >= 3 && !STOP_WORDS.has(t));
+
+  let bestProduct: (typeof PRODUCTS)[number] | undefined;
+  let bestScore = 0;
+
+  for (const p of PRODUCTS) {
+    const pName = p.name.toLowerCase();
+    const pBrand = (p.brand || "").toLowerCase();
+
+    if (clean === pName) {
+      return p;
+    }
+
+    let score = 0;
+    if (clean.length >= 6 && (clean.includes(pName) || pName.includes(clean))) {
+      score += 10;
+    }
+
+    const brandMatched = pBrand.length >= 3 && clean.includes(pBrand);
+    if (brandMatched) score += 3;
+
+    let tokenHits = 0;
+    for (const token of tokens) {
+      if (pName.includes(token)) {
+        tokenHits++;
+      }
+    }
+
+    if (score > 0 || (brandMatched && tokenHits >= 1) || tokenHits >= 2) {
+      score += tokenHits * 2;
+      if (score > bestScore) {
+        bestScore = score;
+        bestProduct = p;
+      }
+    }
+  }
+
+  return bestScore >= 4 ? bestProduct : undefined;
 }
 
 function isLuxuryBrand(productName: string) {
@@ -192,11 +256,7 @@ export function RoutinesClient({ initialRoutines }: RoutinesClientProps) {
   // ── Match active steps to Amazon ASINs for 1-Click Bundle ──
   const matchedBundleItems = activeSteps.map((rawStep) => {
     const { name, role } = parseStepInfo(rawStep, 0, activeRoutine?.name || "");
-    const clean = name.toLowerCase();
-    const match = PRODUCTS.find((p) => {
-      const pName = p.name.toLowerCase();
-      return clean.includes(pName) || pName.includes(clean) || (clean.length > 8 && pName.includes(clean.slice(0, 15)));
-    });
+    const match = matchRoutineProduct(name);
     return { rawStep, name, role, product: match };
   });
 
@@ -270,6 +330,11 @@ export function RoutinesClient({ initialRoutines }: RoutinesClientProps) {
   const handleAddNewStep = async () => {
     if (!newStepInput.trim() || !activeRoutine) return;
     const newStep = newStepInput.trim();
+    if (newStep.includes(":") && !newStep.split(":").slice(1).join(":").trim()) {
+      setError("Please enter a product name after the category (e.g. Cleanser: CeraVe Hydrating Cleanser).");
+      return;
+    }
+    setError(null);
     const updatedSteps = [...activeSteps, newStep];
 
     setNewStepInput("");
@@ -1690,7 +1755,7 @@ export function RoutinesClient({ initialRoutines }: RoutinesClientProps) {
           </AnimatePresence>
 
           {/* ── 1-Click Amazon Refill Bundle Card ── */}
-          {activeSteps.length > 0 && (
+          {bundleAsins.length > 0 && (
             <div className="dash-bundle-card">
               <div className="dash-bundle-left">
                 <div className="dash-bundle-badge-row">
@@ -1989,11 +2054,17 @@ export function RoutinesClient({ initialRoutines }: RoutinesClientProps) {
                           </h3>
                         )}
 
-                        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.3rem" }}>
-                          <span className="step-actives-pill">
-                            <Droplets size={11} color="var(--dash-accent)" /> {actives}
-                          </span>
-                        </div>
+                        {(() => {
+                          const matchedProd = matchedBundleItems[idx]?.product;
+                          const displayActives = matchedProd?.specs?.["Key Ingredient"] || actives;
+                          return displayActives ? (
+                            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.3rem" }}>
+                              <span className="step-actives-pill">
+                                <Droplets size={11} color="var(--dash-accent)" /> {displayActives}
+                              </span>
+                            </div>
+                          ) : null;
+                        })()}
                       </div>
                     </div>
 
@@ -2021,14 +2092,14 @@ export function RoutinesClient({ initialRoutines }: RoutinesClientProps) {
                         >
                           <Coins size={13} /> Find Dupe (Save ~70%)
                         </Link>
-                      ) : (
+                      ) : matchedBundleItems[idx]?.product ? (
                         <span 
                           className="optimal-value-badge"
-                          title="This formulation is already an accessible, science-backed product."
+                          title="Verified affordable, science-backed product in our catalog."
                         >
                           <ShieldCheck size={13} /> Value Champion
                         </span>
-                      )}
+                      ) : null}
 
                       <button 
                         onClick={() => {

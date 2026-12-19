@@ -1,10 +1,11 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { prisma } from "./prisma";
 import { redisCache } from "./redis";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
-export async function getSession() {
+export const getSession = cache(async function getSession() {
   const cookieStore = await cookies();
   const sessionId = cookieStore.get("mirha_session")?.value;
 
@@ -55,7 +56,7 @@ export async function getSession() {
   }
 
   return session;
-}
+});
 
 export async function createSession(userId: string) {
   const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // 30 days

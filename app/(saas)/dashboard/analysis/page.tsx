@@ -14,20 +14,14 @@ export default async function AnalysisPage() {
   const user = session.user;
   const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
-  // Parallelize past analyses and 24h scan check; user and subscription are already in session.user
-  const [pastAnalyses, recentScan] = await Promise.all([
-    prisma.faceAnalysis.findMany({
-      where: { userId: session.userId },
-      orderBy: { createdAt: "desc" },
-      take: 5,
-    }),
-    prisma.faceAnalysis.findFirst({
-      where: {
-        userId: session.userId,
-        createdAt: { gte: twentyFourHoursAgo },
-      },
-    }),
-  ]);
+  const pastAnalyses = await prisma.faceAnalysis.findMany({
+    where: { userId: session.userId },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+  });
+
+  const latestScan = pastAnalyses[0];
+  const recentScan = latestScan && latestScan.createdAt >= twentyFourHoursAgo ? latestScan : null;
 
   const nextAvailableAt = recentScan
     ? new Date(recentScan.createdAt.getTime() + 24 * 60 * 60 * 1000).toISOString()

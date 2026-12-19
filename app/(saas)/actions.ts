@@ -343,7 +343,8 @@ export async function getJournalEntries() {
 
     const entries = await prisma.skinJournal.findMany({
       where: { userId: session.userId },
-      orderBy: { date: "desc" }
+      orderBy: { date: "desc" },
+      take: 50,
     });
 
     return entries.map(e => ({
@@ -389,6 +390,12 @@ export async function getDashboardData() {
         where: { userId: session.userId },
         take: 5,
         orderBy: { date: "desc" },
+        select: {
+          id: true,
+          date: true,
+          rating: true,
+          entry: true,
+        },
       }),
       prisma.skinJournal.count({
         where: { userId: session.userId }
