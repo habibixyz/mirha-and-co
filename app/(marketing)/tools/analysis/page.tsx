@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import FreeAnalysisToolClient from "./FreeAnalysisToolClient";
 import { getSession } from "@/lib/auth";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Free Daily AI Skin Scan | Mirha & Co.",
   description:

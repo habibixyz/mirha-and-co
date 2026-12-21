@@ -2,9 +2,7 @@ import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redisCache } from "@/lib/redis";
-import { GoogleGenerativeAI } from "@google/generative-ai";
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
+import { generateWithRetry } from "@/lib/ai";
 
 function isUrlSafeForSsrf(urlString: string): boolean {
   try {
@@ -210,11 +208,9 @@ export async function POST(req: Request) {
 
     let responseText = "";
     try {
-      const model = genAI.getGenerativeModel({ model: "gemini-3.6-flash" });
-      const result = await model.generateContent([prompt, imagePart]);
-      responseText = await result.response.text();
+      responseText = await generateWithRetry([prompt, imagePart]);
     } catch (primaryErr: any) {
-      console.error("Gemini 3.6 Flash generation failed:", primaryErr?.message || primaryErr);
+      console.error("AI skin analysis generation failed across all models:", primaryErr?.message || primaryErr);
       throw primaryErr;
     }
     const cleanText = responseText.replace(/```json|```/g, "").trim();
@@ -377,6 +373,15 @@ export async function POST(req: Request) {
     });
   } catch (error: any) {
     console.error("AI Analysis API Error:", error);
-    return NextResponse.json({ error: error.message || "Failed to analyze skin" }, { status: 500 });
+    const msg = String(error?.message || "");
+    const isOverloaded = msg.includes("503") || msg.includes("429") || msg.toLowerCase().includes("high demand") || msg.toLowerCase().includes("unavailable");
+    return NextResponse.json(
+      {
+        error: isOverloaded
+          ? "Our AI skin scanner is experiencing high demand right now. Please try again in a few seconds."
+          : "Unable to analyze this photo right now. Please try again with a clear, well-lit photo.",
+      },
+      { status: isOverloaded ? 503 : 500 }
+    );
   }
 }
