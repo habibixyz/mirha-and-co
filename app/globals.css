@@ -890,7 +890,7 @@ html.dark main {
 }
 
 html.dark .mirha-home {
-  background: #0f0e0d !important;
+  background: transparent !important;
   color: #f7f5f2 !important;
 }
 
@@ -1533,10 +1533,8 @@ html.dark .mg-tab.on,
 /* 5. BLOG PAGE */
 html.dark .journal-page,
 .dark .journal-page {
-  background-color: #0f0e0d !important;
-  background-image: 
-    radial-gradient(circle at 15% 5%, rgba(255, 77, 148,0.06) 0%, transparent 45%),
-    radial-gradient(circle at 85% 30%, rgba(255, 255, 255,0.02) 0%, transparent 55%) !important;
+  background-color: transparent !important;
+  background-image: none !important;
   color: #f7f5f2 !important;
 }
 
@@ -1954,9 +1952,52 @@ html.dark .routine-step,
 html.dark .tier-card,
 .dark .tier-card,
 html.dark .fragrance-rule,
-.dark .fragrance-rule {
+.dark .fragrance-rule,
+html.dark .highlight-box,
+.dark .highlight-box {
   background: #181716 !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #e6dcd2 !important;
+}
+
+html.dark .highlight-box p,
+.dark .highlight-box p,
+html.dark .routine-box p,
+.dark .routine-box p {
+  color: #e6dcd2 !important;
+}
+
+html.dark .post-body table,
+.dark .post-body table {
+  background: #181716 !important;
+}
+
+html.dark .post-body th,
+.dark .post-body th {
+  background: #211e1c !important;
+  color: #fc2779 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark .post-body td,
+.dark .post-body td {
+  color: #e6dcd2 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .expert-guide-card,
+.dark .expert-guide-card {
+  background: #181716 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark .expert-guide-card h4,
+.dark .expert-guide-card h4 {
+  color: #f6f3ee !important;
+}
+
+html.dark .expert-guide-card p,
+.dark .expert-guide-card p {
   color: #aba49d !important;
 }
 
@@ -2109,6 +2150,95 @@ html.dark .disclosure,
 html.dark .disclosure-label,
 .dark .disclosure-label {
   color: #8a8480 !important;
+}
+
+/* ── Subtle Beauty-Silk Ambient Background (0 JS, GPU-lightweight) ── */
+.mirha-ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  background:
+    radial-gradient(650px circle at 88% 12%, rgba(252, 39, 121, 0.055), transparent 65%),
+    radial-gradient(580px circle at 10% 78%, rgba(212, 154, 124, 0.065), transparent 62%),
+    radial-gradient(460px circle at 52% 42%, rgba(252, 39, 121, 0.025), transparent 70%);
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+.mirha-bg-motif {
+  position: absolute;
+  color: #8c664a;
+  opacity: 0.14;
+  user-select: none;
+}
+
+.mirha-motif-1 {
+  top: 90px;
+  right: 4%;
+  width: 170px;
+  height: 170px;
+  transform: rotate(12deg);
+}
+
+.mirha-motif-2 {
+  top: 42%;
+  left: 2%;
+  width: 185px;
+  height: 185px;
+  transform: rotate(-8deg);
+}
+
+.mirha-motif-3 {
+  bottom: 18%;
+  right: 5%;
+  width: 145px;
+  height: 145px;
+  color: #fc2779;
+  opacity: 0.11;
+  transform: rotate(-10deg);
+}
+
+.mirha-motif-4 {
+  bottom: 6%;
+  left: 5%;
+  width: 155px;
+  height: 155px;
+  transform: rotate(8deg);
+}
+
+@media (max-width: 768px) {
+  .mirha-bg-motif {
+    opacity: 0.09;
+  }
+  .mirha-motif-1 { width: 110px; height: 110px; right: -10px; }
+  .mirha-motif-2 { width: 120px; height: 120px; left: -16px; }
+  .mirha-motif-3 { width: 95px; height: 95px; right: -8px; }
+  .mirha-motif-4 { display: none; }
+}
+
+html.dark .mirha-ambient-bg,
+.dark .mirha-ambient-bg {
+  background:
+    radial-gradient(680px circle at 88% 12%, rgba(252, 39, 121, 0.07), transparent 65%),
+    radial-gradient(560px circle at 12% 80%, rgba(196, 138, 108, 0.05), transparent 62%),
+    radial-gradient(480px circle at 50% 45%, rgba(252, 39, 121, 0.03), transparent 70%);
+}
+
+html.dark .mirha-bg-motif,
+.dark .mirha-bg-motif {
+  color: #e6dcd2;
+  opacity: 0.08;
+}
+
+html.dark .mirha-motif-3,
+.dark .mirha-motif-3 {
+  color: #fc2779;
+  opacity: 0.08;
 }
 
 

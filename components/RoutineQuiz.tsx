@@ -777,17 +777,17 @@ export default function RoutineQuiz() {
 
         /* ── DARK MODE EXPLICIT RULES ── */
         html.dark .rq-container, .dark .rq-container {
-          background: radial-gradient(circle at 50% 0%, #111722 0%, #090d16 100%) !important;
+          background: radial-gradient(circle at 50% 0%, #171413 0%, #0f0e0d 100%) !important;
         }
         html.dark .rq-brand-pill, .dark .rq-brand-pill {
-          background: #141c2b !important;
-          border-color: #263348 !important;
-          color: #cbd5e1 !important;
+          background: #181615 !important;
+          border-color: rgba(255, 255, 255, 0.12) !important;
+          color: #e6dcd2 !important;
           box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
         }
-        html.dark .rq-title, .dark .rq-title { color: #ffffff !important; }
+        html.dark .rq-title, .dark .rq-title { color: #f6f3ee !important; }
         html.dark .rq-title em, .dark .rq-title em { color: #fda4af !important; }
-        html.dark .rq-subtitle, .dark .rq-subtitle { color: #94a3b8 !important; }
+        html.dark .rq-subtitle, .dark .rq-subtitle { color: #aba49d !important; }
         
         html.dark .rq-festive-alert, .dark .rq-festive-alert {
           background: rgba(245, 158, 11, 0.12) !important;
@@ -800,26 +800,26 @@ export default function RoutineQuiz() {
           color: #34d399 !important;
         }
 
-        html.dark .rq-step-meta-num { color: #e2e8f0 !important; }
-        html.dark .rq-step-meta-badge { color: #94a3b8 !important; }
-        html.dark .rq-progress-track { background: #1e293b !important; }
+        html.dark .rq-step-meta-num { color: #f6f3ee !important; }
+        html.dark .rq-step-meta-badge { color: #aba49d !important; }
+        html.dark .rq-progress-track { background: rgba(255, 255, 255, 0.1) !important; }
 
         html.dark .rq-card, .dark .rq-card {
-          background: #101622 !important;
-          border-color: #1e293b !important;
+          background: #181615 !important;
+          border-color: rgba(255, 255, 255, 0.1) !important;
           box-shadow: 0 10px 40px rgba(0,0,0,0.5) !important;
         }
-        html.dark .rq-card-question, .dark .rq-card-question { color: #ffffff !important; }
-        html.dark .rq-card-subtitle, .dark .rq-card-subtitle { color: #94a3b8 !important; }
+        html.dark .rq-card-question, .dark .rq-card-question { color: #f6f3ee !important; }
+        html.dark .rq-card-subtitle, .dark .rq-card-subtitle { color: #aba49d !important; }
 
         html.dark .rq-option-btn, .dark .rq-option-btn {
-          background: #141c2a !important;
-          border-color: #232f42 !important;
-          color: #f8fafc !important;
+          background: #1f1c1a !important;
+          border-color: rgba(255, 255, 255, 0.1) !important;
+          color: #f6f3ee !important;
         }
         html.dark .rq-option-btn:hover, .dark .rq-option-btn:hover {
-          background: #192436 !important;
-          border-color: #384860 !important;
+          background: #262220 !important;
+          border-color: rgba(252, 39, 121, 0.45) !important;
         }
         html.dark .rq-option-btn.active, .dark .rq-option-btn.active {
           border-color: #fc2779 !important;

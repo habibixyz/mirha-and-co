@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, AlertTriangle, AlertOctagon, HelpCircle, ArrowRight, Sun, Moon, Search, X, Trash2, Star, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, AlertTriangle, AlertOctagon, HelpCircle, ArrowRight, Sun, Moon, Search, X, Trash2, Star, Droplets, Clock, ShieldCheck, HeartPulse, Lightbulb, Feather, FlaskConical } from "lucide-react";
 import { PRODUCTS, getProductAffiliateUrl } from "@/lib/products";
 
 // ─── ACTIVE INGREDIENTS DEFINITION ──────────────────────────────────────────
@@ -251,7 +251,7 @@ const INGREDIENTS: ActiveIngredient[] = [
 
 interface QuickTemplate {
   name: string;
-  emoji: string;
+  iconKey: "droplets" | "clock" | "shield" | "heart";
   description: string;
   ingredients: string[];
 }
@@ -259,29 +259,42 @@ interface QuickTemplate {
 const QUICK_TEMPLATES: QuickTemplate[] = [
   {
     name: "Glass Skin Glow",
-    emoji: "💧",
+    iconKey: "droplets",
     description: "Brightens, hydrates, and evens skin tone.",
     ingredients: ["hyaluronic_acid", "niacinamide", "vitamin_c", "snail_mucin"]
   },
   {
     name: "Anti-Aging Starter",
-    emoji: "⏳",
+    iconKey: "clock",
     description: "Combats fine lines and boosts collagen safely.",
     ingredients: ["retinol", "hyaluronic_acid", "ceramides", "peptides"]
   },
   {
     name: "Acne-Clear Essentials",
-    emoji: "🛡️",
+    iconKey: "shield",
     description: "Clears pores and calms redness.",
     ingredients: ["salicylic_acid", "niacinamide", "centella", "panthenol"]
   },
   {
     name: "Barrier Recovery",
-    emoji: "🩹",
+    iconKey: "heart",
     description: "Deeply restores irritated or dry skin.",
     ingredients: ["ceramides", "hyaluronic_acid", "panthenol", "centella"]
   }
 ];
+
+function renderTemplateIcon(iconKey: QuickTemplate["iconKey"]) {
+  switch (iconKey) {
+    case "droplets":
+      return <Droplets size={17} />;
+    case "clock":
+      return <Clock size={17} />;
+    case "shield":
+      return <ShieldCheck size={17} />;
+    case "heart":
+      return <HeartPulse size={17} />;
+  }
+}
 
 interface SynergyRule {
   actives: [string, string];
@@ -1973,7 +1986,9 @@ export default function ActiveIngredientChecker() {
             {/* Quick Routine Templates */}
             <div className="templates-section">
               <div className="templates-label">
-                <span>💡 Quick Routine Templates</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  <Lightbulb size={13} color="#fc2779" /> Quick Routine Templates
+                </span>
               </div>
               <div className="templates-grid">
                 {QUICK_TEMPLATES.map((tpl) => {
@@ -1991,7 +2006,7 @@ export default function ActiveIngredientChecker() {
                         }
                       }}
                     >
-                      <div className="template-emoji">{tpl.emoji}</div>
+                      <div className="template-emoji" style={{ color: "#fc2779" }}>{renderTemplateIcon(tpl.iconKey)}</div>
                       <div className="template-info">
                         <div className="template-name">{tpl.name}</div>
                         <div className="template-desc">{tpl.description}</div>
@@ -2008,11 +2023,12 @@ export default function ActiveIngredientChecker() {
                 <span className="filter-label">Skin Type:</span>
                 <div className="filter-buttons">
                   {[
-                    { id: "sensitive", label: "Sensitive", emoji: "🧴" },
-                    { id: "dry", label: "Dry", emoji: "🌵" },
-                    { id: "oily", label: "Oily", emoji: "🧪" }
+                    { id: "sensitive", label: "Sensitive", Icon: Feather },
+                    { id: "dry", label: "Dry", Icon: Droplets },
+                    { id: "oily", label: "Oily", Icon: FlaskConical }
                   ].map(type => {
                     const active = selectedSkinTypes.includes(type.id);
+                    const Icon = type.Icon;
                     return (
                       <button
                         key={type.id}
@@ -2020,7 +2036,7 @@ export default function ActiveIngredientChecker() {
                         className={`filter-btn ${active ? "active" : ""}`}
                         onClick={() => toggleSkinType(type.id)}
                       >
-                        <span style={{ marginRight: '4px' }}>{type.emoji}</span> {type.label}
+                        <Icon size={13} style={{ marginRight: '5px', display: 'inline', verticalAlign: '-2px' }} /> {type.label}
                       </button>
                     );
                   })}
@@ -2030,13 +2046,14 @@ export default function ActiveIngredientChecker() {
                 <span className="filter-label">Target Concern:</span>
                 <div className="filter-buttons">
                   {[
-                    { id: "aging", label: "Anti-Aging", emoji: "⏳" },
-                    { id: "acne", label: "Acne", emoji: "🛡️" },
-                    { id: "dullness", label: "Dullness / Dark Spots", emoji: "☀️" },
-                    { id: "redness", label: "Redness / Rosacea", emoji: "🩹" },
-                    { id: "dryness", label: "Dryness", emoji: "💧" }
+                    { id: "aging", label: "Anti-Aging", Icon: Clock },
+                    { id: "acne", label: "Acne", Icon: ShieldCheck },
+                    { id: "dullness", label: "Dullness / Dark Spots", Icon: Sun },
+                    { id: "redness", label: "Redness / Rosacea", Icon: HeartPulse },
+                    { id: "dryness", label: "Dryness", Icon: Droplets }
                   ].map(concern => {
                     const active = selectedConcerns.includes(concern.id);
+                    const Icon = concern.Icon;
                     return (
                       <button
                         key={concern.id}
@@ -2044,7 +2061,7 @@ export default function ActiveIngredientChecker() {
                         className={`filter-btn ${active ? "active" : ""}`}
                         onClick={() => toggleConcern(concern.id)}
                       >
-                        <span style={{ marginRight: '4px' }}>{concern.emoji}</span> {concern.label}
+                        <Icon size={13} style={{ marginRight: '5px', display: 'inline', verticalAlign: '-2px' }} /> {concern.label}
                       </button>
                     );
                   })}
@@ -2372,13 +2389,13 @@ export default function ActiveIngredientChecker() {
                     <div className="products-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "16px" }}>
                       {matchingProducts.map((product) => {
                         const affiliateUrl = getProductAffiliateUrl(product, countryCode);
+                        const isInternal = affiliateUrl.startsWith("/");
                         const isCultBeauty = affiliateUrl.includes("cultbeauty");
                         return (
                           <a
                             key={product.id}
                             href={affiliateUrl}
-                            target="_blank"
-                            rel="noopener noreferrer sponsored"
+                            {...(!isInternal ? { target: "_blank", rel: "noopener noreferrer sponsored" } : {})}
                             className="product-card"
                           >
                             <div className="product-img-wrap">
@@ -2408,7 +2425,7 @@ export default function ActiveIngredientChecker() {
                                   </span>
                                 )}
                                 <span style={{ fontSize: "0.72rem", color: "#fc2779", display: "inline-flex", alignItems: "center", gap: "2px", fontWeight: 600 }}>
-                                  {isCultBeauty ? "Cult Beauty" : "Shop"} <ArrowRight size={10} />
+                                  {isInternal ? "Details" : isCultBeauty ? "Cult Beauty" : "Shop"} <ArrowRight size={10} />
                                 </span>
                               </div>
                             </div>

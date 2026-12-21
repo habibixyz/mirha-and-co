@@ -101,7 +101,9 @@ export const CONCERNS: Concern[] = [
   { slug: "oily-skin", name: "Oily Skin", category: "Oily Skin Care" },
   { slug: "dry-skin", name: "Dry Skin", category: "Dry Skin Care" },
   { slug: "acne", name: "Acne", category: "Acne Control" },
-  { slug: "hyperpigmentation", name: "Hyperpigmentation", category: "Pigmentation Care" }
+  { slug: "hyperpigmentation", name: "Hyperpigmentation", category: "Pigmentation Care" },
+  { slug: "barrier-repair", name: "Barrier Repair", category: "Barrier Care" },
+  { slug: "sensitive-redness", name: "Sensitive & Redness", category: "Calming Care" }
 ];
 
 // Recommends product ASINs for the given concern
@@ -112,7 +114,11 @@ export function getAsinsForConcern(concernSlug: string): string[] {
     case "dry-skin":
       return ["B099MJH88B", "B07DSC6CWP", "B00V4R0ET0"];
     case "acne":
-      return ["B0CTTV91Z6", "B0966C6TRX", "B00BQFTQW6"];
+      return ["B0CTTV91Z6", "B08CMS8P67", "B00BQFTQW6"];
+    case "barrier-repair":
+      return ["B0BDVG99J5", "B08FMCMGN6", "B07WZ2YTDR"];
+    case "sensitive-redness":
+      return ["B08CMS8P67", "B0DJGWH3TC", "B08XV3KZ84"];
     case "hyperpigmentation":
       default:
       return ["B09DLFCB69", "B095PRGHDX", "B08F9MF314"];
@@ -141,6 +147,10 @@ export function generatePostContent(city: City, concern: Concern) {
     skinAction = `Dry skin requires intense emollients and lipids to restore the intercellular cement of the skin barrier. Look for ceramide-packed formulas, glycerin, and squalane. Your goal is to lock in moisture and prevent flaking, especially in dry seasons or under constant AC air.`;
   } else if (concern.slug === "acne") {
     skinAction = `Acne-prone skin needs non-comedogenic, lightweight moisturization that won't trap acne-causing bacteria. Look for calming ingredients like Centella Asiatica (CICA) or green tea extract to reduce inflammation, paired with gentle exfoliating actives like Salicylic Acid or spot treatments like Benzoyl Peroxide.`;
+  } else if (concern.slug === "barrier-repair") {
+    skinAction = `A compromised skin barrier (stinging, tight after washing, sudden flaking) needs pause-and-repair care—not more exfoliants. Pause strong retinoids and AHAs/BHAs for 1–2 weeks, cleanse with a pH-balanced (5.0–5.5) non-stripping wash, and layer ceramides, panthenol (Vitamin B5), and low-molecular hyaluronic acid onto damp skin.`;
+  } else if (concern.slug === "sensitive-redness") {
+    skinAction = `Redness-prone and reactive skin flushes easily in heat, hard water, or dry indoor air. Look for fragrance-free, alcohol-free formulas rich in soothing Heartleaf (Houttuynia Cordata), Centella Asiatica, panthenol, and gentle non-stinging UV filters—and avoid harsh scrubs or high-percentage acids.`;
   } else {
     skinAction = `Hyperpigmentation is exacerbated by UV exposure and inflammation. The right moisturizer should contain skin-brightening actives like Alpha Arbutin, Vitamin C, or Niacinamide, which work synergistically with your daily sunscreen to fade dark spots, sun damage, and post-acne marks (PIH).`;
   }

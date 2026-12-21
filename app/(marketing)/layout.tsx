@@ -10,6 +10,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import SiteHeader from "@/components/SiteHeader";
 import NewsletterForm from "@/components/NewsletterForm";
 import FooterCollabForm from "@/components/FooterCollabForm";
+import BeautyAmbientBg from "@/components/BeautyAmbientBg";
 import CookieBanner from "@/components/CookieBanner";
 import { ChristmasSnowfall } from "@/components/ChristmasVibe";
 import BackToTop from "@/components/BackToTop";
@@ -202,6 +203,7 @@ export default function RootLayout({
 
  <ThemeProvider>
  <GlobalizationProvider initialLocale={locale} initialCurrency={currency}>
+  <BeautyAmbientBg />
   {/* Top announcement bar — slim, single line */}
   <div className="top-disclosure-bar">
     <span className="top-bar-saas-hook">

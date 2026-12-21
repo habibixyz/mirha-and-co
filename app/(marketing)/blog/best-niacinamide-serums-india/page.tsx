@@ -472,7 +472,7 @@ export default function BestNiacinamideSerumsPage() {
 
  <div className="routine-box">
  <div className="routine-box-label">Our Approach</div>
- <p style={{margin: 0, fontSize: "0.95rem", color: "#2c2826", lineHeight: 1.6}}>No paid placements. No gifted products. Affiliate links are disclosed in the footer — they never determine what gets recommended. Every recommendation is backed by clinical research and tested formulation analysis.</p>
+ <p style={{margin: 0, fontSize: "0.95rem", lineHeight: 1.6}}>No paid placements. No gifted products. Affiliate links are disclosed in the footer — they never determine what gets recommended. Every recommendation is backed by clinical research and tested formulation analysis.</p>
  </div>
 
  <hr className="post-rule" />

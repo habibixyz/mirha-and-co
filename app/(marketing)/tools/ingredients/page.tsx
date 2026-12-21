@@ -129,6 +129,55 @@ export default function IngredientsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <IngredientCheckerLoader />
+
+      <section
+        style={{
+          maxWidth: "1000px",
+          margin: "0 auto",
+          padding: "0 20px 48px",
+        }}
+      >
+        <div
+          className="rounded-2xl border border-[#e6dcd2] bg-white/80 p-6 sm:p-8 dark:border-white/10 dark:bg-[#181615]"
+        >
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#fc2779]">
+            How It Works · FAQ
+          </p>
+          <h2 className="mt-1 font-serif text-2xl font-normal text-[#1a1714] dark:text-[#f6f3ee]">
+            Using the Ingredient Compatibility Checker
+          </h2>
+
+          <div className="mt-5 grid gap-5 sm:grid-cols-3">
+            <div>
+              <h3 className="text-sm font-bold text-[#1a1714] dark:text-[#f6f3ee]">
+                1. What does this tool do?
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#6b625a] dark:text-[#aba49d]">
+                It checks whether your serums, acids, and retinoids are safe to layer together—spotting chemical conflicts (like Retinol + AHA/BHA) before they irritate your skin barrier.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-bold text-[#1a1714] dark:text-[#f6f3ee]">
+                2. How do I use it?
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#6b625a] dark:text-[#aba49d]">
+                Optionally tap your Skin Type or Concern to filter matching actives, then select <strong>2 or more ingredients</strong> (or a Quick Template) to generate your AM/PM schedule in the Routine Report.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-bold text-[#1a1714] dark:text-[#f6f3ee]">
+                3. Why split AM and PM?
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#6b625a] dark:text-[#aba49d]">
+                Some actives work best in the morning (like Vitamin C + SPF) while others increase sun sensitivity or clash if layered at once (like Retinol and exfoliating acids), so spacing them keeps your barrier calm.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {adSlot ? (
         <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "0 20px 24px" }}>
           <AdSlot slot={adSlot} format="auto" minHeight={100} />

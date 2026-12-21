@@ -101,7 +101,7 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
       if (!res.ok) {
         if (res.status === 429 || data.requiresSubscription) {
           setRequiresSubscription(true);
-          setErrorMsg(data.message || "Daily free scan limit reached (1 scan/day per IP). Open your free Dashboard for unlimited scans.");
+          setErrorMsg(data.message || "Weekly free scan limit reached (1 scan every 7 days per account).");
         } else {
           setErrorMsg(data.error || data.message || "Analysis failed. Please try another photo.");
         }
@@ -546,7 +546,7 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
 
       {/* Header & Status Section */}
       <header className="hero-editorial" style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%", margin: "0 auto" }}>
-        <div className="eyebrow-line">1 free scan every 24 hours · 1 photo per device</div>
+        <div className="eyebrow-line">1 free scan every 7 days · Requires free Mirha &amp; Co. account</div>
         
         <h1 className="hero-h1" style={{ margin: "0 auto 16px" }}>
           See what your skin is <em>actually</em> doing.
@@ -559,11 +559,11 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
         <div className="status-bar-box" style={{ margin: "20px auto 0" }}>
           <div className="status-left">
             <span className="status-dot-indicator"></span>
-            <b>1 free scan available today</b>
+            <b>1 free scan per week</b>
             <span className="badge-active-tag">Active</span>
-            <span>· Resets every 24 hours, per device</span>
+            <span>· Resets every 7 days, per account</span>
           </div>
-          <Link href="/dashboard/analysis">Unlock unlimited scans free in Dashboard →</Link>
+          <Link href="/dashboard/analysis">View past scan history in Dashboard →</Link>
         </div>
       </header>
 
@@ -591,7 +591,7 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
                   <Lock size={20} />
                 </div>
                 <h4>Sign in to Unlock Free Scan</h4>
-                <p>Join Mirha &amp; Co. to get 1 free AI skin scan every 24 hours, track your skin barrier progress over time, and unlock your personalized skincare dashboard.</p>
+                <p>Sign in with your free Mirha &amp; Co. account to run 1 free AI skin scan every 7 days and track your barrier progress over time.</p>
                 
                 {/* 1-Click Google Sign In (Required) */}
                 <a
@@ -893,7 +893,7 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
                 }}
               >
                 <div style={{ fontWeight: 600, marginBottom: "4px" }}>
-                  {requiresSubscription ? "Daily Free Scan Limit Reached" : "Analysis Notice"}
+                  {requiresSubscription ? "Weekly Free Scan Limit Reached" : "Analysis Notice"}
                 </div>
                 <div>{errorMsg}</div>
                 {requiresSubscription && (
@@ -903,7 +903,7 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
                       className="btn-editorial primary"
                       style={{ display: "inline-flex", alignItems: "center", gap: "6px", textDecoration: "none" }}
                     >
-                      Open Free Dashboard <ArrowRight size={14} />
+                      View Scan History <ArrowRight size={14} />
                     </Link>
                   </div>
                 )}
@@ -913,7 +913,7 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
 
           <div className="privacy-line-bar">
             <span className="dot">●</span>
-            <span>Photos are processed for this scan only and are never stored, sold, or used for marketing. One free scan is guaranteed per device every 24 hours.</span>
+            <span>Photos are processed for this scan only and are never stored, sold, or used for marketing. Free members get 1 scan every 7 days.</span>
           </div>
         </div>
 

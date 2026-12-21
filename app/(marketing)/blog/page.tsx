@@ -45,9 +45,9 @@ const catColors: Record<string, string> = {
 
 
 const paths = [
- { label: "AI SEARCH", title: "Ask Mirha by Concern", text: "Search oily skin, pigmentation, barrier repair, or budget picks.", href: "/dashboard/search" },
- { label: "SMART ROUTINE", title: "Build Your 4-Step Routine", text: "Get personalized cleanser, active, moisturizer & SPF for your skin type.", href: "/tools/routine" },
- { label: "CITY TELEMETRY", title: "City Tap Water & Hardness", text: "Check water mineral hardness in your city to protect your skin barrier.", href: "/saas" },
+ { label: "AI SEARCH", title: "Ask Mirha by Concern", text: "Search oily skin, pigmentation, barrier repair, or active conflicts.", href: "/dashboard/search" },
+ { label: "SMART ROUTINE", title: "Build Your 4-Step Routine", text: "Get a personalized cleanser, active, moisturizer & SPF for your climate.", href: "/tools/routine" },
+ { label: "CITY TELEMETRY", title: "City Tap Water & Hardness", text: "Check water mineral hardness in your city to protect your skin barrier.", href: "/tools/hard-water" },
 ];
 
 export default async function BlogIndex() {
@@ -83,10 +83,7 @@ export default async function BlogIndex() {
  <style>{`
  *, *::before, *::after { box-sizing: border-box; }
  .journal-page { 
- background-color: #faf8f5; 
- background-image: 
- radial-gradient(circle at 15% 5%, rgba(252, 39, 121,0.04) 0%, transparent 45%),
- radial-gradient(circle at 85% 30%, rgba(162,123,92,0.03) 0%, transparent 55%);
+ background-color: transparent; 
  color: #2b2826; 
  min-height: 100vh; 
  width: 100%;
@@ -131,6 +128,13 @@ export default async function BlogIndex() {
  -webkit-text-fill-color: transparent;
  animation: shine 6s linear infinite;
  }
+ html.dark .hero-title,
+ .dark .hero-title {
+ background: linear-gradient(135deg, #faf6f0 0%, #f0c2a8 50%, #fc2779 100%) !important;
+ background-size: 200% auto !important;
+ -webkit-background-clip: text !important;
+ -webkit-text-fill-color: transparent !important;
+ }
  .hero-title span {
  display: inline;
  font-family: var(--font-playfair), serif;
@@ -157,7 +161,7 @@ export default async function BlogIndex() {
  justify-content: center;
  min-height: 48px;
  padding: 0 2rem;
- border-radius: 12px;
+ border-radius: 999px;
  font-family: var(--font-dm-sans), sans-serif;
  font-size: 0.72rem;
  letter-spacing: 0.15em;
@@ -832,7 +836,7 @@ export default async function BlogIndex() {
  Beauty advice with <span>receipts.</span>
  </h1>
   <p className="hero-copy">
-  {localizeContent("Guides, comparisons, and routines for Indian skin: clear enough for beginners, useful enough for people who already know their actives.")}
+  Clinical guides, INCI breakdowns, and climate-smart routines—clear enough for beginners, detailed enough for ingredient nerds.
   </p>
  <div className="hero-actions">
  <Link href="/dashboard/search" prefetch={true} className="primary-btn">Search Mirha</Link>
@@ -843,20 +847,20 @@ export default async function BlogIndex() {
  <div className="journal-hero-visual">
  <MoleculeWrapper />
  <div className="visual-note">
- <p className="eyebrow" style={{ color: "#a27b5c" }}>Start here</p>
+ <p className="eyebrow" style={{ color: "#fc2779" }}>Formulation Lab</p>
  <h2>Find what works. Skip what does not.</h2>
  <p>
- Every guide points back to one thing: a routine you can actually use, buy, and stay consistent with.
+ Every guide maps back to real active percentages, climate fit, and a routine you can stick with.
  </p>
  </div>
  </div>
  </section>
 
  <div className="trust-strip">
- <div className="trust-item">{localizeContent("Indian skin + climate")}</div>
- <div className="trust-item">Ingredient reasoning</div>
- <div className="trust-item">Budget-aware picks</div>
- <div className="trust-item">Affiliate links disclosed</div>
+ <div className="trust-item">Climate &amp; water science</div>
+ <div className="trust-item">INCI breakdowns</div>
+ <div className="trust-item">Unbiased protocols</div>
+ <div className="trust-item">Free diagnostics</div>
  </div>
 
  <section className="path-section">
@@ -946,12 +950,12 @@ export default async function BlogIndex() {
   
   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: "1.5rem" }}>
   {[
-    { title: "Best Niacinamide Serum in India", excerpt: "Ranked by concentration, formulation quality, and real-world performance for hyperpigmentation and oil control.", slug: "best-niacinamide-serum-india", category: "SKINCARE" },
-    { title: "Hard Water Hair Loss in India", excerpt: "The definitive science-backed guide to preventing mineral buildup, hair fall, and dry scalp with chelating shampoos.", slug: "hard-water-hair-loss-india", category: "HAIR" },
-    { title: "Korean Skincare for Humid Climate", excerpt: "How to adapt the famous glass-skin routine for intense humidity without clogging pores or triggering acne.", slug: "korean-skincare-humid-climate", category: "SKINCARE" },
-    { title: "Best Sunscreen for Oily Skin", excerpt: "Zero white cast, non-comedogenic, matte finish sunscreens tested under peak Indian summer conditions.", slug: "best-sunscreen-for-oily-skin-india", category: "SKINCARE" },
-    { title: "Minimalist vs The Ordinary", excerpt: "A head-to-head comparison of active ingredients, carrier formulations, pricing, and skin results.", slug: "minimalist-vs-the-ordinary", category: "SKINCARE" },
-    { title: "Best Moisturizer under ₹500", excerpt: "Dermatologist-recommended budget moisturizers that repair your skin barrier without breaking the bank.", slug: "best-moisturizer-under-500", category: "SKINCARE" }
+    { title: "Christmas Skincare Guide: Glow Without Breaking Out", excerpt: "A simple 3-step holiday routine to keep your skin calm and glowing through late nights, sweets, and winter air.", slug: "christmas-holiday-party-skincare-guide-india-global", category: "SKINCARE" },
+    { title: "Best Chelating Shampoos for Hard Water Hair Loss", excerpt: "How EDTA and citric-acid chelating cleansers strip calcium and metal buildup in hard-water cities.", slug: "chelating-shampoos-hard-water-hair-us-uk-canada-australia", category: "HAIR" },
+    { title: "Azelaic Acid vs. Niacinamide for Redness & Marks", excerpt: "Pink post-acne redness vs. brown dark spots—how to pick the right active first or layer them safely.", slug: "azelaic-acid-vs-niacinamide-redness-post-acne-marks", category: "SKINCARE" },
+    { title: "Winter Heating Skin Barrier Repair Guide", excerpt: "Stop flaking and tightness when indoor radiators drop humidity—the 3-step damp-skin barrier protocol.", slug: "winter-indoor-heating-skin-barrier-repair-us-uk-canada", category: "SKINCARE" },
+    { title: "Hard Water Acne & Hair Shedding: The Mineral Fix", excerpt: "Why high calcium and magnesium tap water clogs pores and weakens hair—plus the exact chelating fix.", slug: "hard-water-skin-hair-loss-us-uk-canada-australia-2026", category: "HAIR" },
+    { title: "Retinol vs. Adapalene vs. Azelaic Acid", excerpt: "A side-by-side clinical breakdown of strength, purging risk, and which retinoid or acid to start first.", slug: "retinol-vs-adapalene-vs-azelaic-acid-clinical-guide", category: "SKINCARE" }
   ].map((guide) => (
   <a 
   key={guide.slug} 
@@ -1025,26 +1029,15 @@ export default async function BlogIndex() {
  
  <RegionalGuidesSelector currency={currency} />
 
- <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: "1.5rem" }}>
-  {(currency === "INR" ? [
+ <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "1.5rem" }}>
+  {[
     { cityName: "Mumbai", citySlug: "mumbai", concernName: "Oily Skin", concernSlug: "oily-skin" },
     { cityName: "Delhi", citySlug: "delhi", concernName: "Dry Skin", concernSlug: "dry-skin" },
-    { cityName: "Chennai", citySlug: "chennai", concernName: "Acne", concernSlug: "acne" },
-    { cityName: "Bangalore", citySlug: "bangalore", concernName: "Hyperpigmentation", concernSlug: "hyperpigmentation" },
-    { cityName: "Pune", citySlug: "pune", concernName: "Oily Skin", concernSlug: "oily-skin" },
-    { cityName: "Hyderabad", citySlug: "hyderabad", concernName: "Dry Skin", concernSlug: "dry-skin" },
-    { cityName: "Kolkata", citySlug: "kolkata", concernName: "Acne", concernSlug: "acne" },
-    { cityName: "Jaipur", citySlug: "jaipur", concernName: "Hyperpigmentation", concernSlug: "hyperpigmentation" }
-  ] : [
-    { cityName: "New York", citySlug: "new-york", concernName: "Oily Skin", concernSlug: "oily-skin" },
     { cityName: "London", citySlug: "london", concernName: "Dry Skin", concernSlug: "dry-skin" },
-    { cityName: "Dubai", citySlug: "dubai", concernName: "Acne", concernSlug: "acne" },
-    { cityName: "Singapore", citySlug: "singapore", concernName: "Hyperpigmentation", concernSlug: "hyperpigmentation" },
-    { cityName: "Sydney", citySlug: "sydney", concernName: "Oily Skin", concernSlug: "oily-skin" },
+    { cityName: "New York", citySlug: "new-york", concernName: "Oily Skin", concernSlug: "oily-skin" },
     { cityName: "Toronto", citySlug: "toronto", concernName: "Dry Skin", concernSlug: "dry-skin" },
-    { cityName: "Los Angeles", citySlug: "los-angeles", concernName: "Acne", concernSlug: "acne" },
-    { cityName: "Paris", citySlug: "paris", concernName: "Hyperpigmentation", concernSlug: "hyperpigmentation" }
-  ]).map((guide) => (
+    { cityName: "Sydney", citySlug: "sydney", concernName: "Acne", concernSlug: "acne" }
+  ].map((guide) => (
  <a 
  key={guide.citySlug+"-"+guide.concernSlug} 
  href={"/blog/best-moisturizer-for-"+guide.concernSlug+"-in-"+guide.citySlug}

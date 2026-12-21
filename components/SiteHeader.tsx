@@ -213,56 +213,83 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile & Full Navigation Drawer */}
-      {menuOpen && (
+      {/* Mobile & Full Navigation Drawer — always mounted for 60fps GPU slide */}
+      <div
+        className="site-header-drawer-overlay"
+        aria-hidden={!menuOpen}
+        style={{
+          position: "fixed",
+          inset: 0,
+          width: "100vw",
+          height: "100vh",
+          zIndex: 99999,
+          display: "flex",
+          pointerEvents: menuOpen ? "auto" : "none",
+          visibility: menuOpen ? "visible" : "hidden",
+          transition: "visibility 0.28s ease",
+        }}
+      >
+        {/* Backdrop */}
         <div
-          className="site-header-drawer-overlay"
-          style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, width: "100vw", height: "100vh", zIndex: 99999, display: "flex" }}
+          className="site-header-drawer-backdrop"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(10, 8, 7, 0.58)",
+            backdropFilter: "blur(10px)",
+            WebkitBackdropFilter: "blur(10px)",
+            opacity: menuOpen ? 1 : 0,
+            transition: "opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+          onClick={closeMenu}
+        />
+
+        {/* Drawer panel */}
+        <div
+          className="site-header-drawer-content flex h-full w-[330px] sm:w-[375px] max-w-[90vw] flex-col gap-3.5 rounded-r-3xl border-r border-[#e6dcd2] bg-[#fcfbf9]/95 px-5 py-5 shadow-2xl backdrop-blur-xl sm:gap-5 sm:px-6 sm:py-6 dark:border-white/12 dark:bg-[#141211]/95 dark:text-[#f7f5f2]"
+          style={{
+            zIndex: 100000,
+            overflowY: "auto",
+            overflowX: "hidden",
+            transform: menuOpen ? "translate3d(0, 0, 0)" : "translate3d(-104%, 0, 0)",
+            transition: "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)",
+            willChange: "transform",
+          }}
         >
-          {/* Backdrop */}
-          <div
-            className="site-header-drawer-backdrop"
-            style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, width: "100%", height: "100%", backgroundColor: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)" }}
-            onClick={closeMenu}
-          />
+          {/* Drawer Header */}
+          <div className="flex items-center justify-between border-b border-[#e5ded6] pb-3.5 dark:border-white/10 shrink-0">
+            <span className="font-bebas notranslate text-2xl tracking-[0.14em] text-[#11100f] dark:text-white">
+              MIRHA &amp; CO.
+            </span>
+            <button
+              onClick={closeMenu}
+              className="cursor-pointer rounded-full border border-transparent p-2 text-[#2b2826] transition-all duration-200 hover:border-[#fc2779]/30 hover:bg-[#fc2779]/10 hover:text-[#fc2779] active:scale-95 dark:text-[#f7f5f2] dark:hover:text-[#ff4d94]"
+              aria-label="Close Menu"
+            >
+              <X size={18} />
+            </button>
+          </div>
 
-          {/* Drawer panel */}
-          <div
-            className="site-header-drawer-content flex h-full w-[340px] sm:w-[380px] max-w-[92vw] flex-col gap-3.5 border-r border-[#ded7cf] bg-[#fcfbf9] px-4.5 py-4.5 shadow-2xl transition-colors duration-300 sm:gap-5 sm:px-6 sm:py-6 dark:border-white/15 dark:bg-[#141312] dark:text-[#f7f5f2]"
-            style={{ zIndex: 100000, overflowY: "auto", overflowX: "hidden" }}
-          >
-            {/* Drawer Header */}
-            <div className="flex items-center justify-between border-b border-[#e5ded6] pb-3 dark:border-white/10 shrink-0">
-              <span className="font-bebas notranslate text-2xl tracking-[0.12em] text-[#11100f] dark:text-white">
-                MIRHA &amp; CO.
-              </span>
-              <button
-                onClick={closeMenu}
-                className="cursor-pointer rounded-xl p-1.5 text-[#2b2826] transition-colors hover:bg-black/5 hover:text-[#fc2779] dark:text-[#f7f5f2] dark:hover:bg-white/10 dark:hover:text-[#ff4d94]"
-                aria-label="Close Menu"
-              >
-                <X size={20} />
-              </button>
+          {/* Section 1: Tools & Intelligence */}
+          <div className="flex flex-col gap-1">
+            <div className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#fc2779] sm:text-[11px] dark:text-[#ff4d94]">
+              Tools &amp; Intelligence
             </div>
-
-            {/* Section 1: Tools & Intelligence */}
-            <div className="flex flex-col gap-0.5">
-              <div className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#fc2779] sm:text-[11px] dark:text-[#ff4d94]">
-                Tools &amp; Intelligence
-              </div>
-              <Link
-                href="/tools/analysis"
-                onClick={handleNavClick}
-                className="rounded-lg px-3 py-1.5 text-[13.5px] font-semibold text-[#fc2779] transition-all hover:bg-[#ffe6f0] dark:text-[#ff4d94] dark:hover:bg-white/10"
-              >
-                Free Daily Skin Scan (1/Day)
-              </Link>
-              <Link
-                href="/tools"
-                onClick={handleNavClick}
-                className="rounded-lg px-3 py-1.5 text-[13.5px] font-semibold text-[#2b2826] transition-all hover:bg-[#ffe6f0] hover:text-[#fc2779] dark:text-[#f7f5f2] dark:hover:bg-white/10 dark:hover:text-[#ff4d94]"
-              >
-                Diagnostic Tools
+            <Link
+              href="/tools/analysis"
+              onClick={handleNavClick}
+              className="rounded-xl px-3.5 py-2 text-[13.5px] font-semibold text-[#fc2779] transition-all duration-150 hover:translate-x-1 hover:bg-[#fc2779]/10 dark:text-[#ff4d94] dark:hover:bg-white/10"
+            >
+              Free AI Skin Scanner
+            </Link>
+            <Link
+              href="/tools"
+              onClick={handleNavClick}
+              className="rounded-xl px-3.5 py-2 text-[13.5px] font-semibold text-[#2b2826] transition-all duration-150 hover:translate-x-1 hover:bg-[#ffe6f0]/70 hover:text-[#fc2779] dark:text-[#f7f5f2] dark:hover:bg-white/10 dark:hover:text-[#ff4d94]"
+            >
+              Diagnostic Tools
               </Link>
               <Link
                 href="/blog"
@@ -335,7 +362,7 @@ export default function SiteHeader() {
                 setIsLaunching(true);
                 handleNavClick();
               }}
-              className="mt-1 flex items-center justify-center gap-2 rounded-xl bg-[#fc2779] px-4 py-3 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition-all hover:bg-[#e01f69] active:scale-[0.98]"
+              className="mt-1 flex items-center justify-center gap-2 rounded-full bg-[#fc2779] px-5 py-3 text-[12.5px] font-bold uppercase tracking-[0.12em] text-white shadow-[0_10px_24px_rgba(252,39,121,0.28)] transition-all duration-200 hover:bg-[#e01f69] hover:shadow-[0_14px_28px_rgba(252,39,121,0.36)] active:scale-[0.98]"
             >
               {isLaunching ? (
                 <>
@@ -380,9 +407,8 @@ export default function SiteHeader() {
                 </div>
               </div>
             </div>
-          </div>
         </div>
-      )}
+      </div>
 
       {/* Fullscreen transition overlay removed in favor of instant streaming & top progress bar */}
     </header>

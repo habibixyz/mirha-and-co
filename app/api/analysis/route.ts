@@ -108,47 +108,47 @@ export async function POST(req: Request) {
       }
     }
 
-    // 3. Abuse Guardrail: 1 Free Scan per IP per Calendar Day (24h Window)
-    const todayStr = new Date().toISOString().split("T")[0]; // YYYY-MM-DD
-    const ipScanKey = `free_scan_ip:${ip}:${todayStr}`;
-    const userScanKey = userId ? `free_scan_user:${userId}:${todayStr}` : null;
+    // 3. Abuse Guardrail: 1 Free Scan per Account & IP per 7-Day Window
+    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+    const SEVEN_DAYS_SECS = 7 * 24 * 60 * 60;
+    const ipScanKey = `free_scan_ip_7d:${ip}`;
+    const userScanKey = `free_scan_user_7d:${userId}`;
 
-    const hasIpScannedToday = await redisCache.get<string>(ipScanKey);
-    const hasUserScannedToday = userScanKey ? await redisCache.get<string>(userScanKey) : null;
+    const hasIpScannedThisWeek = await redisCache.get<string>(ipScanKey);
+    const hasUserScannedThisWeek = await redisCache.get<string>(userScanKey);
 
     let recentDbScan = null;
-    if (userId && !isPro) {
-      const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    if (!user?.isAdmin) {
+      const sevenDaysAgo = new Date(Date.now() - SEVEN_DAYS_MS);
       recentDbScan = await prisma.faceAnalysis.findFirst({
         where: {
           userId,
-          createdAt: { gte: twentyFourHoursAgo },
+          createdAt: { gte: sevenDaysAgo },
         },
+        orderBy: { createdAt: "desc" },
       });
     }
 
-    const freeScanAlreadyUsed = !!(hasIpScannedToday || hasUserScannedToday || recentDbScan);
+    const freeScanAlreadyUsed = !user?.isAdmin && !!(hasIpScannedThisWeek || hasUserScannedThisWeek || recentDbScan);
     let useCredit = false;
 
-    if (!isPro) {
-      if (freeScanAlreadyUsed) {
-        // Free scan has been used today by this IP or User
-        if (hasCredits) {
-          useCredit = true;
-        } else {
-          const resetTime = new Date();
-          resetTime.setUTCHours(23, 59, 59, 999);
-          return NextResponse.json(
-            {
-              error: "Daily free scan limit reached (1 scan/day per IP).",
-              message:
-                "You have used your 1 free daily skin scan for today. Subscribe to Pro or buy a pass to perform additional scans!",
-              requiresSubscription: true,
-              nextAvailableAt: resetTime.toISOString(),
-            },
-            { status: 429 }
-          );
-        }
+    if (!user?.isAdmin && freeScanAlreadyUsed) {
+      if (hasCredits) {
+        useCredit = true;
+      } else {
+        const nextAvailable = recentDbScan
+          ? new Date(recentDbScan.createdAt.getTime() + SEVEN_DAYS_MS)
+          : new Date(Date.now() + SEVEN_DAYS_MS);
+        return NextResponse.json(
+          {
+            error: "Weekly free scan limit reached (1 scan every 7 days).",
+            message:
+              "You have used your 1 free skin scan for this week. Skin changes take 7 days to measure accurately—your next free scan unlocks next week.",
+            requiresSubscription: true,
+            nextAvailableAt: nextAvailable.toISOString(),
+          },
+          { status: 429 }
+        );
       }
     }
 
@@ -223,11 +223,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Failed to parse skin analysis report" }, { status: 500 });
     }
 
-    // Record the free daily scan rate limit usage in Redis (24h TTL)
-    await redisCache.set(ipScanKey, "1", { ex: 86400 });
-    if (userScanKey) {
-      await redisCache.set(userScanKey, "1", { ex: 86400 });
-    }
+    // Record the free weekly scan rate limit usage in Redis (7-day TTL)
+    await redisCache.set(ipScanKey, "1", { ex: SEVEN_DAYS_SECS });
+    await redisCache.set(userScanKey, "1", { ex: SEVEN_DAYS_SECS });
 
     // 5. Query products that match the AI's actual ingredient recommendations
     // Extract keywords from routineAdjustments text so products align with

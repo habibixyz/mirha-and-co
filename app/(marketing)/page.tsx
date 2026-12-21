@@ -88,7 +88,7 @@ export default function BeautyShopPage() {
     <main className="mirha-home">
       <style>{`
         .mirha-home {
-          background: #fbf7f1;
+          background: transparent;
           color: #161412;
           min-height: 100vh;
           font-family: 'DM Sans', sans-serif;
@@ -165,10 +165,19 @@ export default function BeautyShopPage() {
         }
 
         .saas-loop-item {
-          border: 1px solid #e3d8ce;
-          background: rgba(255, 255, 255, 0.5);
-          border-radius: 10px;
-          padding: 12px;
+          border: 1px solid rgba(227, 216, 206, 0.9);
+          background: rgba(255, 255, 255, 0.65);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border-radius: 14px;
+          padding: 13px 14px;
+          transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .saas-loop-item:hover {
+          border-color: rgba(252, 39, 121, 0.35);
+          transform: translateY(-2px);
+          box-shadow: 0 8px 22px rgba(22, 20, 18, 0.04);
         }
 
         .saas-loop-item small {
@@ -191,9 +200,9 @@ export default function BeautyShopPage() {
 
         .primary-btn,
         .secondary-btn {
-          min-height: 46px;
-          border-radius: 8px;
-          padding: 0 18px;
+          min-height: 48px;
+          border-radius: 999px;
+          padding: 0 22px;
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -203,17 +212,31 @@ export default function BeautyShopPage() {
           text-transform: uppercase;
           font-weight: 700;
           text-decoration: none;
+          transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
         }
 
         .primary-btn {
           background: #161412;
           color: #fff;
+          box-shadow: 0 10px 24px rgba(22, 20, 18, 0.12);
+        }
+
+        .primary-btn:hover {
+          background: #fc2779;
+          transform: translateY(-2px);
+          box-shadow: 0 14px 28px rgba(252, 39, 121, 0.24);
         }
 
         .secondary-btn {
           border: 1px solid #d8cdc3;
           color: #161412;
-          background: rgba(255,255,255,0.42);
+          background: rgba(255,255,255,0.62);
+          backdrop-filter: blur(8px);
+        }
+
+        .secondary-btn:hover {
+          border-color: #fc2779;
+          transform: translateY(-2px);
         }
 
         .hero-visuals {
@@ -260,8 +283,9 @@ export default function BeautyShopPage() {
         }
 
         .ai-card:hover {
-          transform: translateY(-8px) scale(1.02);
-          box-shadow: 0 32px 70px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255,255,255,1);
+          transform: translateY(-4px);
+          border-color: rgba(252, 39, 121, 0.28);
+          box-shadow: 0 28px 64px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255,255,255,1);
           z-index: 10;
         }
 
@@ -456,6 +480,62 @@ export default function BeautyShopPage() {
           margin: 0;
         }
 
+        .ritual-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
+        }
+
+        .ritual-card {
+          background: #ffffff;
+          border: 1px solid #e8ded4;
+          border-radius: 20px;
+          padding: 26px 24px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          text-decoration: none;
+          color: inherit;
+          transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+          box-shadow: 0 4px 14px rgba(22, 20, 18, 0.03);
+        }
+
+        .ritual-card:hover {
+          transform: translateY(-4px);
+          border-color: #fc2779;
+          box-shadow: 0 16px 32px rgba(252, 39, 121, 0.08);
+        }
+
+        html.dark .ritual-card, .dark .ritual-card {
+          background: #181615;
+          border-color: rgba(255, 255, 255, 0.1);
+          box-shadow: none;
+        }
+
+        html.dark .ritual-card:hover, .dark .ritual-card:hover {
+          border-color: #fc2779;
+        }
+
+        @media (max-width: 900px) {
+          .ritual-grid {
+            grid-template-columns: 1fr;
+            gap: 10px;
+          }
+          .ritual-card {
+            padding: 16px 18px;
+            border-radius: 16px;
+          }
+          .ritual-card h3 {
+            font-size: 18px !important;
+            margin: 6px 0 4px !important;
+          }
+          .ritual-card p {
+            font-size: 12.5px !important;
+            line-height: 1.45 !important;
+            margin: 0 0 12px !important;
+          }
+        }
+
         .concern-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -510,14 +590,16 @@ export default function BeautyShopPage() {
         }
 
         .desk {
-          background: #161412;
+          background: linear-gradient(145deg, #161412 0%, #1f1b18 100%);
           color: #fbf7f1;
-          border-radius: 14px;
-          padding: 24px;
+          border-radius: 20px;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          padding: 28px;
           display: grid;
           grid-template-columns: minmax(0, 1fr) minmax(320px, 0.75fr);
           gap: 28px;
           align-items: center;
+          box-shadow: 0 24px 50px rgba(22, 20, 18, 0.14);
         }
 
         .desk h2 {
@@ -919,16 +1001,88 @@ export default function BeautyShopPage() {
         @media (max-width: 640px) {
           .saas-flow-strip {
             grid-template-columns: 1fr !important;
+            margin: 18px 0 0 !important;
           }
           .saas-flow-step {
+            padding: 15px 16px !important;
+            gap: 5px !important;
             border-right: none !important;
             border-bottom: 1px solid #e6dcd2 !important;
+          }
+          html.dark .saas-flow-strip, .dark .saas-flow-strip {
+            background: #181615 !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+          }
+          html.dark .saas-flow-step, .dark .saas-flow-step {
+            border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+          }
+          html.dark .saas-flow-step div, .dark .saas-flow-step div {
+            color: #f6f3ee !important;
+          }
+          html.dark .saas-flow-step p, .dark .saas-flow-step p {
+            color: #aba49d !important;
           }
           .saas-flow-step:last-child {
             border-bottom: none !important;
           }
 
-          .concern-grid {
+          .ritual-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
+        }
+
+        .ritual-card {
+          background: #ffffff;
+          border: 1px solid #e8ded4;
+          border-radius: 20px;
+          padding: 26px 24px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          text-decoration: none;
+          color: inherit;
+          transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+          box-shadow: 0 4px 14px rgba(22, 20, 18, 0.03);
+        }
+
+        .ritual-card:hover {
+          transform: translateY(-4px);
+          border-color: #fc2779;
+          box-shadow: 0 16px 32px rgba(252, 39, 121, 0.08);
+        }
+
+        html.dark .ritual-card, .dark .ritual-card {
+          background: #181615;
+          border-color: rgba(255, 255, 255, 0.1);
+          box-shadow: none;
+        }
+
+        html.dark .ritual-card:hover, .dark .ritual-card:hover {
+          border-color: #fc2779;
+        }
+
+        @media (max-width: 900px) {
+          .ritual-grid {
+            grid-template-columns: 1fr;
+            gap: 10px;
+          }
+          .ritual-card {
+            padding: 16px 18px;
+            border-radius: 16px;
+          }
+          .ritual-card h3 {
+            font-size: 18px !important;
+            margin: 6px 0 4px !important;
+          }
+          .ritual-card p {
+            font-size: 12.5px !important;
+            line-height: 1.45 !important;
+            margin: 0 0 12px !important;
+          }
+        }
+
+        .concern-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
@@ -1474,15 +1628,15 @@ export default function BeautyShopPage() {
           display: "grid",
           gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
           border: "1px solid #e6dcd2",
-          borderRadius: "16px",
+          borderRadius: "20px",
           overflow: "hidden",
           margin: "32px 0 0",
           background: "#fff",
         }}>
           {[
-            { step: "01", label: "Scan", title: "Scan Your Skin Free", desc: "On-device AI camera reads your barrier, hydration & redness. 1 scan per day, zero photos stored.", href: "/tools/analysis", cta: "Try Free Scan", border: true },
+            { step: "01", label: "Scan", title: "Scan Your Skin Free", desc: "On-device AI camera reads your barrier, hydration & redness. Zero photos stored.", href: "/tools/analysis", cta: "Try Free Scan", border: true },
             { step: "02", label: "Build", title: "Build Your AM/PM Routine", desc: "Tell us your skin type, city & concerns. Get a science-matched morning and evening routine instantly.", href: "/tools/routine", cta: "Build Routine", border: true },
-            { step: "03", label: "Track", title: "Track & Go Pro", desc: "Save your routine, journal daily compliance, and unlock deeper diagnostics with a Pro membership.", href: "/pricing", cta: "See Pricing", border: false },
+            { step: "03", label: "Track", title: "Track Free Forever", desc: "Save your routine, journal daily compliance, and run unlimited conflict & photo checks—100% free.", href: "/dashboard", cta: "Open Dashboard", border: false },
           ].map((item, i) => (
             <a
               key={i}
@@ -1629,16 +1783,63 @@ export default function BeautyShopPage() {
             }}
           >
             <div>
-              <p className="eyebrow">{t("section.editor.title")}</p>
-              <h2>{t("section.editor.desc")}</h2>
+              <p className="eyebrow">Daily Skin Protocols</p>
+              <h2>Three science-backed rituals, built around your environment.</h2>
             </div>
-            <span>Only a few upfront. The rest sits below.</span>
+            <span>Start with your skin, water, or shelf.</span>
           </div>
 
-          <div className="editor-grid">
-            {editorPicks.map((product) => (
-              <EditorPick key={product.id} product={product} />
-            ))}
+          <div className="ritual-grid">
+            <Link href="/tools/routine" className="ritual-card">
+              <div>
+                <small style={{ color: "#fc2779", fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700 }}>
+                  01 · Climate Calibration
+                </small>
+                <h3 style={{ fontFamily: "var(--font-playfair), serif", fontSize: "22px", fontWeight: 500, margin: "12px 0 8px" }}>
+                  AM Barrier &amp; UV Shield
+                </h3>
+                <p style={{ fontSize: "13.5px", lineHeight: 1.65, opacity: 0.72, margin: "0 0 20px" }}>
+                  Gentle pH-balanced cleanse, hydrating serum on damp skin, and broad-spectrum SPF 50+ tailored to your city&apos;s humidity.
+                </p>
+              </div>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#fc2779" }}>
+                Build My Routine <ArrowRight size={13} />
+              </span>
+            </Link>
+
+            <Link href="/tools/hard-water" className="ritual-card">
+              <div>
+                <small style={{ color: "#fc2779", fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700 }}>
+                  02 · Tap Water Audit
+                </small>
+                <h3 style={{ fontFamily: "var(--font-playfair), serif", fontSize: "22px", fontWeight: 500, margin: "12px 0 8px" }}>
+                  Hard Water &amp; Scalp Detox
+                </h3>
+                <p style={{ fontSize: "13.5px", lineHeight: 1.65, opacity: 0.72, margin: "0 0 20px" }}>
+                  Check your city&apos;s calcium &amp; magnesium PPM and neutralize mineral soap scum causing breakouts, dryness, and hair fall.
+                </p>
+              </div>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#fc2779" }}>
+                Check City Water <ArrowRight size={13} />
+              </span>
+            </Link>
+
+            <Link href="/tools/ingredients" className="ritual-card">
+              <div>
+                <small style={{ color: "#fc2779", fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700 }}>
+                  03 · Formulation Safety
+                </small>
+                <h3 style={{ fontFamily: "var(--font-playfair), serif", fontSize: "22px", fontWeight: 500, margin: "12px 0 8px" }}>
+                  Actives &amp; Conflict Check
+                </h3>
+                <p style={{ fontSize: "13.5px", lineHeight: 1.65, opacity: 0.72, margin: "0 0 20px" }}>
+                  Audit Retinol, Vitamin C, AHAs, and Niacinamide in seconds so your evening actives never clash or burn your barrier.
+                </p>
+              </div>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#fc2779" }}>
+                Check Ingredients <ArrowRight size={13} />
+              </span>
+            </Link>
           </div>
         </section>
 
@@ -1670,22 +1871,22 @@ export default function BeautyShopPage() {
           >
             {[
               {
-                href: "/blog/hard-water-skin-hair-loss-us-uk-canada-australia-2026",
-                img: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/hard_water_mineral_fix_banner.jpg",
+                href: "/blog/christmas-holiday-party-skincare-guide-india-global",
+                img: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/christmas-skincare-2026.jpg",
+                tag: "HOLIDAY · INDIA & GLOBAL",
+                title: "Christmas Skincare Guide: Glow Without Breaking Out",
+              },
+              {
+                href: "/blog/chelating-shampoos-hard-water-hair-us-uk-canada-australia",
+                img: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/chelating_shampoo_hard_water_editorial.jpg",
                 tag: "US · UK · CA · AU",
-                title: "Hard Water Acne & Hair Shedding: The Mineral Fix",
+                title: "Best Chelating Shampoos for Hard Water Hair Loss",
               },
               {
-                href: "/blog/la-roche-posay-anthelios-vs-cerave-sunscreen-us-uk-guide",
-                img: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/clinical_daily_spf_banner.jpg",
-                tag: "Clinical SPF",
-                title: "La Roche-Posay vs. CeraVe vs. Neutrogena SPF Guide",
-              },
-              {
-                href: "/blog/retinol-vs-adapalene-vs-azelaic-acid-clinical-guide",
-                img: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/retinol_adapalene_azelaic_banner.jpg",
-                tag: "Actives Guide",
-                title: "Retinol vs. Adapalene vs. Azelaic Acid: Where to Start",
+                href: "/blog/azelaic-acid-vs-niacinamide-redness-post-acne-marks",
+                img: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/azelaic_niacinamide_redness_editorial.jpg",
+                tag: "ACTIVES & REDNESS",
+                title: "Azelaic Acid vs. Niacinamide for Redness & Post-Acne Marks",
               },
             ].map((guide) => (
               <Link

@@ -5,16 +5,16 @@ import { getSession } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Free Daily AI Skin Scan | Mirha & Co.",
+  title: "Free Weekly AI Skin Scan | Mirha & Co.",
   description:
-    "Upload one selfie for an instant read on moisture barrier strength, congestion, redness, and oil levels — built for quick cosmetic guidance.",
+    "Upload one selfie for an instant read on moisture barrier strength, congestion, redness, and oil levels — 1 free scan every 7 days with your Mirha & Co. account.",
   alternates: {
     canonical: "https://www.mirhaandco.com/tools/analysis",
   },
   openGraph: {
     title: "Free Daily AI Skin Scan | Mirha & Co.",
     description:
-      "Get 1 free AI dermatological skin scan every 24 hours. Analyze moisture barrier, acne, redness, and sebum with personalized ingredient routines.",
+      "Get 1 free AI dermatological skin scan every 7 days. Analyze moisture barrier, acne, redness, and sebum with personalized ingredient routines.",
     url: "https://www.mirhaandco.com/tools/analysis",
     siteName: "Mirha & Co.",
     type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Free Daily AI Skin Scan | Mirha & Co.",
-    description: "1 Free AI face scan per day per user/IP. Instant skin analysis & science-backed routine recommendations.",
+    description: "1 Free AI face scan every 7 days per account. Instant skin analysis & science-backed routine recommendations.",
   },
 };
 
@@ -43,7 +43,7 @@ export default async function FreeSkinAnalysisToolPage() {
       price: "0",
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
-      description: "1 Free AI skin scan per day per user/IP. 1 photo upload per scan.",
+      description: "1 Free AI skin scan every 7 days per account. 1 photo upload per scan.",
     },
     description:
       "Instant AI dermatological face scanner analyzing moisture barrier health, acne congestion, redness sensitivity, and sebum oiliness.",

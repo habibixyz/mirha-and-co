@@ -12,7 +12,7 @@ export default async function AnalysisPage() {
   }
 
   const user = session.user;
-  const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
 
   const pastAnalyses = await prisma.faceAnalysis.findMany({
     where: { userId: session.userId },
@@ -21,10 +21,10 @@ export default async function AnalysisPage() {
   });
 
   const latestScan = pastAnalyses[0];
-  const recentScan = latestScan && latestScan.createdAt >= twentyFourHoursAgo ? latestScan : null;
+  const recentScan = latestScan && latestScan.createdAt >= sevenDaysAgo ? latestScan : null;
 
   const nextAvailableAt = recentScan
-    ? new Date(recentScan.createdAt.getTime() + 24 * 60 * 60 * 1000).toISOString()
+    ? new Date(recentScan.createdAt.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString()
     : null;
 
   return (
@@ -34,7 +34,7 @@ export default async function AnalysisPage() {
         email: user.email,
         name: user.name || "Member",
         credits: user.credits || 0,
-        isPro: true,
+        isPro: Boolean(user.isAdmin),
       }}
       pastAnalyses={pastAnalyses.map((a) => {
         let parsed: any = a.detailedJson;
