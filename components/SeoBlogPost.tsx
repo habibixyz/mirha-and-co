@@ -3,6 +3,7 @@ import BlogFooterTools from "@/components/BlogFooterTools";
 import { AffiliateCard } from "@/components/AffiliateCard";
 import AdSlot from "@/components/AdSlot";
 import { getLocalizedContent, getAmazonCartBundleUrl, Currency } from "@/lib/globalization";
+import { IndiaOnlyAffiliateBlock } from "@/components/IndiaOnlyAffiliateBlock";
 import { getRelatedPosts } from "@/lib/blog-utils";
 
 type Section = {
@@ -239,11 +240,13 @@ export async function SeoBlogPost({
   const hasInlinePicks = sections.some(s => s.sectionAsins && s.sectionAsins.length > 0);
   const showFallbackPicks = !hasInlinePicks && asins && asins.length > 0;
   const FOREIGN_TAGS = new Set(["us", "usa", "uk", "ca", "au", "canada", "australia", "europe", "north america", "global"]);
+  const hasIndiaTag = (tags || []).some((t) => t.trim().toLowerCase() === "india");
   const hasForeignTag = (tags || []).some((t) => FOREIGN_TAGS.has(t.trim().toLowerCase()));
   const isForeignTargetedPost =
-    hasForeignTag ||
-    /\b(us|uk|canada|australia|north america|europe|nyc|london|toronto|sydney)\b/i.test(title) ||
-    /-(us|uk|ca|au|canada|australia|global)\b/i.test(slug || "");
+    !hasIndiaTag &&
+    (hasForeignTag ||
+      /\b(us|uk|canada|australia|north america|europe|nyc|london|toronto|sydney)\b/i.test(title) ||
+      /-(us|uk|ca|au|canada|australia|global)\b/i.test(slug || ""));
   const showAmazonAffiliatePicks = currency === "INR" && !isForeignTargetedPost;
 
   const postUrl = slug ? `https://www.mirhaandco.com/blog/${slug}` : "https://www.mirhaandco.com/blog";
@@ -704,6 +707,10 @@ export async function SeoBlogPost({
           vertical-align: top;
         }
 
+        .table-wrap td:first-child {
+          white-space: nowrap;
+        }
+
         .table-wrap tr:last-child td {
           border-bottom: none;
         }
@@ -1038,12 +1045,14 @@ export async function SeoBlogPost({
               {renderBlocks(blocks, localizeContent)}
               {/* Per-section contextual picks — India (INR) only on non-foreign posts */}
               {showAmazonAffiliatePicks && section.sectionAsins && section.sectionAsins.length > 0 && (
-                <div className="section-picks">
-                  <div className="section-picks-label">Recommended for this climate</div>
-                  {section.sectionAsins.map((asin) => (
-                    <AffiliateCard key={asin} asin={asin} compact />
-                  ))}
-                </div>
+                <IndiaOnlyAffiliateBlock>
+                  <div className="section-picks">
+                    <div className="section-picks-label">Recommended for this climate</div>
+                    {section.sectionAsins.map((asin) => (
+                      <AffiliateCard key={asin} asin={asin} compact />
+                    ))}
+                  </div>
+                </IndiaOnlyAffiliateBlock>
               )}
               {idx === 0 && (
                 <AdSlot
@@ -1065,37 +1074,41 @@ export async function SeoBlogPost({
 
         {/* 1-Click Amazon Bundle Bar — India (INR) only on verified non-overlapping routine guides */}
         {showAmazonAffiliatePicks && slug && BUNDLE_ELIGIBLE_SLUGS.has(slug) && asins && asins.length >= 2 && asins.length <= 5 && (
-          <div className="bundle-cta-card">
-            <div>
-              <p className="bundle-cta-title">Want the complete {asins.length}-step routine?</p>
-              <p className="bundle-cta-sub">
-                None of these {asins.length} steps overlap—add them to your Amazon cart in one click.
-              </p>
+          <IndiaOnlyAffiliateBlock>
+            <div className="bundle-cta-card">
+              <div>
+                <p className="bundle-cta-title">Want the complete {asins.length}-step routine?</p>
+                <p className="bundle-cta-sub">
+                  None of these {asins.length} steps overlap—add them to your Amazon cart in one click.
+                </p>
+              </div>
+              <a
+                href={getAmazonCartBundleUrl(asins, currency)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bundle-cta-btn"
+              >
+                Add All {asins.length} to Amazon Cart →
+              </a>
             </div>
-            <a
-              href={getAmazonCartBundleUrl(asins, currency)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bundle-cta-btn"
-            >
-              Add All {asins.length} to Amazon Cart →
-            </a>
-          </div>
+          </IndiaOnlyAffiliateBlock>
         )}
 
         {/* Fallback bottom recommendations section — India (INR) only */}
         {showAmazonAffiliatePicks && showFallbackPicks && (
-          <section className="post-section bottom-recommendations">
-            <h2>Recommended Formulations</h2>
-            <p className="bottom-recommendations-sub">
-              Formulations analyzed for ingredient quality, climate performance, and skin compatibility.
-            </p>
-            <div className="bottom-picks-grid">
-              {asins.map((asin) => (
-                <AffiliateCard key={asin} asin={asin} compact />
-              ))}
-            </div>
-          </section>
+          <IndiaOnlyAffiliateBlock>
+            <section className="post-section bottom-recommendations">
+              <h2>Recommended Formulations</h2>
+              <p className="bottom-recommendations-sub">
+                Formulations analyzed for ingredient quality, climate performance, and skin compatibility.
+              </p>
+              <div className="bottom-picks-grid">
+                {asins.map((asin) => (
+                  <AffiliateCard key={asin} asin={asin} compact />
+                ))}
+              </div>
+            </section>
+          </IndiaOnlyAffiliateBlock>
         )}
 
         {/* ── Frequently Asked Questions (Visible for Search Snippets & Readers) ── */}

@@ -15,6 +15,46 @@ export interface HighIntentPost {
 
 export const HIGH_INTENT_POSTS: HighIntentPost[] = [
   {
+    slug: "christmas-holiday-party-skincare-guide-india-global",
+    title: "Christmas Skincare Guide: How to Glow for the Holidays Without Breaking Out",
+    category: "SKINCARE",
+    excerpt: "Late nights, festive sweets, heavy party makeup, and cold December air can dull your skin or trigger breakouts. Here is a simple 3-step Christmas routine anyone can follow—whether you are in India, the UK, US, or Australia.",
+    readTime: "4 min",
+    date: "December 2026",
+    thumbnail: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/christmas-skincare-2026.jpg",
+    tags: ["christmas skincare", "holiday skincare", "winter glow", "party skincare", "india", "barrier repair", "post-party recovery"],
+    asins: ["B01CCGW4OE", "B08KSGZ261", "B0BLW3SPQG"],
+    sections: [
+      {
+        title: "Why Skin Breaks Out During Christmas Week",
+        body: [
+          "During Christmas and New Year's, almost everyone makes the same mistake: **late nights + extra sugar + long-wear makeup**, followed by scrubbing their face with something harsh to 'clean' it.",
+          "That strips your skin's protective layer, leaving you with tight, flaky patches around your nose and sudden pimples two days later. Keep it simple instead."
+        ]
+      },
+      {
+        title: "What to Use vs. What to Skip This Week",
+        body: [
+          "| Step | Do This | Skip This |",
+          "| :--- | :--- | :--- |",
+          "| **1. Face Wash** | Use a gentle, non-drying face wash with lukewarm water | Harsh scrubs, walnut exfoliants, or piping-hot water |",
+          "| **2. Glow Serum** | Apply a calming Niacinamide + Hyaluronic serum on damp skin | Trying a brand-new retinol or strong peel right before a party |",
+          "| **3. Moisturizer** | Use a light gel in humid cities (Mumbai, Sydney) or a richer cream in cold cities (Delhi, London, NYC) | Heavy coconut or thick oils if you are acne-prone |",
+          "| **4. Morning SPF** | Wear SPF 50 every morning—even in winter fog or indoors near windows | Skipping sunscreen just because it feels cold outside |"
+        ]
+      },
+      {
+        title: "The Simple 3-Step Routine (Before & After the Party)",
+        body: [
+          "**Step 1 — Wash Gently (Morning & Night):** If you wore foundation, waterproof mascara, or shimmer, remove it with micellar water first, then wash with a mild hydrating cleanser so your pores stay clear without feeling tight.",
+          "**Step 2 — Plump & Calm:** While your skin is still slightly damp, pat on a few drops of **5% Niacinamide + Hyaluronic Acid** serum. It calms redness, balances oil, and helps concealer sit smoothly without caking.",
+          "**Step 3 — Lock It In (Plus SPF in the Morning):** Follow with your daily moisturizer at night, and finish with a lightweight **SPF 50 sunscreen** every morning.",
+          "Not sure if your party products clash? Check them in our [Ingredient Compatibility Checker](/tools/ingredients) or get a weather-matched routine in the [Climate Routine Builder](/tools/routine)."
+        ]
+      }
+    ]
+  },
+  {
     slug: "chelating-shampoos-hard-water-hair-us-uk-canada-australia",
     title: "Best Chelating Shampoos for Hard Water Hair Loss & Brassiness (US, UK, CA & AU)",
     category: "HAIR",

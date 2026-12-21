@@ -133,7 +133,9 @@ export function AffiliateCard(props: any) {
       `}</style>
       <img className="aff-compact-img" src={image} alt={title} />
       <div className="aff-compact-info">
-        <span className="aff-compact-brand">{product?.brand || "Pick"}</span>
+        <span className="aff-compact-brand">
+          {product?.brand || "Pick"}{product?.subcat ? ` · ${product.subcat}` : ""}
+        </span>
         <span className="aff-compact-name">{title}</span>
         <span className="aff-compact-price">{price}</span>
       </div>
