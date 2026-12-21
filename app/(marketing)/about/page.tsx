@@ -1076,11 +1076,17 @@ export default function AboutPage() {
               Building a skincare or beauty brand? Submit your products for formulation indexing, climate-matched placement, or editorial spotlights reaching readers across the US, UK, Canada, Australia, and India—or explore our{" "}
               <Link href="/b2b" style={{ color: "var(--rose)", fontWeight: 600, textDecoration: "none" }}>climate recommendation API</Link>.
             </p>
-            <p style={{ color: "var(--muted)", marginBottom: "2rem", fontSize: "0.9rem", lineHeight: "1.6" }}>
-              For brand placements, press, or strategic &amp; investor inquiries, contact{" "}
-              <strong style={{ color: "var(--rose)" }}>tanizcoldz@gmail.com</strong> or submit your details below.
+            <p style={{ color: "var(--muted)", marginBottom: "1.75rem", fontSize: "0.9rem", lineHeight: "1.6" }}>
+              For brand placements, sponsored tool picks, or press inquiries, email{" "}
+              <a href="mailto:mirhalabs@gmail.com?subject=Brand%20Collaboration%20Inquiry" style={{ color: "var(--rose)", fontWeight: 700, textDecoration: "none" }}>
+                mirhalabs@gmail.com
+              </a>{" "}
+              or view our{" "}
+              <Link href="/collab" style={{ color: "var(--rose)", fontWeight: 600, textDecoration: "underline" }}>
+                2026 Media Kit &amp; Rate Card
+              </Link>
+              .
             </p>
-            <CollabForm />
           </div>
         </section>
 

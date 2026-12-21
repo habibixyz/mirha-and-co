@@ -21,7 +21,7 @@ export default async function JournalPage() {
       redirect("/login");
     }
 
-    const isPro = (user?.subscription?.tier === "pro" && user?.subscription?.status === "active") || user?.email === "tanizcoldz@gmail.com";
+    const isPro = true;
 
     return <SkinJournalClient initialEntries={entries || []} isPro={isPro} />;
   } catch (err: any) {

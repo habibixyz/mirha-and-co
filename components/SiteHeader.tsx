@@ -167,10 +167,10 @@ export default function SiteHeader() {
           <Link href="/" className="site-header-logo notranslate text-black transition-colors dark:text-white"><SantaLogoWordmark /></Link>
         </div>
 
-        {/* Right — 4 balanced items: Pricing, B2B API, About, Launch App CTA + Theme */}
+        {/* Right — 4 balanced items: Collab, B2B API, About, Launch App CTA + Theme */}
         <div className="site-header-right">
           <nav className="site-header-nav">
-            <Link href="/pricing" className="site-header-nav-link hidden lg:inline-flex">{t("nav.pricing")}</Link>
+            <Link href="/collab" className="site-header-nav-link hidden lg:inline-flex">Collab</Link>
             <Link href="/b2b" className="site-header-nav-link hidden lg:inline-flex">B2B API</Link>
             <Link href="/about" className="site-header-nav-link hidden lg:inline-flex">{t("nav.about")}</Link>
 
@@ -306,11 +306,11 @@ export default function SiteHeader() {
                 Platform
               </div>
               <Link
-                href="/pricing"
+                href="/collab"
                 onClick={handleNavClick}
                 className="rounded-lg px-3 py-1.5 text-[13.5px] font-semibold text-[#2b2826] transition-all hover:bg-[#ffe6f0] hover:text-[#fc2779] dark:text-[#f7f5f2] dark:hover:bg-white/10 dark:hover:text-[#ff4d94]"
               >
-                {t("nav.pricing")}
+                Brand Collabs
               </Link>
               <Link
                 href="/b2b"

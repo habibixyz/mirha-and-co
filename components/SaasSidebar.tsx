@@ -22,7 +22,6 @@ const NAV = [
     items: [
       { href: "/dashboard/search", label: "Search Guide", icon: <SearchIcon /> },
       { href: "/dashboard/conflicts", label: "Conflict Checker", icon: <WarningIcon /> },
-      { href: "/dashboard/subscription", label: "Subscription", icon: <SubIcon /> },
     ],
   },
 ];
@@ -95,39 +94,13 @@ export function SaasSidebar() {
         ))}
       </nav>
 
-      {/* Footer upgrade nudge + Sign Out */}
+      {/* Footer ThemeToggle + Sign Out */}
       <div className="dash-sidebar-footer" style={{ 
         paddingBottom: '2.5rem',
         display: 'flex',
         flexDirection: 'column',
         gap: '1rem'
       }}>
-        <Link
-          href="/dashboard/subscription"
-          prefetch={false}
-          onMouseEnter={() => router.prefetch("/dashboard/subscription")}
-          onTouchStart={() => router.prefetch("/dashboard/subscription")}
-          onClick={() => {
-            setPendingHref("/dashboard/subscription");
-            document.body.classList.remove("sidebar-open");
-          }}
-          style={{
-            display: "block",
-            background: "var(--dash-accent)",
-            color: "white",
-            padding: "0.65rem 1rem",
-            borderRadius: "8px",
-            textDecoration: "none",
-            fontSize: "0.82rem",
-            fontWeight: 600,
-            textAlign: "center",
-            letterSpacing: "0.02em",
-            transition: "opacity 0.15s ease",
-          }}
-        >
-          Upgrade to Pro
-        </Link>
-
         <div style={{ display: "flex", justifyContent: "center" }}>
           <ThemeToggle />
         </div>

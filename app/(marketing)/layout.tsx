@@ -367,7 +367,6 @@ export default function RootLayout({
  <Link href="/about" className="footer-link">About Us</Link>
  <Link href="/collab" className="footer-link" style={{ color: "#fc2779", fontWeight: 600 }}>Brand Collaborations</Link>
  <Link href="/blog" className="footer-link">Our Blog</Link>
- <Link href="/pricing" className="footer-link">Pricing Plans</Link>
  <Link href="/b2b" className="footer-link">B2B SaaS API</Link>
  <Link href="/contact" className="footer-link">Contact &amp; Support</Link>
  </div>

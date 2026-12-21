@@ -87,17 +87,20 @@ export default function ContactPage() {
         {/* B2B / Partnership */}
         <div className="contact-card">
           <p className="card-eyebrow">
-            B2B &amp; Partnerships
+            B2B &amp; Brand Collabs
           </p>
           <h2 className="card-title">
             Work With Us
           </h2>
           <p className="card-desc">
-            Interested in our API for your brand? Head to our B2B page or reach
-            out directly for enterprise enquiries.
+            Interested in sponsored D2C placements or our B2B widget? Email{" "}
+            <a href="mailto:mirhalabs@gmail.com" style={{ color: "var(--rose)", fontWeight: 600 }}>
+              mirhalabs@gmail.com
+            </a>{" "}
+            or view our rate card.
           </p>
-          <Link href="/b2b" className="card-link">
-            View B2B Plans →
+          <Link href="/collab" className="card-link">
+            View Media Kit &amp; Rate Card →
           </Link>
         </div>
 

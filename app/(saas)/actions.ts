@@ -402,8 +402,7 @@ export async function getDashboardData() {
       }),
     ]);
     const recentJournal = recentEntries.length > 0 ? recentEntries[0] : null;
-    const subscription = session.user.subscription;
-    const isPro = (subscription?.tier === "pro" && subscription?.status === "active") || Boolean(session.user.isAdmin) || session.user.email === "tanizcoldz@gmail.com";
+    const isPro = true;
 
     // ── STATS LOGIC ──────────────────────────────────────────────────────────
     
@@ -924,11 +923,6 @@ export async function getJournalAnalysis() {
  const session = await getSession();
  if (!session || !session.user) return null;
 
- const subscription = session.user.subscription;
- const isPro = (subscription?.tier === 'pro' && subscription?.status === 'active') || Boolean(session.user.isAdmin) || session.user.email === 'tanizcoldz@gmail.com';
-
- if (!isPro) return { error: 'UPGRADE_PRO' };
-
  const entries = await prisma.skinJournal.findMany({
  where: { userId: session.userId },
  orderBy: { date: 'desc' },
@@ -972,11 +966,6 @@ export async function analyzeSkinPhoto(note: string, photoBase64?: string) {
  const session = await getSession();
  if (!session || !session.user) return null;
 
- const subscription = session.user.subscription;
- const isPro = (subscription?.tier === 'pro' && subscription?.status === 'active') || Boolean(session.user.isAdmin) || session.user.email === 'tanizcoldz@gmail.com';
- 
- if (!isPro) return { error: 'UPGRADE_PRO' };
-
  if (!process.env.GEMINI_API_KEY) {
  return "AI Analysis is currently disabled (Missing API Key).";
  }
@@ -1011,10 +1000,8 @@ export async function askSkincareConsultant(userQuery: string) {
  const session = await getSession();
  if (!session) throw new Error("Please log in to ask the AI Skincare Consultant.");
 
- // 1. Check user's subscription tier
- const subscription = session.user?.subscription;
- const isPro = (subscription?.tier === 'pro' && subscription?.status === 'active') || Boolean(session.user?.isAdmin) || session.user?.email === 'tanizcoldz@gmail.com';
- const maxQueriesPerDay = isPro ? 20 : 3; // 3 for free users, 20 for Pro users
+ // B2C AI Consultant is free for all signed-in users (20 queries/day anti-abuse cap)
+ const maxQueriesPerDay = 20;
 
  // 2. Count current daily usage
  const today = new Date();
@@ -1029,12 +1016,7 @@ export async function askSkincareConsultant(userQuery: string) {
 
  // 3. Enforce the rate limit
  if (dailyCount >= maxQueriesPerDay) {
- if (isPro) {
- throw new Error(`You have reached your Pro daily limit of ${maxQueriesPerDay} consultations. Please try again tomorrow!`);
- } else {
- // Free limit hit
- throw new Error("LIMIT_REACHED_UPGRADE");
- }
+ throw new Error(`You have reached today's limit of ${maxQueriesPerDay} AI consultations. Please try again tomorrow!`);
  }
 
  // 4. Retrieve all products from the local database for retrieval

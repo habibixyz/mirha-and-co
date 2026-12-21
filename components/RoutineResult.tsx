@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { RotateCcw, ExternalLink, Check, ArrowRight, Zap, Droplets, Target, Shield, Sun, BookmarkCheck, ShoppingCart } from 'lucide-react';
+import { RotateCcw, ExternalLink, Check, ArrowRight, Zap, Droplets, Target, Shield, Sun, BookmarkCheck, ShoppingCart, Share2 } from 'lucide-react';
 import { RoutineRecommendation } from '@/lib/routineEngine';
 import { PRODUCTS, getProductAffiliateUrl } from '@/lib/products';
 import { useRoutineAnalytics } from '@/lib/hooks/useRoutineAnalytics';
@@ -234,6 +234,42 @@ export default function RoutineResult({
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<any[]>([]);
   const [searching, setSearching] = useState(false);
+  const [copiedShare, setCopiedShare] = useState(false);
+
+  const handleShareRoutine = async () => {
+    const cityLabel = climate?.city ? ` (${climate.city})` : '';
+    const stepsText = [
+      routine.cleanser?.name ? `1. Cleanse: ${routine.cleanser.name}` : null,
+      routine.treatment?.name ? `2. Treat: ${routine.treatment.name}` : null,
+      routine.moisturiser?.name ? `3. Moisturize: ${routine.moisturiser.name}` : null,
+      routine.sunscreen?.name ? `4. Protect: ${routine.sunscreen.name}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const shareText = `My Climate-Calibrated Skincare Routine${cityLabel} via Mirha & Co.\n\n${stepsText}\n\nBuild yours free: https://www.mirhaandco.com/tools/routine`;
+
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({
+          title: `My Mirha & Co. Skincare Routine${cityLabel}`,
+          text: shareText,
+          url: 'https://www.mirhaandco.com/tools/routine',
+        });
+        return;
+      } catch {
+        // User cancelled or share unsupported — fall back to clipboard
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareText);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2500);
+    } catch {
+      // Clipboard blocked
+    }
+  };
 
   const detectClimate = () => {
     const fetchByIP = async () => {
@@ -1843,6 +1879,14 @@ export default function RoutineResult({
             <BookmarkCheck size={14} />
             {savingVanity ? 'Syncing...' : 'Save to Vanity'}
             <ArrowRight size={13} />
+          </button>
+
+          <button
+            onClick={handleShareRoutine}
+            className="rr-btn-secondary"
+          >
+            {copiedShare ? <Check size={12} /> : <Share2 size={12} />}
+            {copiedShare ? 'Copied!' : 'Share Routine'}
           </button>
 
           <button

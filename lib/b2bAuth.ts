@@ -144,6 +144,15 @@ export async function validateB2BRequest(
 
   // ── Trial key ─────────────────────────────────────────────────────────────
   if (isTrial) {
+    // Block third-party websites from embedding b2b_trial_key in production;
+    // allow mirhaandco.com, localhost, and direct server/CLI health checks.
+    const hasOriginOrReferer = Boolean(req.headers.get("origin") || req.headers.get("referer"));
+    if (hasOriginOrReferer && !isOriginAllowed(req, "mirhaandco.com,*.mirhaandco.com,localhost,127.0.0.1")) {
+      return {
+        ...fail(403, { success: false, error: "Forbidden. Trial key is restricted to mirhaandco.com. Get a partner key at mirhaandco.com/b2b." }),
+        isTrial: true,
+      };
+    }
     if (await isRateLimited(`${ip}:trial:${apiName}`, 60)) {
       return {
         ...fail(429, { success: false, error: "Rate limit exceeded. Trial keys allow 60 requests per minute per IP." }),

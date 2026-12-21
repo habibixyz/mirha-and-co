@@ -34,7 +34,7 @@ export default async function AnalysisPage() {
         email: user.email,
         name: user.name || "Member",
         credits: user.credits || 0,
-        isPro: (user.subscription?.tier === "pro" && user.subscription?.status === "active") || Boolean(user.isAdmin) || user.email === "tanizcoldz@gmail.com",
+        isPro: true,
       }}
       pastAnalyses={pastAnalyses.map((a) => {
         let parsed: any = a.detailedJson;
