@@ -74,16 +74,20 @@ export default async function WaterQualityCityPage({ params }: PageProps) {
   const citySlug = city || "london";
   const data = getCityData(citySlug);
 
+  const waterAdSlot = process.env.NEXT_PUBLIC_ADSENSE_WATER_SLOT;
+
   return (
-    <>
+    <div style={{ backgroundColor: "#070b14", color: "#f8fafc" }}>
       <CityWaterQualityClient data={data} citySlug={citySlug} />
-      <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 20px 24px" }}>
-        <AdSlot
-          slot={process.env.NEXT_PUBLIC_ADSENSE_WATER_SLOT}
-          format="auto"
-          minHeight={100}
-        />
-      </div>
-    </>
+      {waterAdSlot ? (
+        <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 20px 24px" }}>
+          <AdSlot
+            slot={waterAdSlot}
+            format="auto"
+            minHeight={100}
+          />
+        </div>
+      ) : null}
+    </div>
   );
 }
