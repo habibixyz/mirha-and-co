@@ -314,12 +314,12 @@ export function ConflictsClient({ isPro, initialBlacklist = [] }: { isPro: boole
  background: "var(--dash-surface)",
  border: "1px solid var(--dash-border)",
  borderRadius: "12px",
- padding: "2.5rem",
+ padding: "clamp(1.25rem, 4vw, 2.5rem)",
  boxShadow: "0 1px 3px rgba(0, 0, 0, 0.03)",
  opacity: isPro ? 1 : 0.45,
  pointerEvents: isPro ? "auto" : "none"
  }}>
- <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "2rem", marginBottom: "2rem" }}>
+ <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem", marginBottom: "1.75rem" }}>
  <div>
  <label style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--dash-ink)", display: "block", marginBottom: "0.75rem" }}>
  Product A (Actives / Ingredients list)
@@ -380,7 +380,7 @@ export function ConflictsClient({ isPro, initialBlacklist = [] }: { isPro: boole
  color: "white",
  border: "none",
  borderRadius: "8px",
- padding: "1rem 2rem",
+ padding: "0.95rem 1.5rem",
  fontSize: "0.95rem",
  fontWeight: 600,
  cursor: "pointer",
@@ -389,7 +389,8 @@ export function ConflictsClient({ isPro, initialBlacklist = [] }: { isPro: boole
  justifyContent: "center",
  gap: "0.5rem",
  width: "100%",
- maxWidth: "240px",
+ maxWidth: "280px",
+ whiteSpace: "nowrap",
  boxShadow: "none",
  transition: "all 0.2s",
  opacity: (!productA.trim() || !productB.trim()) ? 0.6 : 1
@@ -483,12 +484,13 @@ export function ConflictsClient({ isPro, initialBlacklist = [] }: { isPro: boole
 
  {/* Sensitivity Profile Manager */}
  <motion.div variants={itemVariants} style={{
- marginTop: "4rem",
+ marginTop: "2.5rem",
  background: "var(--dash-surface)",
  border: "1px solid var(--dash-border)",
  borderRadius: "12px",
- padding: "2.5rem",
+ padding: "clamp(1.25rem, 4vw, 2.5rem)",
  boxShadow: "0 1px 3px rgba(0, 0, 0, 0.03)",
+ overflow: "hidden",
  }}>
  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem" }}>
  <Tag size={20} color="var(--dash-accent)" />
@@ -498,21 +500,26 @@ export function ConflictsClient({ isPro, initialBlacklist = [] }: { isPro: boole
  Add ingredients you are sensitive or allergic to. We will automatically flag matches inside the Conflict Checker and AI product searches.
  </p>
 
- <form onSubmit={handleAddIngredient} style={{ display: "flex", gap: "0.75rem", marginBottom: "1.5rem" }}>
+ <form onSubmit={handleAddIngredient} style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", marginBottom: "1.5rem", width: "100%" }}>
  <input
  type="text"
- placeholder="e.g. Niacinamide, Salicylic Acid, Fragrance..."
+ placeholder="e.g. Niacinamide, Salicylic Acid..."
  value={newIngredient}
  onChange={(e) => setNewIngredient(e.target.value)}
  disabled={isSaving}
  style={{
- flex: 1,
- padding: "0.8rem 1.2rem",
+ flex: "1 1 180px",
+ minWidth: 0,
+ width: "100%",
+ padding: "0.8rem 1rem",
  borderRadius: "8px",
  border: "1px solid var(--dash-border)",
+ background: "var(--dash-bg)",
+ color: "var(--dash-ink)",
  fontSize: "0.95rem",
  outline: "none",
- transition: "border-color 0.2s"
+ transition: "border-color 0.2s",
+ boxSizing: "border-box"
  }}
  />
  <button
@@ -523,13 +530,16 @@ export function ConflictsClient({ isPro, initialBlacklist = [] }: { isPro: boole
  color: "white",
  border: "none",
  borderRadius: "8px",
- padding: "0.8rem 1.5rem",
+ padding: "0.8rem 1.25rem",
  fontSize: "0.9rem",
  fontWeight: 600,
  cursor: "pointer",
  display: "flex",
  alignItems: "center",
+ justifyContent: "center",
  gap: "0.4rem",
+ flexShrink: 0,
+ whiteSpace: "nowrap",
  transition: "opacity 0.2s",
  opacity: (isSaving || !newIngredient.trim()) ? 0.6 : 1
  }}

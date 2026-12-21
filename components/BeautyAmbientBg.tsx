@@ -7,10 +7,23 @@ import React from "react";
  */
 export default function BeautyAmbientBg() {
   return (
-    <div className="mirha-ambient-bg" aria-hidden="true">
+    <div
+      className="mirha-ambient-bg"
+      aria-hidden="true"
+      style={{
+        position: "fixed",
+        inset: 0,
+        pointerEvents: "none",
+        zIndex: 1,
+        overflow: "hidden",
+      }}
+    >
       {/* Top-right: Minimalist Serum Dropper */}
       <svg
         className="mirha-bg-motif mirha-motif-1"
+        width="145"
+        height="145"
+        style={{ position: "absolute", top: "9%", right: "4%", opacity: 0.07 }}
         viewBox="0 0 120 120"
         fill="none"
         stroke="currentColor"
@@ -28,6 +41,9 @@ export default function BeautyAmbientBg() {
       {/* Mid-left: Botanical Leaf Sprig */}
       <svg
         className="mirha-bg-motif mirha-motif-2"
+        width="135"
+        height="135"
+        style={{ position: "absolute", top: "46%", left: "3%", opacity: 0.07 }}
         viewBox="0 0 120 120"
         fill="none"
         stroke="currentColor"
@@ -44,6 +60,9 @@ export default function BeautyAmbientBg() {
       {/* Mid-right: Hydration Droplet */}
       <svg
         className="mirha-bg-motif mirha-motif-3"
+        width="125"
+        height="125"
+        style={{ position: "absolute", top: "68%", right: "5%", opacity: 0.07 }}
         viewBox="0 0 120 120"
         fill="none"
         stroke="currentColor"
@@ -58,6 +77,9 @@ export default function BeautyAmbientBg() {
       {/* Bottom-left: Minimalist Cream Jar */}
       <svg
         className="mirha-bg-motif mirha-motif-4"
+        width="130"
+        height="130"
+        style={{ position: "absolute", bottom: "7%", left: "6%", opacity: 0.07 }}
         viewBox="0 0 120 120"
         fill="none"
         stroke="currentColor"

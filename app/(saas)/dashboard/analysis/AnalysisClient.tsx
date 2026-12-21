@@ -655,11 +655,11 @@ export function AnalysisClient({
  </span>
  {user.isPro ? (
  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.75rem", color: "#16a34a" }}>
- <ShieldCheck size={14} /> Active Pro Member
+ <ShieldCheck size={14} /> Unlimited Access
  </span>
  ) : (
  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.75rem", color: "var(--muted)" }}>
- <Shield size={14} /> Free Tier
+ <Shield size={14} /> 1 Free Scan / Week
  </span>
  )}
  </div>
@@ -674,137 +674,74 @@ export function AnalysisClient({
  {/* Main Grid */}
  <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "2rem", width: "100%", maxWidth: "100%", overflow: "hidden" }}>
  
- {/* Paywall Container */}
+ {/* Weekly Limit Reached Container (100% Free B2C — 1 Scan / 7 Days) */}
  {!canScan && !report && (
- <motion.div 
- initial={{ opacity: 0, y: 15 }} 
+ <motion.div
+ initial={{ opacity: 0, y: 15 }}
  animate={{ opacity: 1, y: 0 }}
  className="paywall-card"
  >
- <div style={{ display: "inline-flex", padding: "1rem", background: "rgba(252, 39, 121,0.1)", borderRadius: "50%", marginBottom: "1.5rem" }}>
- <Star size={32} color="var(--rose)" />
+ <div style={{ display: "inline-flex", padding: "1rem", background: "rgba(252, 39, 121, 0.1)", borderRadius: "50%", marginBottom: "1.25rem" }}>
+ <ShieldCheck size={32} color="var(--rose)" />
  </div>
- 
- <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: "2rem", margin: "0 0 1rem", color: "var(--ink)" }}>
- Unlock Your AI Skin Report
+
+ <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: "clamp(1.5rem, 4vw, 2rem)", margin: "0 0 1rem", color: "var(--ink)" }}>
+ Weekly Free Scan Used
  </h2>
 
- {nextAvailableAt && (
  <div style={{
- background: "rgba(239, 68, 68, 0.05)",
- border: "1px solid rgba(239, 68, 68, 0.1)",
- color: "#dc2626",
- padding: "1rem",
+ background: "rgba(252, 39, 121, 0.06)",
+ border: "1px solid rgba(252, 39, 121, 0.18)",
+ color: "var(--ink)",
+ padding: "1rem 1.25rem",
  borderRadius: "12px",
- fontSize: "0.95rem",
+ fontSize: "0.92rem",
  marginBottom: "1.5rem",
  display: "flex",
  flexDirection: "column",
  alignItems: "center",
- gap: "0.25rem"
+ gap: "0.35rem"
  }}>
- <strong>Daily Limit Reached</strong>
- <span>Your next free daily scan becomes available after:</span>
- <span className="font-mono font-semibold" suppressHydrationWarning>{nextAvailableAt ? formatDateSafe(nextAvailableAt) : "24 hours"}</span>
- </div>
- )}
-
- <p style={{ color: "var(--muted)", maxWidth: "500px", margin: "0 auto 2rem", lineHeight: 1.6 }}>
- Get detailed scores for moisture barriers, acne severity, irritation redness, and sebum metrics, plus an exclusive chat session with our AI specialist.
- </p>
-
- {/* Currency Region Selector */}
- <div style={{ display: "flex", justifyContent: "center", gap: "0.5rem", marginBottom: "2rem" }}>
- <button
- onClick={() => setPaymentRegion("USD")}
- style={{
- padding: "0.5rem 1rem",
- borderRadius: "8px",
- border: "1px solid " + (paymentRegion === "USD" ? "var(--ink)" : "var(--rule)"),
- background: paymentRegion === "USD" ? "var(--ink)" : "transparent",
- color: paymentRegion === "USD" ? "var(--white)" : "var(--ink)",
- cursor: "pointer",
- fontSize: "0.85rem",
- fontWeight: 600
- }}
- >
- Global (USD)
- </button>
- <button
- onClick={() => setPaymentRegion("INR")}
- style={{
- padding: "0.5rem 1rem",
- borderRadius: "8px",
- border: "1px solid " + (paymentRegion === "INR" ? "var(--ink)" : "var(--rule)"),
- background: paymentRegion === "INR" ? "var(--ink)" : "transparent",
- color: paymentRegion === "INR" ? "var(--white)" : "var(--ink)",
- cursor: "pointer",
- fontSize: "0.85rem",
- fontWeight: 600
- }}
- >
- India (INR)
- </button>
- </div>
-
- {/* Pricing Options */}
- <div className="pricing-grid">
- {/* Option A: One-Time Pass */}
- <div className="pricing-card" style={{ background: "var(--sand)", border: "1px solid var(--rule)" }}>
- <span style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", color: "var(--muted)" }}>One-Time Scan</span>
- <span style={{ fontSize: "2rem", fontWeight: 700, margin: "0.5rem 0", fontFamily: "'Bebas Neue', sans-serif" }}>
- {paymentRegion === "USD" ? "$1.99" : "₹149"}
+ <strong style={{ color: "var(--rose)" }}>Next Free Scan Available After:</strong>
+ <span className="font-mono font-semibold" suppressHydrationWarning>
+ {nextAvailableAt ? formatDateSafe(nextAvailableAt) : "7 days"}
  </span>
- <p style={{ fontSize: "0.8rem", color: "var(--muted)", margin: "0 0 1.5rem", textAlign: "center" }}>
- {paymentRegion === "USD" ? "One-time scans are currently unavailable in USD. Please select the Pro Subscription." : "Unlock a single scan report and chat session instantly."}
- </p>
- <button
- disabled={paymentPending}
- onClick={paymentRegion === "USD" ? handleOneTimeUnavailable : handleRazorpayCheckout}
- style={{
- background: "var(--ink)",
- color: "var(--white)",
- border: "none",
- borderRadius: "8px",
- padding: "0.8rem",
- width: "100%",
- fontSize: "0.85rem",
- fontWeight: 600,
- cursor: "pointer"
- }}
- >
- {paymentRegion === "USD" ? "Unavailable" : "Buy Pass"}
- </button>
  </div>
 
- {/* Option B: Pro Subscription */}
- <div className="pricing-card" style={{ background: "var(--ink)", color: "var(--white)" }}>
- <span style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", color: "var(--rose)" }}>Pro Monthly</span>
- <span style={{ fontSize: "2rem", fontWeight: 700, margin: "0.5rem 0", fontFamily: "'Bebas Neue', sans-serif" }}>
- {paymentRegion === "USD" ? "$10.99" : "₹199"}
- </span>
- <p style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.7)", margin: "0 0 1.5rem", textAlign: "center" }}>
- 1 Scan / Day, unlimited routines, and full chat access.
+ <p style={{ color: "var(--muted)", maxWidth: "480px", margin: "0 auto 1.75rem", lineHeight: 1.6, fontSize: "0.95rem" }}>
+ Every Mirha &amp; Co. account includes 1 free AI Skin Scan per week—no subscription required. While you wait, you can build a climate routine or audit product ingredients for free.
  </p>
- <button
- disabled={paymentPending}
- onClick={paymentRegion === "USD" ? handleDodoCheckout : handleRazorpayCheckout}
+
+ <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.75rem" }}>
+ <a
+ href="/tools/routine"
  style={{
  background: "var(--rose)",
  color: "var(--white)",
- border: "none",
  borderRadius: "8px",
- padding: "0.8rem",
- width: "100%",
- fontSize: "0.85rem",
+ padding: "0.8rem 1.4rem",
+ fontSize: "0.88rem",
  fontWeight: 600,
- cursor: "pointer",
- boxShadow: "0 4px 12px rgba(252, 39, 121, 0.2)"
+ textDecoration: "none",
  }}
  >
- {paymentPending ? <Loader2 size={16} style={{ animation: "spin 1s linear infinite" }} /> : "Subscribe"}
- </button>
- </div>
+ Build Climate Routine
+ </a>
+ <a
+ href="/dashboard/conflicts"
+ style={{
+ background: "var(--sand)",
+ color: "var(--ink)",
+ border: "1px solid var(--rule)",
+ borderRadius: "8px",
+ padding: "0.8rem 1.4rem",
+ fontSize: "0.88rem",
+ fontWeight: 600,
+ textDecoration: "none",
+ }}
+ >
+ Check Ingredient Conflicts
+ </a>
  </div>
  </motion.div>
  )}

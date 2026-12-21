@@ -435,17 +435,18 @@ export default function SaasLayout({
  .mobile-menu-btn {
  display: flex;
  position: fixed;
- top: 1.25rem;
- right: 1.25rem; /* MOVED TO RIGHT */
- width: 48px;
- height: 48px;
- border-radius: 18px;
- background: white;
+ top: 0.9rem;
+ right: 0.9rem;
+ width: 42px;
+ height: 42px;
+ border-radius: 14px;
+ background: var(--dash-surface, white);
+ color: var(--dash-ink, #1a1714);
  border: 1px solid var(--dash-border);
  align-items: center;
  justify-content: center;
  z-index: 9999;
- box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+ box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
  cursor: pointer;
  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
  }

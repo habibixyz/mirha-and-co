@@ -192,38 +192,38 @@ export default function HardWaterCalculator() {
     const isGlobal = regionMode === "global";
 
     if (isGlobal) {
-      const malibuCombo = PRODUCTS.find(p => p.asin === "B01N23J5C1");
       const lorealMetal = PRODUCTS.find(p => p.asin === "B09B1FXGR3");
+      const schwarzkopfPh = PRODUCTS.find(p => p.asin === "B07CH18R7Y");
+      const lorealHyaluronic = PRODUCTS.find(p => p.asin === "B0B6XTD8WW");
       const cream = PRODUCTS.find(p => p.asin === "B099MJH88B");
-      const malibuRemedy = PRODUCTS.find(p => p.asin === "B07L9VXQN2");
 
       return {
-        chelatingCombo: malibuCombo || {
-          asin: "B01N23J5C1",
-          name: "Malibu C Hard Water Wellness Shampoo",
-          brand: "Malibu C",
-          description: "The industry standard for hard water. Removes copper, iron, calcium, and chlorine. Restores volume, shine, and manageability.",
-          price: 1799, mrp: 2199,
-          image: "/products/B01N23J5C1.JPG",
-          link: "https://link.amazon/B01RUwEae"
-        },
-        chelatingPro: malibuRemedy || {
-          asin: "B07L9VXQN2",
-          name: "Malibu C Hard Water Wellness Remedy",
-          brand: "Malibu C",
-          description: "Patented crystal packets that instantly remove hard water mineral build-up and surface discoloration. Ideal for extreme hardness.",
-          price: 1499, mrp: 1899,
-          image: "/products/B07L9VXQN2.JPG",
-          link: "https://link.amazon/B0h1MCcCr"
-        },
-        dailyMaintain: lorealMetal || {
+        chelatingCombo: lorealMetal || {
           asin: "B09B1FXGR3",
-          name: "L'Oréal Professionnel Metal DX Shampoo",
+          name: "L'Oréal Professionnel Serie Expert Metal DX Anti-Metal Cleansing Cream Shampoo",
           brand: "L'Oréal Professionnel",
-          description: "Professional-grade chelating shampoo. Neutralises copper, iron, and calcium embedded in hair by hard water. Ideal for color-treated hair.",
+          description: "Professional-grade chelating shampoo that neutralises copper, iron, and calcium embedded in hair by hard water.",
           price: 1320, mrp: 1490,
-          image: "https://m.media-amazon.com/images/I/61WbDYJgnpL._SL300_.jpg",
+          image: "/products/product-52.jpg",
           link: "https://amzn.to/4odVqOk"
+        },
+        chelatingPro: schwarzkopfPh || {
+          asin: "B07CH18R7Y",
+          name: "Schwarzkopf Professional Bonacure pH 4.5 Color Freeze Shampoo 250ml",
+          brand: "Schwarzkopf Professional",
+          description: "Acidic pH 4.5 formula that counteracts alkaline hard water, sealing cuticles to prevent dryness and brassiness.",
+          price: 900, mrp: 1050,
+          image: "/products/product-58.jpg",
+          link: "https://amzn.to/4e0q9v2"
+        },
+        dailyMaintain: lorealHyaluronic || {
+          asin: "B0B6XTD8WW",
+          name: "L'Oreal Paris Moisture Filling Shampoo with Hyaluronic Acid 650ml",
+          brand: "L'Oréal Paris",
+          description: "Hyaluronic acid shampoo that refills and seals moisture stripped by mineral-heavy tap water.",
+          price: 504, mrp: 599,
+          image: "/products/product-53.jpg",
+          link: "https://amzn.to/3RWb7xG"
         },
         barrierCream: cream || {
           asin: "B099MJH88B",

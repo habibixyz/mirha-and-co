@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Camera, Upload, Check, Loader2, ArrowRight, Lock, AlertCircle } from "lucide-react";
 
@@ -27,6 +27,21 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  useEffect(() => {
+    if (isCameraActive && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+      videoRef.current.play().catch(() => {});
+    }
+    return () => {
+      if (!isCameraActive && streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop());
+        streamRef.current = null;
+      }
+    };
+  }, [isCameraActive]);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -47,16 +62,39 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
     reader.readAsDataURL(file);
   };
 
+  const stopCamera = () => {
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setIsCameraActive(false);
+  };
+
   const startCamera = async () => {
+    const isMobile =
+      typeof window !== "undefined" &&
+      (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        window.matchMedia?.("(pointer: coarse)").matches);
+
+    // On phones, native camera capture is instant and avoids WebRTC permission/autoplay blocks
+    if (isMobile && cameraInputRef.current) {
+      setErrorMsg("");
+      cameraInputRef.current.click();
+      return;
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      cameraInputRef.current?.click();
+      return;
+    }
+
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play();
-        setIsCameraActive(true);
-        setErrorMsg("");
-      }
-    } catch (err) {
+      streamRef.current = stream;
+      setIsCameraActive(true);
+      setErrorMsg("");
+    } catch {
       setErrorMsg("Unable to access camera. Please upload a photo instead.");
     }
   };
@@ -71,12 +109,9 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
       const ctx = canvas.getContext("2d");
       if (ctx) {
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL("image/jpeg");
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
         setSelectedImage(dataUrl);
-
-        const stream = video.srcObject as MediaStream;
-        stream?.getTracks().forEach((t) => t.stop());
-        setIsCameraActive(false);
+        stopCamera();
         setErrorMsg("");
       }
     }
@@ -680,11 +715,21 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
                 {/* Live Camera Viewport */}
                 {isCameraActive && (
                   <div style={{ width: "100%" }}>
-                    <video ref={videoRef} className="preview-img-box" style={{ width: "100%", maxHeight: "320px" }} />
+                    <video
+                      ref={videoRef}
+                      autoPlay
+                      playsInline
+                      muted
+                      className="preview-img-box"
+                      style={{ width: "100%", maxHeight: "320px" }}
+                    />
                     <canvas ref={canvasRef} style={{ display: "none" }} />
                     <div className="dz-actions-row">
                       <button className="btn-editorial primary" onClick={captureCameraPhoto} type="button">
                         Capture photo
+                      </button>
+                      <button className="btn-editorial" onClick={stopCamera} type="button">
+                        Cancel
                       </button>
                     </div>
                   </div>
@@ -875,6 +920,14 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
             ref={fileInputRef}
             onChange={handleFileUpload}
             accept="image/*"
+            style={{ display: "none" }}
+          />
+          <input
+            type="file"
+            ref={cameraInputRef}
+            onChange={handleFileUpload}
+            accept="image/*"
+            capture="user"
             style={{ display: "none" }}
           />
 
