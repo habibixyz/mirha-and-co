@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     "Explore the complete Mirha & Co. intelligence suite: free AI face skin scanner, climate-calibrated routine builder, city hard water analysis, ingredient collision checker, and B2B recommendation APIs.",
   alternates: {
-    canonical: "https://mirha.co/tools",
+    canonical: "https://www.mirhaandco.com/tools",
   },
   openGraph: {
     title: "Skincare Intelligence Suite & AI Diagnostic Tools | Mirha & Co.",
     description:
       "Explore the complete Mirha & Co. intelligence suite: free AI face skin scanner, routine quiz, hard water intelligence, and B2B APIs.",
-    url: "https://mirha.co/tools",
+    url: "https://www.mirhaandco.com/tools",
     type: "website",
   },
 };

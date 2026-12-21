@@ -62,7 +62,7 @@ export async function aiSearch(query: string, searchContext: any[]) {
  Tasks:
  1. Analyze the user's intent, skin type (Oily/Dry/Combo), and specific concerns (e.g., humidity-induced acne, pollution, tanning).
  2. Select up to 4 most relevant items from the provided list to recommend. If the provided context is completely irrelevant to the user's query, you may return an empty array for "recommendedIds".
- 3. Provide your response as Mirha (the "advice" string). Keep it warm, practical, confident, and caring. Start with a short, empathetic acknowledgment. Give a clear, flowing main answer in natural paragraphs. End with a helpful next step or soft follow-up question. Do not use marketing hype.
+ 3. Provide your response as Mirha (the "advice" string). Keep it warm, practical, confident, and concise (2 short paragraphs max). Start with a short, empathetic acknowledgment. Give a clear, actionable answer in natural paragraphs. Do NOT ask a follow-up question or say "let me know" (this is a one-shot search result, not a chat thread). End with a clear, practical takeaway. Do not use marketing hype.
  
  Return ONLY a JSON object with:
  {

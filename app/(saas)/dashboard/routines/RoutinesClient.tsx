@@ -2284,19 +2284,19 @@ export function RoutinesClient({ initialRoutines }: RoutinesClientProps) {
         )}
       </AnimatePresence>
 
-      {/* Concierge Formulation Safety Upsell */}
+      {/* Free Formulation Safety & Conflict Audit */}
       <section className="protocol-banner">
         <div>
           <span style={{ fontSize: "0.72rem", letterSpacing: "0.15em", textTransform: "uppercase", fontWeight: 700, color: "#fc2779" }}>
-            Mirha Skin Concierge
+            Mirha Skin Concierge · Free
           </span>
-          <h3>Unlock Complete Formulation Safety &amp; Conflict Audit</h3>
+          <h3>Check Your Routine for Ingredient Conflicts</h3>
           <p>
-            Avoid product clashing (Retinol + AHA, Niacinamide + Vitamin C). Get instant AI clinical verification, local tap water calibration, and direct guidance for ₹199 one-time.
+            Avoid product clashing (Retinol + AHA, Niacinamide + Vitamin C). Run an instant conflict audit and local tap water calibration on your current shelf for free.
           </p>
         </div>
-        <Link href="/dashboard/subscription" className="protocol-btn">
-          Get Protocol Pass · ₹199 <ArrowRight size={15} />
+        <Link href="/dashboard/conflicts" className="protocol-btn">
+          Run Free Conflict Audit <ArrowRight size={15} />
         </Link>
       </section>
     </div>

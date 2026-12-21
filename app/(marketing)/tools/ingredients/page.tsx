@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import IngredientCheckerLoader from "./IngredientCheckerLoader";
+import AdSlot from "@/components/AdSlot";
 
 // IngredientChecker is loaded lazily via IngredientCheckerLoader (a Client Component).
 // `ssr: false` must live in a Client Component — see IngredientCheckerLoader.tsx.
@@ -120,6 +121,7 @@ const jsonLd = {
 };
 
 export default function IngredientsPage() {
+  const adSlot = process.env.NEXT_PUBLIC_ADSENSE_TOOLS_SLOT || process.env.NEXT_PUBLIC_ADSENSE_BLOG_SLOT;
   return (
     <>
       <script
@@ -127,6 +129,11 @@ export default function IngredientsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <IngredientCheckerLoader />
+      {adSlot ? (
+        <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "0 20px 24px" }}>
+          <AdSlot slot={adSlot} format="auto" minHeight={100} />
+        </div>
+      ) : null}
     </>
   );
 }

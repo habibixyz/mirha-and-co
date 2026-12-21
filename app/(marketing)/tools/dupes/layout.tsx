@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdSlot from "@/components/AdSlot";
 
 export const metadata: Metadata = {
   title: "Skincare & Beauty Dupe Finder & Savings Calculator | Mirha & Co.",
@@ -31,5 +32,15 @@ export default function DupesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  const adSlot = process.env.NEXT_PUBLIC_ADSENSE_TOOLS_SLOT || process.env.NEXT_PUBLIC_ADSENSE_BLOG_SLOT;
+  return (
+    <>
+      {children}
+      {adSlot ? (
+        <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "0 20px 24px" }}>
+          <AdSlot slot={adSlot} format="auto" minHeight={100} />
+        </div>
+      ) : null}
+    </>
+  );
 }

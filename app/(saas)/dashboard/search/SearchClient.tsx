@@ -172,6 +172,7 @@ export function SearchClient({ isPro, blacklist = [] }: { isPro: boolean; blackl
  const [isAiLoading, setIsAiLoading] = useState(false);
  const [hasTriggeredAi, setHasTriggeredAi] = useState(false);
  const [error, setError] = useState<string | null>(null);
+ const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
 
  // Sync state if search parameter changes from outside (e.g. browser history)
  useEffect(() => {
@@ -896,9 +897,9 @@ export function SearchClient({ isPro, blacklist = [] }: { isPro: boolean; blackl
  const items = sortedGroups[type] || [];
  if (!items.length) return null;
 
- // 🔓 TEST MODE: Showing all items for developer testing
- const visibleItems = items; // isPro ? items : items.slice(0, 2);
- const hasHiddenItems = false; // !isPro && items.length > 2;
+ const isExpanded = Boolean(expandedGroups[type]);
+ const visibleItems = isExpanded ? items : items.slice(0, 4);
+ const hasHiddenItems = items.length > 4;
 
  return (
  <section className="group" key={type}>
@@ -921,9 +922,27 @@ export function SearchClient({ isPro, blacklist = [] }: { isPro: boolean; blackl
  canSelectMore={compareIds.length < 2}
  />
  ))}
- 
- {/* Pro Upsell Removed - Search is now free for all users */}
  </div>
+ {hasHiddenItems && (
+ <div style={{ marginTop: "1rem", textAlign: "center" }}>
+ <button
+ type="button"
+ onClick={() => setExpandedGroups((prev) => ({ ...prev, [type]: !isExpanded }))}
+ style={{
+ background: "transparent",
+ border: "1px solid var(--dash-border)",
+ borderRadius: "999px",
+ padding: "0.45rem 1.1rem",
+ fontSize: "0.78rem",
+ fontWeight: 600,
+ color: "var(--dash-ink)",
+ cursor: "pointer",
+ }}
+ >
+ {isExpanded ? "Show fewer matches" : `Show all ${items.length} matches`}
+ </button>
+ </div>
+ )}
  </section>
  );
  })}

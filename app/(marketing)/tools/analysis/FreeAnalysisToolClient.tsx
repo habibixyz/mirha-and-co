@@ -101,7 +101,7 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
       if (!res.ok) {
         if (res.status === 429 || data.requiresSubscription) {
           setRequiresSubscription(true);
-          setErrorMsg(data.message || "Daily free scan limit reached (1 scan/day per IP). Subscribe to Pro for unlimited scans.");
+          setErrorMsg(data.message || "Daily free scan limit reached (1 scan/day per IP). Open your free Dashboard for unlimited scans.");
         } else {
           setErrorMsg(data.error || data.message || "Analysis failed. Please try another photo.");
         }
@@ -563,7 +563,7 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
             <span className="badge-active-tag">Active</span>
             <span>· Resets every 24 hours, per device</span>
           </div>
-          <Link href="/pricing">Need unlimited scans? See Pro plans →</Link>
+          <Link href="/dashboard/analysis">Unlock unlimited scans free in Dashboard →</Link>
         </div>
       </header>
 
@@ -593,7 +593,7 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
                 <h4>Sign in to Unlock Free Scan</h4>
                 <p>Join Mirha &amp; Co. to get 1 free AI skin scan every 24 hours, track your skin barrier progress over time, and unlock your personalized skincare dashboard.</p>
                 
-                {/* 1-Click Google Sign In */}
+                {/* 1-Click Google Sign In (Required) */}
                 <a
                   href="/api/auth/google?redirect=/tools/analysis"
                   style={{
@@ -899,11 +899,11 @@ export default function FreeAnalysisToolClient({ isLoggedIn = false }: { isLogge
                 {requiresSubscription && (
                   <div style={{ marginTop: "12px" }}>
                     <Link
-                      href="/pricing"
+                      href="/dashboard/analysis"
                       className="btn-editorial primary"
                       style={{ display: "inline-flex", alignItems: "center", gap: "6px", textDecoration: "none" }}
                     >
-                      See Pro Plans <ArrowRight size={14} />
+                      Open Free Dashboard <ArrowRight size={14} />
                     </Link>
                   </div>
                 )}
