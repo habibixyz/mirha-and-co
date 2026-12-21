@@ -25,7 +25,7 @@ export const CURRENCIES: Record<Currency, CurrencyConfig> = {
  rate: 0.012, // 1 INR = 0.012 USD
  locale: "en-US",
  amazonDomain: "amazon.com",
- affiliateTag: "skinwithtanvi-20",
+ affiliateTag: "",
  },
  EUR: {
  code: "EUR",
@@ -33,7 +33,7 @@ export const CURRENCIES: Record<Currency, CurrencyConfig> = {
  rate: 0.011, // 1 INR = 0.011 EUR
  locale: "de-DE",
  amazonDomain: "amazon.de",
- affiliateTag: "skinwithtanvi-20",
+ affiliateTag: "",
  },
  GBP: {
  code: "GBP",
@@ -49,7 +49,7 @@ export const CURRENCIES: Record<Currency, CurrencyConfig> = {
  rate: 0.044, // 1 INR = 0.044 AED
  locale: "ar-AE",
  amazonDomain: "amazon.ae",
- affiliateTag: "skinwithtanvi-20",
+ affiliateTag: "",
  },
  SAR: {
  code: "SAR",
@@ -57,7 +57,7 @@ export const CURRENCIES: Record<Currency, CurrencyConfig> = {
  rate: 0.045, // 1 INR = 0.045 SAR
  locale: "ar-SA",
  amazonDomain: "amazon.sa",
- affiliateTag: "skinwithtanvi-20",
+ affiliateTag: "",
  },
 };export const RTL_LOCALES: Locale[] = ["ar"];
 
@@ -365,14 +365,16 @@ export function getLocalAffiliateUrl(
 ): string {
  const config = CURRENCIES[targetCurrency];
  
- // If we are looking for Indian Rupee, use the original affiliate configuration
+ // Keep Amazon affiliate links India-only (INR) using direct dp/ASIN?tag=skinwithtanvi-21;
+ // route international visitors to internal formulation detail pages instead of unpaid Amazon clicks.
  if (targetCurrency === "INR") {
- return originalLink || `https://www.amazon.in/dp/${asin}?tag=${config.affiliateTag}`;
+  if (asin && asin.trim().length > 0) {
+   return `https://www.amazon.in/dp/${asin.trim()}?tag=${config.affiliateTag}`;
+  }
+  return originalLink || `https://www.amazon.in/s?k=${encodeURIComponent(`${brand} ${name}`)}&tag=${config.affiliateTag}`;
  }
 
- // For international stores, search by Brand + Name to ensure they find the listing in their country's catalog!
- const query = encodeURIComponent(`${brand} ${name}`);
- return `https://www.${config.amazonDomain}/s?k=${query}&tag=${config.affiliateTag}`;
+ return asin && asin.trim().length > 0 ? `/product/${asin.trim()}` : "/tools/ingredients";
 }
 
 /**
@@ -395,7 +397,10 @@ export function getAmazonCartBundleUrl(
   asins: string[],
   targetCurrency: Currency = "INR"
 ): string {
-  const config = CURRENCIES[targetCurrency] || CURRENCIES.INR;
+  if (targetCurrency !== "INR") {
+    return "";
+  }
+  const config = CURRENCIES.INR;
   const validAsins = asins.filter((a) => typeof a === "string" && a.trim().length > 0);
 
   if (validAsins.length === 0) {

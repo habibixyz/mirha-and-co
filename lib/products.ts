@@ -6398,31 +6398,32 @@ id: 601,
 
 
 export function getProductAffiliateUrl(product: any, countryCode?: string): string {
- // [TEMPORARILY DISABLED] International Awin links are on hold pending Payoneer setup.
- // Defaulting all worldwide traffic to local Amazon IN links for now.
- /*
- let isGlobal = false;
+ let isIndia = false;
+
  if (countryCode) {
- isGlobal = countryCode.toUpperCase() !== 'IN';
- } else if (typeof window !== 'undefined') {
- try {
- const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
- isGlobal = tz !== 'Asia/Kolkata' && tz !== 'Asia/Calcutta';
- } catch (e) {
- isGlobal = false;
- }
+  isIndia = countryCode.toUpperCase() === "IN";
+ } else if (typeof window !== "undefined") {
+  try {
+   const cookieMatch = document.cookie
+    .split(";")
+    .map((c) => c.trim())
+    .find((c) => c.startsWith("mirha_currency="));
+   if (cookieMatch) {
+    isIndia = decodeURIComponent(cookieMatch.slice("mirha_currency=".length)) === "INR";
+   } else {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    isIndia = tz === "Asia/Kolkata" || tz === "Asia/Calcutta";
+   }
+  } catch {
+   isIndia = false;
+  }
  }
 
- if (isGlobal && product.cultBeautyLink) {
- const awinPublisherId = process.env.NEXT_PUBLIC_AWIN_PUBLISHER_ID;
- // Only wrap in Awin redirect if a valid Publisher ID is provided.
- // If not set, route directly to the Cult Beauty product page to prevent any 404 or tracking errors.
- if (awinPublisherId && awinPublisherId !== 'YOUR_AWIN_ID' && awinPublisherId.trim() !== '') {
- return `https://www.awin1.com/cread.php?awinmid=29063&awinaffid=${awinPublisherId}&ued=${encodeURIComponent(product.cultBeautyLink)}`;
+ if (!isIndia) {
+  return product?.asin ? `/product/${product.asin}` : "/tools/ingredients";
  }
- return product.cultBeautyLink;
- }
- */
 
- return product.link || `https://www.amazon.in/dp/${product.asin}?tag=skinwithtanvi-21`;
+ return product?.asin
+  ? `https://www.amazon.in/dp/${product.asin}?tag=skinwithtanvi-21`
+  : product?.link || "https://www.amazon.in/?tag=skinwithtanvi-21";
 }

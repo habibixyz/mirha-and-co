@@ -238,6 +238,13 @@ export async function SeoBlogPost({
 
   const hasInlinePicks = sections.some(s => s.sectionAsins && s.sectionAsins.length > 0);
   const showFallbackPicks = !hasInlinePicks && asins && asins.length > 0;
+  const FOREIGN_TAGS = new Set(["us", "usa", "uk", "ca", "au", "canada", "australia", "europe", "north america", "global"]);
+  const hasForeignTag = (tags || []).some((t) => FOREIGN_TAGS.has(t.trim().toLowerCase()));
+  const isForeignTargetedPost =
+    hasForeignTag ||
+    /\b(us|uk|canada|australia|north america|europe|nyc|london|toronto|sydney)\b/i.test(title) ||
+    /-(us|uk|ca|au|canada|australia|global)\b/i.test(slug || "");
+  const showAmazonAffiliatePicks = currency === "INR" && !isForeignTargetedPost;
 
   const postUrl = slug ? `https://www.mirhaandco.com/blog/${slug}` : "https://www.mirhaandco.com/blog";
 
@@ -1018,7 +1025,7 @@ export async function SeoBlogPost({
           <h1>{localizeContent(title)}</h1>
           <p className="post-description">{localizeContent(description)}</p>
           <div className="post-meta">
-            Updated {date} &nbsp;·&nbsp; {readTime} read &nbsp;·&nbsp; {views ? `${views.toLocaleString()} reads · ` : ""}Affiliate links disclosed
+            Updated {date} &nbsp;·&nbsp; {readTime} read{views ? ` · ${views.toLocaleString()} reads` : ""}{showAmazonAffiliatePicks ? <> &nbsp;·&nbsp; Affiliate links disclosed</> : null}
           </div>
           <hr className="hero-meta-sep" />
         </header>
@@ -1029,8 +1036,8 @@ export async function SeoBlogPost({
             <section className="post-section" key={section.title}>
               <h2>{localizeContent(section.title)}</h2>
               {renderBlocks(blocks, localizeContent)}
-              {/* Per-section contextual picks */}
-              {section.sectionAsins && section.sectionAsins.length > 0 && (
+              {/* Per-section contextual picks — India (INR) only on non-foreign posts */}
+              {showAmazonAffiliatePicks && section.sectionAsins && section.sectionAsins.length > 0 && (
                 <div className="section-picks">
                   <div className="section-picks-label">Recommended for this climate</div>
                   {section.sectionAsins.map((asin) => (
@@ -1056,8 +1063,8 @@ export async function SeoBlogPost({
           minHeight={100}
         />
 
-        {/* 1-Click Amazon Bundle Bar — only shown on verified non-overlapping routine guides */}
-        {slug && BUNDLE_ELIGIBLE_SLUGS.has(slug) && asins && asins.length >= 2 && asins.length <= 5 && (
+        {/* 1-Click Amazon Bundle Bar — India (INR) only on verified non-overlapping routine guides */}
+        {showAmazonAffiliatePicks && slug && BUNDLE_ELIGIBLE_SLUGS.has(slug) && asins && asins.length >= 2 && asins.length <= 5 && (
           <div className="bundle-cta-card">
             <div>
               <p className="bundle-cta-title">Want the complete {asins.length}-step routine?</p>
@@ -1076,8 +1083,8 @@ export async function SeoBlogPost({
           </div>
         )}
 
-        {/* Fallback bottom recommendations section */}
-        {showFallbackPicks && (
+        {/* Fallback bottom recommendations section — India (INR) only */}
+        {showAmazonAffiliatePicks && showFallbackPicks && (
           <section className="post-section bottom-recommendations">
             <h2>Recommended Formulations</h2>
             <p className="bottom-recommendations-sub">

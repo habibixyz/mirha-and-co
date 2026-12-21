@@ -269,9 +269,28 @@ export function RoutinesClient({ initialRoutines }: RoutinesClientProps) {
   const bundleSavings = bundleMrp > bundlePrice ? bundleMrp - bundlePrice : 0;
   const bundleSavingsPct = bundleMrp > 0 && bundleSavings > 0 ? Math.round((bundleSavings / bundleMrp) * 100) : 0;
 
-  const amazonBundleUrl = bundleAsins.length > 0
+  const [isIndiaUser, setIsIndiaUser] = useState(false);
+
+  useEffect(() => {
+    try {
+      const cookieMatch = document.cookie
+        .split(";")
+        .map((c) => c.trim())
+        .find((c) => c.startsWith("mirha_currency="));
+      if (cookieMatch) {
+        setIsIndiaUser(decodeURIComponent(cookieMatch.slice("mirha_currency=".length)) === "INR");
+      } else {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        setIsIndiaUser(tz === "Asia/Kolkata" || tz === "Asia/Calcutta");
+      }
+    } catch {
+      setIsIndiaUser(false);
+    }
+  }, []);
+
+  const amazonBundleUrl = isIndiaUser && bundleAsins.length > 0
     ? getAmazonCartBundleUrl(bundleAsins, "INR")
-    : `https://www.amazon.in/s?k=${encodeURIComponent(activeRoutine?.name ? activeRoutine.name + " skincare" : "skincare routine")}&tag=skinwithtanvi-21`;
+    : "";
 
   // Keep selectedId valid
   useEffect(() => {
@@ -1754,8 +1773,8 @@ export function RoutinesClient({ initialRoutines }: RoutinesClientProps) {
             )}
           </AnimatePresence>
 
-          {/* ── 1-Click Amazon Refill Bundle Card ── */}
-          {bundleAsins.length > 0 && (
+          {/* ── 1-Click Amazon Refill Bundle Card (India INR only) ── */}
+          {isIndiaUser && bundleAsins.length > 0 && amazonBundleUrl && (
             <div className="dash-bundle-card">
               <div className="dash-bundle-left">
                 <div className="dash-bundle-badge-row">
@@ -2070,7 +2089,7 @@ export function RoutinesClient({ initialRoutines }: RoutinesClientProps) {
 
                     {/* Actions */}
                     <div className="step-actions">
-                      {matchedBundleItems[idx]?.product ? (
+                      {isIndiaUser && matchedBundleItems[idx]?.product ? (
                         <a
                           href={`https://www.amazon.in/dp/${matchedBundleItems[idx].product?.asin}?tag=skinwithtanvi-21`}
                           target="_blank"

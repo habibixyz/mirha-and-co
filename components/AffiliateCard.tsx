@@ -24,7 +24,9 @@ export function AffiliateCard(props: any) {
   // Use localized formatted price
   const price = product?.price ? global.formatPrice(product.price) : props.price;
 
-  // Localized affiliate search URL
+  const isIndia = global.currency === "INR";
+
+  // Localized affiliate URL for India, internal formulation page for global visitors
   const affiliateUrl = global.getAffiliateUrl(
     asin,
     title,
@@ -35,8 +37,7 @@ export function AffiliateCard(props: any) {
   return true ? (
     <a
       href={affiliateUrl}
-      target="_blank"
-      rel="noopener noreferrer sponsored"
+      {...(isIndia ? { target: "_blank", rel: "noopener noreferrer sponsored" } : {})}
       className="aff-compact"
       onClick={(e) => { e.stopPropagation(); onClick?.(product || { asin, title }); }}
     >
@@ -136,7 +137,7 @@ export function AffiliateCard(props: any) {
         <span className="aff-compact-name">{title}</span>
         <span className="aff-compact-price">{price}</span>
       </div>
-      <span className="aff-compact-btn">Shop →</span>
+      <span className="aff-compact-btn">{isIndia ? "Shop →" : "Details →"}</span>
     </a>
   ) : (
     <div className="editorial-affiliate-card-wrapper">
@@ -481,20 +482,21 @@ export function AffiliateCard(props: any) {
           <div className="editorial-actions">
             <a
               href={affiliateUrl}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
+              {...(isIndia ? { target: "_blank", rel: "noopener noreferrer sponsored" } : {})}
               onClick={(e) => {
                 e.stopPropagation();
                 onClick?.(product || { asin, title });
               }}
               className="editorial-btn-buy"
             >
-              Shop Product
+              {isIndia ? "Shop Product" : "View Formulation"}
             </a>
           </div>
 
           <div className="editorial-disclosure">
-            *Independent review. We may receive a partner commission at no cost to you.
+            {isIndia
+              ? "*Independent review. We may receive a partner commission at no cost to you."
+              : "*Independent formulation review. No affiliate links for your region."}
           </div>
         </div>
       </div>

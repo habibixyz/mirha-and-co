@@ -11,6 +11,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
  if (!product) return null;
 
  const affiliateUrl = getProductAffiliateUrl(product);
+ const isInternal = affiliateUrl.startsWith("/");
 
  return (
  <div
@@ -48,8 +49,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
 
  <a
  href={affiliateUrl}
- target="_blank"
- rel="noopener noreferrer"
+ {...(!isInternal ? { target: "_blank", rel: "noopener noreferrer sponsored" } : {})}
  style={{
  display: "block",
  marginTop: 12,
@@ -60,7 +60,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
  textDecoration: "none",
  }}
  >
- {affiliateUrl.includes('cultbeauty') ? 'Buy on Cult Beauty →' : 'View on Amazon →'}
+ {isInternal ? 'View Formulation →' : affiliateUrl.includes('cultbeauty') ? 'Buy on Cult Beauty →' : 'View on Amazon →'}
  </a>
  </div>
  </div>

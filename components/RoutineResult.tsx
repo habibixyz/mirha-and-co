@@ -73,6 +73,7 @@ function ProductCard({
   if (!product) return null;
 
   const affiliateUrl = getProductAffiliateUrl(product, countryCode);
+  const isInternal = affiliateUrl.startsWith('/');
 
   const disc =
     product.mrp > product.price
@@ -93,8 +94,7 @@ function ProductCard({
       )}
       <a
         href={affiliateUrl}
-        target="_blank"
-        rel="noopener noreferrer sponsored"
+        {...(!isInternal ? { target: '_blank', rel: 'noopener noreferrer sponsored' } : {})}
         onClick={onClick}
         className="rr-product-card"
       >
@@ -169,7 +169,7 @@ function ProductCard({
         </div>
       </a>
       <p className="rr-affiliate-note">
-        Affiliate link · Commission at no extra cost to you
+        {isInternal ? 'Formulation breakdown · Unbiased editorial guide' : 'Affiliate link · Commission at no extra cost to you'}
       </p>
     </div>
   );
@@ -206,10 +206,22 @@ export default function RoutineResult({
   const bundleSavings = bundleMrp > bundlePrice ? bundleMrp - bundlePrice : 0;
   const bundleSavingsPct = bundleMrp > 0 && bundleSavings > 0 ? Math.round((bundleSavings / bundleMrp) * 100) : 0;
 
-  const amazonBundleUrl = getAmazonCartBundleUrl(
-    bundleAsins,
-    (climate?.countryCode === 'US' ? 'USD' : climate?.countryCode === 'GB' ? 'GBP' : 'INR') as any
-  );
+  const isIndiaUser = (() => {
+    if (climate?.countryCode) return climate.countryCode.toUpperCase() === 'IN';
+    if (typeof window !== 'undefined') {
+      try {
+        const cookieMatch = document.cookie.split(';').map((c) => c.trim()).find((c) => c.startsWith('mirha_currency='));
+        if (cookieMatch) return decodeURIComponent(cookieMatch.slice('mirha_currency='.length)) === 'INR';
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        return tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta';
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  })();
+
+  const amazonBundleUrl = isIndiaUser ? getAmazonCartBundleUrl(bundleAsins, 'INR') : '';
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -1640,8 +1652,8 @@ export default function RoutineResult({
           </div>
         </div>
 
-        {/* ── 1-Click Amazon Bundle Card ── */}
-        {bundleAsins.length > 0 && (
+        {/* ── 1-Click Amazon Bundle Card (India INR only) ── */}
+        {isIndiaUser && bundleAsins.length > 0 && amazonBundleUrl && (
           <div className="rr-bundle-card">
             <div className="rr-bundle-left">
               <div className="rr-bundle-badge-row">
@@ -1802,7 +1814,7 @@ export default function RoutineResult({
 
         {/* ── Actions ── */}
         <div className="rr-actions">
-          {bundleAsins.length > 0 && (
+          {isIndiaUser && bundleAsins.length > 0 && amazonBundleUrl && (
             <a
               href={amazonBundleUrl}
               target="_blank"

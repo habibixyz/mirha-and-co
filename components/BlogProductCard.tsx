@@ -9,8 +9,9 @@ export default function BlogProductCard({ asin }: { asin: string }) {
   if (!product) return null;
 
   const isRtl = global.isRtl;
+  const isIndia = global.currency === "INR";
 
-  // Localized affiliate search URL
+  // Localized affiliate URL for India, internal formulation page for global visitors
   const affiliateUrl = global.getAffiliateUrl(
     asin,
     product.name,
@@ -23,8 +24,7 @@ export default function BlogProductCard({ asin }: { asin: string }) {
   return (
     <a
       href={affiliateUrl}
-      target="_blank"
-      rel="noopener noreferrer sponsored"
+      {...(isIndia ? { target: "_blank", rel: "noopener noreferrer sponsored" } : {})}
       className="aff-compact"
     >
       <style>{`
@@ -132,7 +132,7 @@ export default function BlogProductCard({ asin }: { asin: string }) {
         <span className="aff-compact-name">{product.name}</span>
         <span className="aff-compact-price">{price}</span>
       </div>
-      <span className="aff-compact-btn">Shop →</span>
+      <span className="aff-compact-btn">{isIndia ? "Shop →" : "Details →"}</span>
     </a>
   );
 }
