@@ -72,7 +72,7 @@ export default function CollabPage() {
           </h2>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {/* Tier 1 */}
           <div className="flex flex-col justify-between rounded-2xl border border-[#eae2d8] bg-white p-6 dark:border-white/10 dark:bg-[#181716]">
             <div>
@@ -128,7 +128,37 @@ export default function CollabPage() {
             />
           </div>
 
-          {/* Tier 3 */}
+          {/* Tier 3: Homepage Banner */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[#eae2d8] bg-white p-6 dark:border-white/10 dark:bg-[#181716]">
+            <div>
+              <span className="inline-block rounded-full bg-[#fef3c7] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#b45309] dark:bg-amber-500/15 dark:text-amber-300">
+                Exclusive · 1 Brand
+              </span>
+              <h3 className="mt-3 font-serif text-xl">Homepage Hero Banner</h3>
+              <div className="mt-2 flex items-baseline gap-1.5">
+                <span className="font-serif text-3xl text-[#1a1714] dark:text-[#f7f5f2]">₹20,000</span>
+                <span className="text-xs text-[#8c8179] dark:text-[#aba49d]">/ month</span>
+              </div>
+              <p className="mt-1 text-[11px] font-medium text-[#8c8179] dark:text-[#aba49d]">
+                or ₹7,500 / week for product launches
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-[#756b63] dark:text-[#aba49d]">
+                Prime above-the-fold homepage banner visibility across every visitor entering Mirha &amp; Co.
+              </p>
+              <ul className="mt-4 space-y-2 text-xs text-[#4a433d] dark:text-[#d6d0c8]">
+                <li>• Exclusive 1-brand homepage slot</li>
+                <li>• Direct link to your store or launch page</li>
+                <li>• Includes 1 Guide + Tool Pick bonus</li>
+              </ul>
+            </div>
+            <CollabEmailButton
+              subject="Homepage Hero Banner Sponsorship (₹20,000/mo or ₹7,500/wk) — Mirha & Co."
+              label="Email to Book Banner →"
+              className="mt-6 block rounded-xl border border-[#b45309] py-2.5 text-center text-xs font-bold uppercase tracking-wider text-[#b45309] transition hover:bg-[#b45309] hover:text-white dark:border-amber-400 dark:text-amber-300 dark:hover:bg-amber-400 dark:hover:text-[#0f0e0d]"
+            />
+          </div>
+
+          {/* Tier 4 */}
           <div className="flex flex-col justify-between rounded-2xl border border-[#eae2d8] bg-white p-6 dark:border-white/10 dark:bg-[#181716]">
             <div>
               <span className="inline-block rounded-full bg-[#eef6ff] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0284c7] dark:bg-[#0284c7]/15 dark:text-[#38bdf8]">
