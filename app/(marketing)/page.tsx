@@ -1303,6 +1303,9 @@ export default function BeautyShopPage() {
 
           .method-grid div {
             border-right: 0;
+          }
+
+          .method-grid div:not(:last-child) {
             border-bottom: 1px solid #e2d7cd;
           }
 
