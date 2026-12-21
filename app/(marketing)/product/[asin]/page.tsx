@@ -1296,7 +1296,7 @@ export default async function ProductPage({ params }: { params: Promise<{ asin: 
     >
       {locale === "hi" ? "अस्थायी रूप से अनुपलब्ध / आउट ऑफ स्टॉक" : "Temporarily Out of Stock"}
     </div>
-  ) : (
+  ) : currency === "INR" ? (
     <a
       href={affiliateUrl}
       className="cta"
@@ -1317,11 +1317,13 @@ export default async function ProductPage({ params }: { params: Promise<{ asin: 
         }}
       />
     </a>
-  )}
+  ) : null}
   <p className="disclosure">
     {outOfStock 
       ? (locale === "hi" ? "*यह उत्पाद अमेज़न पर स्टॉक से बाहर है। आप आधिकारिक ब्रांड स्टोर पर देख सकते हैं।" : "*This product is temporarily out of stock on Amazon. Try the official brand store.")
-      : t("product.disclosure")}
+      : currency === "INR"
+        ? t("product.disclosure")
+        : "Independent formulation breakdown · No outbound affiliate links for your region."}
   </p>
  </div>
  </section>

@@ -1660,11 +1660,10 @@ function DupeFinderContent() {
 
                             <a
                               href={affiliateUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                              {...(currency === "INR" ? { target: "_blank", rel: "noopener noreferrer sponsored" } : {})}
                               className="inline-shop-btn"
                             >
-                              Shop Dupe on {amazonLabel} <ArrowRight size={13} />
+                              {currency === "INR" ? `Shop Dupe on ${amazonLabel}` : "View Formulation"} <ArrowRight size={13} />
                             </a>
                           </div>
                         </div>

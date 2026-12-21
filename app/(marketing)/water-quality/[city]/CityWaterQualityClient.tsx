@@ -317,14 +317,23 @@ export default function CityWaterQualityClient({
                     </span>
                   </div>
 
-                  <a
-                    href={getAffiliateUrl(prod.asin, prod.name, prod.brand, prod.amazonUrl)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ display: "block", textAlign: "center", padding: "0.75rem", background: "rgba(56, 189, 248, 0.15)", border: "1px solid rgba(56, 189, 248, 0.4)", color: "#38bdf8", fontWeight: 700, borderRadius: "8px", textDecoration: "none", fontSize: "0.9rem" }}
-                  >
-                    View on Amazon →
-                  </a>
+                  {currency === "INR" && data.country === "India" ? (
+                    <a
+                      href={getAffiliateUrl(prod.asin, prod.name, prod.brand, prod.amazonUrl)}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      style={{ display: "block", textAlign: "center", padding: "0.75rem", background: "rgba(56, 189, 248, 0.15)", border: "1px solid rgba(56, 189, 248, 0.4)", color: "#38bdf8", fontWeight: 700, borderRadius: "8px", textDecoration: "none", fontSize: "0.9rem" }}
+                    >
+                      View on Amazon →
+                    </a>
+                  ) : (
+                    <Link
+                      href={`/product/${prod.asin}`}
+                      style={{ display: "block", textAlign: "center", padding: "0.75rem", background: "rgba(56, 189, 248, 0.12)", border: "1px solid rgba(56, 189, 248, 0.3)", color: "#38bdf8", fontWeight: 700, borderRadius: "8px", textDecoration: "none", fontSize: "0.9rem" }}
+                    >
+                      View Formulation →
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}

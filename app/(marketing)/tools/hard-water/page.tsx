@@ -1482,7 +1482,7 @@ export default function HardWaterCalculator() {
  </div>
  <div className="rec-price-row">
  <span className="rec-price">{formatPrice(recs.chelatingCombo.price)}</span>
- <a href={getAffiliateUrl(recs.chelatingCombo.asin || "B0CLP4RRPC", recs.chelatingCombo.name, recs.chelatingCombo.brand, recs.chelatingCombo.link)} target="_blank" rel="noopener noreferrer" className="rec-link">Shop →</a>
+ <a href={getAffiliateUrl(recs.chelatingCombo.asin || "B0CLP4RRPC", recs.chelatingCombo.name, recs.chelatingCombo.brand, recs.chelatingCombo.link)} {...(currency === "INR" ? { target: "_blank", rel: "noopener noreferrer sponsored" } : {})} className="rec-link">{currency === "INR" ? "Shop →" : "Details →"}</a>
  </div>
  </div>
 
@@ -1501,7 +1501,7 @@ export default function HardWaterCalculator() {
  </div>
  <div className="rec-price-row">
  <span className="rec-price">{formatPrice(recs.dailyMaintain.price)}</span>
- <a href={getAffiliateUrl(recs.dailyMaintain.asin || "B0H11ZXLMZ", recs.dailyMaintain.name, recs.dailyMaintain.brand, recs.dailyMaintain.link)} target="_blank" rel="noopener noreferrer" className="rec-link">Shop →</a>
+ <a href={getAffiliateUrl(recs.dailyMaintain.asin || "B0H11ZXLMZ", recs.dailyMaintain.name, recs.dailyMaintain.brand, recs.dailyMaintain.link)} {...(currency === "INR" ? { target: "_blank", rel: "noopener noreferrer sponsored" } : {})} className="rec-link">{currency === "INR" ? "Shop →" : "Details →"}</a>
  </div>
  </div>
 
@@ -1520,7 +1520,7 @@ export default function HardWaterCalculator() {
  </div>
  <div className="rec-price-row">
  <span className="rec-price">{formatPrice(recs.barrierCream.price)}</span>
- <a href={getAffiliateUrl(recs.barrierCream.asin || "B099MJH88B", recs.barrierCream.name, recs.barrierCream.brand, recs.barrierCream.link)} target="_blank" rel="noopener noreferrer" className="rec-link">Shop →</a>
+ <a href={getAffiliateUrl(recs.barrierCream.asin || "B099MJH88B", recs.barrierCream.name, recs.barrierCream.brand, recs.barrierCream.link)} {...(currency === "INR" ? { target: "_blank", rel: "noopener noreferrer sponsored" } : {})} className="rec-link">{currency === "INR" ? "Shop →" : "Details →"}</a>
  </div>
  </div>
 
@@ -1540,7 +1540,7 @@ export default function HardWaterCalculator() {
  </div>
  <div className="rec-price-row">
  <span className="rec-price">{formatPrice(recs.chelatingPro.price)}</span>
- <a href={getAffiliateUrl(recs.chelatingPro.asin || "B09B1FXGR3", recs.chelatingPro.name, recs.chelatingPro.brand, recs.chelatingPro.link)} target="_blank" rel="noopener noreferrer" className="rec-link">Shop →</a>
+ <a href={getAffiliateUrl(recs.chelatingPro.asin || "B09B1FXGR3", recs.chelatingPro.name, recs.chelatingPro.brand, recs.chelatingPro.link)} {...(currency === "INR" ? { target: "_blank", rel: "noopener noreferrer sponsored" } : {})} className="rec-link">{currency === "INR" ? "Shop →" : "Details →"}</a>
  </div>
  </div>
  )}
