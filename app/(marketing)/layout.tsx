@@ -3,7 +3,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
 import "../globals.css";
 import Link from "next/link";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Locale, Currency } from "@/lib/globalization";
 import { GlobalizationProvider } from "@/components/GlobalizationContext";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -51,6 +51,13 @@ const bebasNeue = Bebas_Neue({
   variable: "--font-bebas",
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf7f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#121110" },
+  ],
+};
+
 export async function generateMetadata() {
   return {
     metadataBase: new URL("https://www.mirhaandco.com"),
@@ -61,8 +68,8 @@ export async function generateMetadata() {
     description:
       "Honest reviews, curated finds, and the products worth your money. Evidence-based skincare, wellness, and beauty routines that actually work.",
     icons: {
-      icon: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-favicon-64.png?v=2",
-      apple: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-pwa-512.png?v=2",
+      icon: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-favicon-64.png?v=3",
+      apple: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-pwa-512.png?v=3",
     },
     verification: {
       google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "google-verification-code-here",

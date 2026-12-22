@@ -32,6 +32,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const applyTheme = useCallback((nextTheme: Theme) => {
     document.documentElement.classList.toggle("dark", nextTheme === "dark");
     document.documentElement.style.colorScheme = nextTheme;
+    const barColor = nextTheme === "dark" ? "#121110" : "#faf7f4";
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    if (metas.length > 0) {
+      metas.forEach((el) => el.setAttribute("content", barColor));
+    } else {
+      const meta = document.createElement("meta");
+      meta.name = "theme-color";
+      meta.content = barColor;
+      document.head.appendChild(meta);
+    }
   }, []);
 
   useEffect(() => {
