@@ -70,12 +70,12 @@ const TOOLS: ToolItem[] = [
   {
     id: "scan",
     category: "ai",
-    badge: "1 Free Scan Daily",
+    badge: "1 Free Scan Weekly",
     title: "AI Facial Skin Scanner",
     subtitle: "Real-time computer vision & barrier diagnostics",
     description:
       "Assess skin barrier integrity, surface hydration, redness, and active breakout areas in 30 seconds using your browser camera. Privacy-first: zero photo uploads saved.",
-    highlights: ["1 Free daily camera scan", "Zero photo uploads stored", "Instant clinical barrier score"],
+    highlights: ["1 Free weekly camera scan", "Zero photo uploads stored", "Instant clinical barrier score"],
     ctaText: "Launch Face Scanner",
     href: "/tools/analysis",
     icon: ScanFace,

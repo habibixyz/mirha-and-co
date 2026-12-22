@@ -193,7 +193,7 @@ export function generatePostContent(city: City, concern: Concern) {
       title: `Know Your Skin Before You Buy`,
       body: [
         `Most skincare mistakes happen not from bad products — but from mismatched ones. A cleanser that works for dry skin in Pune actively dehydrates oily-combination skin in Mumbai. Before investing in a new routine, know exactly what your skin needs.`,
-        `**Free AI Skin Analysis** — Upload one selfie. Mirha's scanner reads your moisture barrier health, active breakout zones, sebum distribution, and redness sensitivity in under 10 seconds. Completely free, once per day. [Scan your skin →](/tools/analysis)`,
+        `**Free AI Skin Analysis** — Upload one selfie. Mirha's scanner reads your moisture barrier health, active breakout zones, sebum distribution, and redness sensitivity in under 10 seconds. Completely free, once per week. [Scan your skin →](/tools/analysis)`,
         `**Are you a skincare brand or retailer?** Mirha's B2B API delivers real-time, climate-adaptive product recommendations for your customers — personalized by city, skin type, and concern. Used by brands to reduce returns and drive conversions. [Explore the B2B API →](/b2b)`
       ]
     }

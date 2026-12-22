@@ -225,7 +225,7 @@ export default function BlogFooterTools() {
 
       <div className="bft-grid">
         <Link href="/tools/analysis" className="bft-tool" style={{ background: "#150e12" }}>
-          <span className="bft-tool-eyebrow" style={{ color: "#fc2779" }}>1 Scan / Day</span>
+          <span className="bft-tool-eyebrow" style={{ color: "#fc2779" }}>1 Scan / Week</span>
           <span className="bft-tool-name">AI Skin Scanner</span>
           <span className="bft-tool-cta">Try free scan →</span>
         </Link>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     canonical: "https://www.mirhaandco.com/tools/analysis",
   },
   openGraph: {
-    title: "Free Daily AI Skin Scan | Mirha & Co.",
+    title: "Free Weekly AI Skin Scan | Mirha & Co.",
     description:
       "Get 1 free AI dermatological skin scan every 7 days. Analyze moisture barrier, acne, redness, and sebum with personalized ingredient routines.",
     url: "https://www.mirhaandco.com/tools/analysis",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Daily AI Skin Scan | Mirha & Co.",
+    title: "Free Weekly AI Skin Scan | Mirha & Co.",
     description: "1 Free AI face scan every 7 days per account. Instant skin analysis & science-backed routine recommendations.",
   },
 };
