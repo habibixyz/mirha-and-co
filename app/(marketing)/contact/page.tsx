@@ -148,6 +148,14 @@ export default function ContactPage() {
           >
             LinkedIn ↗
           </a>
+          <a
+            href="https://www.facebook.com/profile.php?id=61597896930950"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-link"
+          >
+            Facebook ↗
+          </a>
         </div>
       </section>
     </main>

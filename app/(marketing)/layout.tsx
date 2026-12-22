@@ -108,7 +108,7 @@ export default function RootLayout({
  name: "Mirha & Co.",
  url: siteUrl,
  logo: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-og-2026.jpg",
- sameAs: ["https://www.instagram.com/mirha_andco/", "https://www.linkedin.com/company/mirhaandco/"],
+ sameAs: ["https://www.instagram.com/mirha_andco/", "https://www.linkedin.com/company/mirhaandco/", "https://www.facebook.com/profile.php?id=61597896930950"],
  },
  {
  "@context": "https://schema.org",
@@ -344,6 +344,28 @@ export default function RootLayout({
         <circle cx="4" cy="4" r="2" />
       </svg>
       Mirha &amp; Co.
+    </a>
+    <a 
+      href="https://www.facebook.com/profile.php?id=61597896930950" 
+      target="_blank" 
+      rel="noopener noreferrer"
+      className="footer-link"
+      style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={16}
+        height={16}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+      </svg>
+      Facebook
     </a>
   </div>
   <p style={{
