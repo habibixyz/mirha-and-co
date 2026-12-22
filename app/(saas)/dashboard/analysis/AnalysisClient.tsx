@@ -1012,7 +1012,7 @@ export function AnalysisClient({
  `Acne/Congestion: ${report.acneScore}/100\n` +
  `Redness: ${report.rednessScore}/100\n` +
  `Oil Control: ${report.oilinessScore}/100\n\n` +
- `Get your free daily scan 👇\nhttps://www.mirhaandco.com/tools/analysis`
+ `Get your free weekly scan 👇\nhttps://www.mirhaandco.com/tools/analysis`
  )}`}
  target="_blank"
  rel="noopener noreferrer"

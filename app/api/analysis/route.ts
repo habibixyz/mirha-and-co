@@ -78,7 +78,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           error: "Authentication required",
-          message: "Please sign in to run your free daily skin scan.",
+          message: "Please sign in to run your free weekly skin scan.",
         },
         { status: 401 }
       );

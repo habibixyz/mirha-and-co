@@ -11,14 +11,14 @@ import ShopFilterClientLazy from "@/components/ShopFilterClientLazy";
 import { DussehraHeroBadge } from "@/components/DussehraVisuals";
 
 const TICKER_HIGHLIGHTS = [
-  { label: "AI Camera Skin & Barrier Scanner", href: "/tools/analysis" },
-  { label: "GTA 6 Gamer Skincare: Beat All-Nighters & Acne", href: "/blog/gta-6-gamer-skincare-dark-circles-headset-acne-india" },
-  { label: "All-in-One Makeup & Batch Lab (70+ Brands)", href: "/makeup" },
-  { label: "Climate & City Water Hardness Telemetry", href: "/tools/hard-water" },
-  { label: "Luxury Skincare Dupe Finder", href: "/tools/dupes" },
-  { label: "AM & PM AI Routine Builder", href: "/tools/routine" },
-  { label: "Formulation & Ingredient Safety Decoder", href: "/tools/ingredients" },
-  { label: "Headless B2B Intelligence API & Widgets", href: "/b2b" },
+  { label: "1 Free Weekly AI Skin & Barrier Scan", href: "/tools/analysis" },
+  { label: "All B2C Skincare Tools 100% Free", href: "/tools" },
+  { label: "Winter Barrier & Smog Recovery Guide", href: "/blog/winter-skincare-pollution-routine-india" },
+  { label: "Climate & City Hard Water TDS Audit", href: "/tools/hard-water" },
+  { label: "AM & PM Climate Routine Builder", href: "/tools/routine" },
+  { label: "Ingredient Conflict & Safety Decoder", href: "/tools/ingredients" },
+  { label: "Brand Collaborations & Media Kit", href: "/collab" },
+  { label: "B2B Skincare Widget & API", href: "/b2b" },
   { label: "Curated K-Beauty Collection", href: "/k-beauty" },
   { label: "100% Independent & Science-Backed", href: "/about" },
 ];
@@ -429,6 +429,20 @@ export default function BeautyShopPage() {
           border-radius: 50%;
           background: #fc2779;
           flex-shrink: 0;
+        }
+
+        :global(html.dark) .ticker-belt {
+          background: rgba(255, 255, 255, 0.03);
+          border-top-color: rgba(255, 255, 255, 0.08);
+          border-bottom-color: rgba(255, 255, 255, 0.08);
+        }
+
+        :global(html.dark) .ticker-item {
+          color: #cbbdb2;
+        }
+
+        :global(html.dark) .ticker-item:hover {
+          color: #fc2779;
         }
 
         @keyframes ticker-scroll {
@@ -1509,7 +1523,7 @@ export default function BeautyShopPage() {
               }}
             >
               <Link href="/tools/analysis" className="primary-btn" style={{ background: "#fc2779" }}>
-                Try 1 Free Daily Scan{" "}
+                Try Free Weekly Scan{" "}
                 <ArrowRight
                   size={14}
                   style={{
@@ -1524,7 +1538,7 @@ export default function BeautyShopPage() {
             <div className="saas-loop">
               <div className="saas-loop-item">
                 <small>01</small>
-                <b>1 Free Photo Scan / Day</b>
+                <b>1 Free Photo Scan / Week</b>
               </div>
               <div className="saas-loop-item">
                 <small>02</small>

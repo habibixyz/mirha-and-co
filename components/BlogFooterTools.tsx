@@ -204,7 +204,7 @@ export default function BlogFooterTools() {
         <div>
           <div className="bft-ad-badge">
             <span className="bft-ad-dot" />
-            1 Free Scan / Day • No Credit Card Required
+            1 Free Scan / Week • Free Account Required
           </div>
           <h4 className="bft-ad-title">
             Test Your Skin Barrier &amp; Acne Score Free

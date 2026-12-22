@@ -384,7 +384,7 @@ export default function RootLayout({
  }}>Free Tools</p>
  <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
  <Link href="/makeup" className="footer-link">Batch &amp; Makeup Lab</Link>
- <Link href="/tools/analysis" className="footer-link">Free Skin Scan (1/Day)</Link>
+ <Link href="/tools/analysis" className="footer-link">Free Skin Scan (1/Week)</Link>
  <Link href="/tools/ingredients" className="footer-link">Ingredient Checker</Link>
  <Link href="/tools/hard-water" className="footer-link">Hard Water Test</Link>
  <Link href="/tools/dupes" className="footer-link">Dupe Finder</Link>

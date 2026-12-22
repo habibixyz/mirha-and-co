@@ -143,7 +143,7 @@ export default function FaceScannerUI({
         sizes="(max-width: 768px) 100vw, 50vw"
       />
 
-      {/* Free Daily Scan Pill Badge */}
+      {/* Free Weekly Scan Pill Badge */}
       <div
         style={{
           position: "absolute",
@@ -166,7 +166,7 @@ export default function FaceScannerUI({
         }}
       >
         <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#fc2779" }} />
-        1 Free Scan / Day
+        1 Free Scan / Week
       </div>
 
       {/* HUD Frame */}
