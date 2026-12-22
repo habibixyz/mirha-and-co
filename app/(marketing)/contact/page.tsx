@@ -38,7 +38,7 @@ const contactStructuredData = {
   url: "https://www.mirhaandco.com",
   contactPoint: {
     "@type": "ContactPoint",
-    email: "tanizcoldz@gmail.com",
+    email: "mirhalabs@gmail.com",
     contactType: "customer support",
     availableLanguage: "English"
   }
@@ -60,41 +60,23 @@ export default function ContactPage() {
           CONTACT US
         </h1>
         <p className="contact-desc">
-          Have a question about our tools, a B2B enquiry, or just want to say
-          hello? We're happy to help.
+          Questions about our free skincare tools, D2C brand collaborations, or our B2B routine widget? Reach us directly by email—no forms lost in spam.
         </p>
       </section>
 
       {/* Cards */}
       <section className="contact-grid">
-        {/* General enquiries */}
+        {/* Brand Collabs & Sponsorships */}
         <div className="contact-card">
           <p className="card-eyebrow">
-            General Enquiries
-          </p>
-          <h2 className="card-title">
-            Say Hello
-          </h2>
-          <p className="card-desc">
-            Questions about our ingredient checker, dupe finder, or anything
-            else? Drop us a line.
-          </p>
-          <a href="mailto:tanizcoldz@gmail.com" className="card-link">
-            tanizcoldz@gmail.com →
-          </a>
-        </div>
-
-        {/* B2B / Partnership */}
-        <div className="contact-card">
-          <p className="card-eyebrow">
-            B2B &amp; Brand Collabs
+            Brand Collabs &amp; Media Kit
           </p>
           <h2 className="card-title">
             Work With Us
           </h2>
           <p className="card-desc">
-            Interested in sponsored D2C placements or our B2B widget? Email{" "}
-            <a href="mailto:mirhalabs@gmail.com" style={{ color: "var(--rose)", fontWeight: 600 }}>
+            Interested in vetted D2C guide placements, homepage banners, or sponsored slots? Email{" "}
+            <a href="mailto:mirhalabs@gmail.com?subject=Brand%20Collaboration%20-%20Mirha%20%26%20Co." style={{ color: "var(--rose)", fontWeight: 600 }}>
               mirhalabs@gmail.com
             </a>{" "}
             or view our rate card.
@@ -104,23 +86,42 @@ export default function ContactPage() {
           </Link>
         </div>
 
-        {/* Support */}
+        {/* B2B Widget & API */}
         <div className="contact-card">
           <p className="card-eyebrow">
-            Support
+            B2B Skincare Tech
+          </p>
+          <h2 className="card-title">
+            Widget &amp; API
+          </h2>
+          <p className="card-desc">
+            Want to embed our climate-calibrated routine widget or skin intelligence API on your Shopify or D2C store?
+          </p>
+          <Link href="/b2b" className="card-link">
+            Explore B2B Widget &amp; API →
+          </Link>
+        </div>
+
+        {/* Reader Questions & Support */}
+        <div className="contact-card">
+          <p className="card-eyebrow">
+            Support &amp; Founder Desk
           </p>
           <h2 className="card-title">
             Need Help?
           </h2>
           <p className="card-desc">
-            Account issues, API questions, or billing? Email our support team
-            and we'll get back to you within 24 hours.
+            Questions about your Free Weekly AI Skin Scan, Ingredient Checker, Hard Water Test, or account? Email{" "}
+            <a href="mailto:mirhalabs@gmail.com?subject=Mirha%20%26%20Co.%20Support" style={{ color: "var(--rose)", fontWeight: 600 }}>
+              mirhalabs@gmail.com
+            </a>{" "}
+            or reach the founder directly below.
           </p>
           <a
-            href="mailto:tanizcoldz@gmail.com?subject=Support%20Request"
+            href="mailto:tanizcoldz@gmail.com?subject=Mirha%20%26%20Co.%20Founder%20Enquiry"
             className="card-link"
           >
-            tanizcoldz@gmail.com →
+            Founder: tanizcoldz@gmail.com →
           </a>
         </div>
       </section>
