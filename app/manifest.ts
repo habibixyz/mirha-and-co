@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Mirha & Co. — Skincare Intelligence",
-    short_name: "Mirha",
+    short_name: "Mirha & Co",
     description:
       "Free weekly AI skin scans, climate-calibrated AM/PM routines, ingredient conflict checks, and city hard-water audits.",
     start_url: "/",

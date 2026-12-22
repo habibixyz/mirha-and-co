@@ -68,7 +68,7 @@ export async function generateMetadata() {
     description:
       "Honest reviews, curated finds, and the products worth your money. Evidence-based skincare, wellness, and beauty routines that actually work.",
     icons: {
-      icon: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-favicon-64.png?v=3",
+      icon: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-favicon-64.png?v=5",
       apple: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-pwa-512.png?v=3",
     },
     verification: {
