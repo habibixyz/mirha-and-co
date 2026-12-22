@@ -812,7 +812,7 @@ html.dark .site-header-drawer-content button {
 /* Hide injected affiliate overlays (like 'VIEW' buttons) inside product image wrappers */
 .affiliate-image-wrapper > div,
 .result-image > div,
-.image-panel > div,
+.image-panel > div:not(.product-zoom-wrap),
 .related-card > div {
  display: none !important;
 }
@@ -986,8 +986,8 @@ html.dark .editor-pick:hover {
 html.dark .editor-pick-img-box {
   background: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
-  opacity: 0.92;
-  filter: brightness(0.93) contrast(1.02);
+  opacity: 1;
+  filter: none;
 }
 
 html.dark .editor-pick span {
@@ -1008,8 +1008,8 @@ html.dark .product-card:hover {
 html.dark .product-image {
   background: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
-  opacity: 0.92;
-  filter: brightness(0.93) contrast(1.02);
+  opacity: 1;
+  filter: none;
 }
 
 html.dark .product-body h3 {

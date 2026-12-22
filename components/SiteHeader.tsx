@@ -8,6 +8,7 @@ import { useGlobalization } from "./GlobalizationContext";
 import GlobalizationSwitcher from "./GlobalizationSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 import { SantaLogoWordmark } from "./ChristmasVibe";
+import MirhaLogoMark from "./MirhaLogoMark";
 
 const InstagramIcon = ({ size = 18 }: { size?: number }) => (
   <svg
@@ -260,7 +261,8 @@ export default function SiteHeader() {
         >
           {/* Drawer Header */}
           <div className="flex items-center justify-between border-b border-[#e5ded6] pb-3.5 dark:border-white/10 shrink-0">
-            <span className="font-bebas notranslate text-2xl tracking-[0.14em] text-[#11100f] dark:text-white">
+            <span className="inline-flex items-center gap-2 font-bebas notranslate text-2xl tracking-[0.14em] text-[#11100f] dark:text-white">
+              <MirhaLogoMark size={26} />
               MIRHA &amp; CO.
             </span>
             <button

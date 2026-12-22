@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, BookOpen } from "lucide-react";
 import { PRODUCTS } from "@/lib/products";
+import ProductImageZoom from "@/components/ProductImageZoom";
 
 export const revalidate = 86400;
 import {
@@ -852,8 +853,8 @@ export default async function ProductPage({ params }: { params: Promise<{ asin: 
   .dark .image-panel {
     background: #ffffff !important;
     border-color: rgba(255, 255, 255, 0.08) !important;
-    opacity: 0.95;
-    filter: brightness(0.93) contrast(1.02);
+    opacity: 1;
+    filter: none;
   }
 
   html.dark .detail-panel,
@@ -1066,15 +1067,7 @@ export default async function ProductPage({ params }: { params: Promise<{ asin: 
  }}
  >
  <div className="image-panel" style={{ order: isRtl ? 2 : 1 }}>
- <Image 
-  src={product.image} 
-  alt={product.name} 
-  width={400} 
-  height={400} 
-  priority 
-  sizes="(max-width: 540px) 100vw, (max-width: 860px) 50vw, 400px" 
-  style={{ width: '82%', height: '82%', maxHeight: '380px', objectFit: 'contain' }} 
-  />
+  <ProductImageZoom src={product.image} alt={product.name} />
  </div>
 
  <div className="detail-panel" style={{ order: isRtl ? 1 : 2 }}>

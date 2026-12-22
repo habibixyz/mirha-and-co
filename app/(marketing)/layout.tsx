@@ -14,6 +14,8 @@ import BeautyAmbientBg from "@/components/BeautyAmbientBg";
 import CookieBanner from "@/components/CookieBanner";
 import { ChristmasSnowfall } from "@/components/ChristmasVibe";
 import BackToTop from "@/components/BackToTop";
+import PwaInstallPrompt from "@/components/PwaInstallPrompt";
+import MirhaLogoMark from "@/components/MirhaLogoMark";
 import dynamic from "next/dynamic";
 
 import ScrollToTopOnNavigate from "@/components/ScrollToTopOnNavigate";
@@ -58,6 +60,10 @@ export async function generateMetadata() {
     title: "Mirha & Co. — Beauty, Wellness & The Good Life",
     description:
       "Honest reviews, curated finds, and the products worth your money. Evidence-based skincare, wellness, and beauty routines that actually work.",
+    icons: {
+      icon: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-favicon-64.png?v=2",
+      apple: "https://azsofabirbgovazlfzvn.supabase.co/storage/v1/object/public/blog-images/mirha-pwa-512.png?v=2",
+    },
     verification: {
       google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "google-verification-code-here",
     },
@@ -199,7 +205,6 @@ export default function RootLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <Script strategy="lazyOnload" src="https://www.dwin1.com/2904237.js" />
 
  <ThemeProvider>
  <GlobalizationProvider initialLocale={locale} initialCurrency={currency}>
@@ -282,11 +287,17 @@ export default function RootLayout({
  >
  <div className="footer-col-full">
   <div style={{
+  display: "flex",
+  alignItems: "center",
+  gap: "0.75rem",
   fontFamily: "'Bebas Neue', sans-serif",
   fontSize: "1.8rem",
   letterSpacing: "0.08em",
   marginBottom: "1rem",
-  }}>MIRHA &amp; CO.</div>
+  }}>
+    <MirhaLogoMark size={38} />
+    <span>MIRHA &amp; CO.</span>
+  </div>
   <p style={{
   fontSize: "0.82rem",
   color: "rgba(255,255,255,0.5)",
@@ -443,6 +454,7 @@ export default function RootLayout({
  </div>
  </footer>
  <ChristmasSnowfall />
+ <PwaInstallPrompt />
  <CookieBanner />
  <SpeedInsights />
  <Analytics />
