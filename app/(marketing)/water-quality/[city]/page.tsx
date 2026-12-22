@@ -4,6 +4,8 @@ import CityWaterQualityClient from "./CityWaterQualityClient";
 import AdSlot from "@/components/AdSlot";
 import { getCityData } from "@/lib/water-data";
 
+export const revalidate = 86400;
+
 interface PageProps {
   params: Promise<{
     city: string;

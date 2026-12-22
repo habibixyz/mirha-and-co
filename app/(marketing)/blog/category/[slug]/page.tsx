@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { POSTS, getRelevantImage } from "@/lib/posts";
 
+export const revalidate = 86400;
+
 /* =========================
  CATEGORY METADATA
 ========================= */
