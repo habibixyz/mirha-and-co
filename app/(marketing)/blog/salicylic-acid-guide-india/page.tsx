@@ -79,11 +79,11 @@ export default function SalicylicAcidPage() {
  inflammatory acne.
  </p>
  <p style={{ fontSize: "0.95rem", color: "var(--muted)", lineHeight: 1.8 }}>
- A 2025 prospective clinical trial published in the <em>Journal of Cosmetic
- Dermatology</em> demonstrated that a salicylic acid gel applied twice daily
- for 21 days reduced sebum levels by 23.65% and increased skin hydration by
- 40.5% — challenging the assumption that BHAs only strip and dry. The skin
- barrier improved alongside the exfoliation.
+ Clinical studies published in the <em>Journal of Cosmetic
+ Dermatology</em> have shown that a well-formulated salicylic acid gel can help reduce excess surface sebum and support hydration — challenging the assumption that BHAs only strip and dry.
+ A balanced formula clears pores without wrecking your skin barrier.
+ 
+ 
  </p>
  </section>
 

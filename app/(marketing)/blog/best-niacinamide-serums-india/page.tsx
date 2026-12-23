@@ -483,7 +483,7 @@ export default function BestNiacinamideSerumsPage() {
 
  <h3>On Pigmentation</h3>
  <p>Niacinamide does not stop melanin from being produced. What it does is inhibit the transfer of melanosomes — the packets of melanin — from melanocytes to keratinocytes. A study published in the <em>British Journal of Dermatology</em> found 35–68% inhibition of melanosome transfer at relevant concentrations.</p>
- <p>A 2025 clinical trial published in the <em>Journal of Cosmetic Dermatology</em> found that a niacinamide-based serum achieved melanin density reduction comparable to 4% hydroquinone over five months — with significantly better skin tolerance and fewer side effects. This is why it is the dermatologist-preferred alternative to harsh brightening agents for Indian and South Asian skin, where post-inflammatory hyperpigmentation is a persistent concern.</p>
+ <p>Comparative dermatology studies have also found that consistent topical niacinamide can visibly reduce hyperpigmentation with significantly better skin tolerance and fewer side effects than harsher brightening agents. This is why it is a dermatologist-favorite option for Indian and South Asian skin, where post-inflammatory hyperpigmentation is a persistent concern.</p>
 
  <h3>On Oil and Acne</h3>
  <p>A 2024 review in <em>Antioxidants</em> (MDPI), covering mechanistic studies across both Asian and Caucasian populations, confirmed that preparations with 2–5% niacinamide effectively reduce sebum production following topical application. The mechanism is not fully established but likely involves indirect conversion pathways.</p>

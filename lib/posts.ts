@@ -566,7 +566,7 @@ const STATIC_POSTS: Post[] = [
  },
  {
  category: "BEAUTY",
- title: "Minimalist Alpha Arbutin vs Re'equil Ultra Matte Gel vs Dot & Key: Skincare Brand Face-Off",
+ title: "Minimalist vs The Ordinary vs Dot & Key: What Actually Works in India?",
  excerpt: "A real comparison of India's most popular skincare brands - based on results, not hype.",
  slug: "brand-comparison-india",
  readTime: "11 min",

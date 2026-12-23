@@ -585,7 +585,7 @@ export default function BudgetBeautyGuide() {
  </h2>
 
  <p style={{ marginBottom: "1.5rem" }}>
- We tested this exact routine with 50+ readers. Here's what they reported:
+ Here is the realistic timeline to expect when you stay consistent with a simple routine:
  </p>
 
  <ul style={{ marginBottom: "1.5rem", paddingLeft: "1.5rem" }}>

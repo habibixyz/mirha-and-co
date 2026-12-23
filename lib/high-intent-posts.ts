@@ -1570,7 +1570,7 @@ export const HIGH_INTENT_POSTS: HighIntentPost[] = [
         title: "The Frustration of Mystery Breakouts",
         body: [
           "You woke up yesterday with smooth skin, but today you have three unexpected pimples on your cheek or jawline. Your first instinct is to blame that new moisturizer or rush out to buy an expensive spot treatment.",
-          "However, 80% of sudden breakouts aren't caused by your cosmetics. They are triggered by everyday habits and environmental micro-irritants that silently damage your skin barrier."
+          "However, many sudden breakouts aren't caused by your cosmetics. They are triggered by everyday habits and environmental micro-irritants that silently damage your skin barrier."
         ]
       },
       {
@@ -1722,7 +1722,7 @@ export const HIGH_INTENT_POSTS: HighIntentPost[] = [
     slug: "3-product-lazy-skincare-routine",
     title: "Tired of 10-Step Routines? The Only 3 Products You Actually Need for Clear Skin",
     category: "SKINCARE",
-    excerpt: "You don't need 10 serum bottles cluttering your bathroom shelf. Here is why a simple 3-product routine (Cleanser + Moisturizer + Sunscreen) outperforms complex 10-step trends for 90% of people.",
+    excerpt: "You don't need 10 serum bottles cluttering your bathroom shelf. Here is why a simple 3-product routine (Cleanser + Moisturizer + Sunscreen) outperforms complex 10-step trends for most people.",
     readTime: "5 min",
     date: "October 2026",
     thumbnail: "SF",
@@ -1739,7 +1739,7 @@ export const HIGH_INTENT_POSTS: HighIntentPost[] = [
       {
         title: "The Holy Trinity of Skincare (The 3 Essentials)",
         body: [
-          "Dermatologists agree that 90% of healthy skin comes down to three foundational steps:",
+          "Dermatologists agree that healthy skin mostly comes down to three foundational steps:",
           "**Step 1: Gentle Cleanser** — Removes dirt, pollution, and excess sebum without stripping your natural lipids.",
           "**Step 2: Barrier Moisturizer** — Replenishes water and seals your skin barrier with ceramides or hyaluronic acid.",
           "**Step 3: Broad-Spectrum Sunscreen (SPF 30+)** — Protects against UV rays, premature aging, and dark spots (the #1 cause of skin damage)."
