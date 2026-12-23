@@ -5,12 +5,17 @@ import Link from "next/link";
 import { Droplets, Code2, Sparkles as _UnusedSparkles, Check, Copy, ArrowRight, ShieldCheck, Zap, Mail } from "lucide-react";
 import { B2BApiSandbox } from "@/components/B2BApiSandbox";
 import { CollabEmailButton } from "@/components/CollabEmailButton";
+import { useGlobalization } from "@/components/GlobalizationContext";
 
 const WIDGET_SNIPPET = `<div id="mirha-climate-widget"></div>
 <script src="https://www.mirhaandco.com/api/v1/widget?apiKey=YOUR_API_KEY&skinType=oily&mainConcern=acne"></script>`;
 
 export default function B2BPage() {
   const [copiedSnippet, setCopiedSnippet] = useState(false);
+  const { currency } = useGlobalization();
+  const isIndia = currency === "INR";
+  const sandboxPrice = isIndia ? "₹0" : "$0";
+  const pilotPrice = isIndia ? "₹4,999" : "$59";
 
   const handleCopy = async () => {
     try {
@@ -134,7 +139,7 @@ export default function B2BPage() {
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6b625a] dark:text-[#aba49d]">
               <Zap size={14} className="text-[#fc2779]" /> Free Sandbox
             </div>
-            <div className="mt-2 font-serif text-3xl">$0</div>
+            <div className="mt-2 font-serif text-3xl">{sandboxPrice}</div>
             <p className="mt-2 text-xs leading-relaxed text-[#6b625a] dark:text-[#aba49d]">
               Test the widget and JSON API immediately using <code className="font-semibold">b2b_trial_key</code>.
             </p>
@@ -149,14 +154,14 @@ export default function B2BPage() {
               <ShieldCheck size={14} /> Brand Pilot
             </div>
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="font-serif text-3xl">$59</span>
+              <span className="font-serif text-3xl">{pilotPrice}</span>
               <span className="text-xs text-[#8c8179] dark:text-[#aba49d]">/ month</span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[#6b625a] dark:text-[#aba49d]">
               Custom-mapped to your brand&apos;s SKUs, domain-locked API key, and light/dark theme matching.
             </p>
             <CollabEmailButton
-              subject="Start B2B Widget Pilot ($59/mo) — Mirha & Co."
+              subject={`Start B2B Widget Pilot (${pilotPrice}/mo) — Mirha & Co.`}
               label="Start Pilot via Email →"
               className="mt-5 block rounded-xl bg-[#fc2779] py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white transition hover:opacity-90"
             />
