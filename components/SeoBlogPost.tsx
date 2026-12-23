@@ -79,7 +79,13 @@ function renderTable(rows: string[], localizeContent: (s: string) => string): Re
         </thead>
         <tbody>
           {body.map((row, i) => (
-            <tr key={i}>{row.map((cell, j) => <td key={j}>{renderInline(localizeContent(cell))}</td>)}</tr>
+            <tr key={i}>
+              {row.map((cell, j) => (
+                <td key={j} data-label={header[j] || ""}>
+                  {renderInline(localizeContent(cell))}
+                </td>
+              ))}
+            </tr>
           ))}
         </tbody>
       </table>
@@ -830,7 +836,69 @@ export async function SeoBlogPost({
           .post-description { font-size: 15px; }
           .post-section h2 { font-size: 22px; }
           .post-section p, .post-section li { font-size: 15px; }
-          .table-wrap table { font-size: 13px; }
+          .table-wrap {
+            overflow-x: visible;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+          }
+          .table-wrap table,
+          .table-wrap tbody,
+          .table-wrap tr,
+          .table-wrap td {
+            display: block;
+            width: 100%;
+          }
+          .table-wrap table {
+            font-size: 14px;
+            background: transparent !important;
+          }
+          .table-wrap thead {
+            display: none;
+          }
+          .table-wrap tbody {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          }
+          .table-wrap tr {
+            border: 1px solid #e3d8ce;
+            border-radius: 12px;
+            padding: 14px 16px;
+            background: #ffffff;
+          }
+          .table-wrap tr:nth-child(even) td {
+            background: transparent !important;
+          }
+          .table-wrap td {
+            padding: 8px 0 0;
+            border-bottom: none;
+            white-space: normal !important;
+          }
+          .table-wrap td:first-child {
+            padding: 0 0 8px;
+            margin-bottom: 4px;
+            font-size: 15px;
+            font-weight: 700;
+            border-bottom: 1px solid #efe7de;
+          }
+          .table-wrap td:not(:first-child)::before {
+            content: attr(data-label);
+            display: block;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fc2779;
+            margin-bottom: 3px;
+          }
+          html.dark .table-wrap tr, .dark .table-wrap tr {
+            background: #181615 !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+          }
+          html.dark .table-wrap td:first-child, .dark .table-wrap td:first-child {
+            border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+          }
           .bottom-picks-grid {
             grid-template-columns: 1fr;
           }
