@@ -3,6 +3,81 @@ import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redisCache } from "@/lib/redis";
 import { generateWithRetry } from "@/lib/ai";
+import { CITY_DATA } from "@/lib/water-data";
+import { resolveLocationDataLive } from "@/lib/geocoding";
+
+interface ClimateContext {
+  city: string;
+  tempC: number;
+  humidity: number;
+  ppm: number;
+  waterCategory: string;
+}
+
+async function resolveScanClimate(cityInput?: string | null): Promise<ClimateContext | null> {
+  const cleaned = (cityInput || "").trim().slice(0, 80);
+  if (!cleaned) return null;
+
+  const slug = cleaned
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
+
+  // Fast instant lookup from curated city telemetry (0 external API latency)
+  if (slug && Object.prototype.hasOwnProperty.call(CITY_DATA, slug)) {
+    const c = CITY_DATA[slug];
+    return {
+      city: c.name,
+      tempC: c.avgTempC,
+      humidity: c.avgHumidity,
+      ppm: c.ppm,
+      waterCategory: c.category,
+    };
+  }
+
+  // Live geocoding fallback with strict 2.5s ceiling so scanning never stalls
+  try {
+    const live = await Promise.race([
+      resolveLocationDataLive({ city: cleaned }),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+    ]);
+    if (live) {
+      return {
+        city: live.city || cleaned,
+        tempC: Math.round(live.temp),
+        humidity: Math.round(live.humidity),
+        ppm: Math.round(live.ppm),
+        waterCategory: live.waterCategory,
+      };
+    }
+  } catch {
+    // Continue scan without climate context
+  }
+  return null;
+}
+
+function parseUserBlacklist(skinProfile?: string | null): string[] {
+  if (!skinProfile) return [];
+  try {
+    const parsed = JSON.parse(skinProfile);
+    if (Array.isArray(parsed?.blacklist)) {
+      return parsed.blacklist
+        .map((item: unknown) => String(item || "").trim())
+        .filter((s: string) => s.length > 0)
+        .slice(0, 30);
+    }
+  } catch {
+    // ignore malformed profile
+  }
+  return [];
+}
+
+function clampScore(val: unknown, fallback = 50): number {
+  const num = Number(val);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.max(0, Math.min(100, Math.round(num)));
+}
 
 function isUrlSafeForSsrf(urlString: string): boolean {
   try {
@@ -85,10 +160,15 @@ export async function POST(req: Request) {
     }
 
     // 3. Parse & validate request body (auth confirmed above)
-    const { image } = await req.json();
+    const body = await req.json();
+    const { image, city } = body || {};
     if (!image || typeof image !== "string") {
       return NextResponse.json({ error: "Single image string is required for analysis." }, { status: 400 });
     }
+    const requestedCity =
+      typeof city === "string" && city.trim().length > 0
+        ? city.trim().slice(0, 80)
+        : req.headers.get("x-vercel-ip-city") || "";
 
     let user: any = null;
     let isPro = false;
@@ -171,38 +251,87 @@ export async function POST(req: Request) {
       imagePart = await urlToGenerativePart(image);
     }
 
+    // Fetch previous scan (for week-over-week progress deltas), climate & user sensitivities in parallel
+    const [previousScan, climateContext] = await Promise.all([
+      prisma.faceAnalysis.findFirst({
+        where: { userId },
+        orderBy: { createdAt: "desc" },
+        select: {
+          barrierScore: true,
+          acneScore: true,
+          rednessScore: true,
+          oilinessScore: true,
+          createdAt: true,
+        },
+      }),
+      resolveScanClimate(requestedCity),
+    ]);
+    const userBlacklist = parseUserBlacklist(user?.skinProfile);
+
+    const isNonIndiaCity = Boolean(
+      climateContext?.city &&
+        /dubai|abu dhabi|sharjah|riyadh|jeddah|dammam|doha|kuwait|muscat|manama|london|new york|los angeles|paris|vancouver|melbourne|perth|austin|singapore|tokyo|toronto|sydney|berlin|amsterdam|zurich|miami|chicago/i.test(
+          climateContext.city
+        )
+    );
+
+    const climatePromptBlock = climateContext
+      ? `\n    User Environment Telemetry:\n    - City: ${climateContext.city}\n    - Typical Temp / Humidity: ${climateContext.tempC}°C / ${climateContext.humidity}% RH\n    - Tap Water Hardness: ${climateContext.ppm} PPM (${climateContext.waterCategory})\n    Factor this local climate and tap water hardness directly into your summary, concerns, and AM/PM routine advice.${
+          isNonIndiaCity
+            ? "\n    - Regional Product Note: Since this user is outside India, include 1–2 widely available global pharmacy or K-beauty product examples by exact name inside amPlan and pmPlan (e.g., CeraVe, La Roche-Posay, Bioderma, The Ordinary, SKIN1004, Beauty of Joseon, Eucerin) with NO URLs or links."
+            : ""
+        }\n`
+      : "";
+
+    const prevScanPromptBlock = previousScan
+      ? `\n    Previous Scan Baseline (${previousScan.createdAt.toISOString().slice(0, 10)}):\n    - Barrier: ${previousScan.barrierScore}/100\n    - Acne: ${previousScan.acneScore}/100\n    - Redness: ${previousScan.rednessScore}/100\n    - Oiliness: ${previousScan.oilinessScore}/100\n    Briefly note any meaningful progress or regression versus this prior scan in your summary and agentWelcomeMessage.\n`
+      : "";
+
+    const sensitivityPromptBlock =
+      userBlacklist.length > 0
+        ? `\n    User Saved Sensitivities / Avoid List:\n    - ${userBlacklist.join(", ")}\n    Do NOT recommend these ingredients in routineAdjustments, amPlan, or pmPlan; suggest gentler alternatives instead.\n`
+        : "";
+
     const prompt = `
-    You are an expert dermatological AI skin analysis tool for Mirha & Co., an advanced skincare intelligence platform.
-    Analyze the uploaded user selfie with high diagnostic precision and return a strictly formatted JSON response detailing their skin condition.
-    
-    Please analyze and evaluate:
-    1. Moisture barrier health (hydration level, trans-epidermal water loss, presence of flaking, dry patches).
-    2. Acne/congestion (comedones, whiteheads, blackheads, pustules, papules, active breakout areas, and clogged pores).
-    3. Redness/sensitivity (capillary visibility, inflammation, irritation, skin flushing, or potential rosacea-like symptoms).
-    4. Sebum/oiliness levels (T-zone shine, sebaceous activity, hyper-secretion).
+    You are an expert dermatological AI skin analysis engine for Mirha & Co., a climate-calibrated skincare intelligence platform.
 
-    Scoring Rubric (assign a score from 0 to 100 for each category where a higher score represents BETTER/HEALTHIER condition):
-    - 85-100: Excellent (optimal balance, clear skin, strong barrier, minimal irritation).
-    - 70-84: Good (minor concerns, occasional breakouts, mild flaking or shine).
-    - 50-69: Moderate Concerns (visible congestion, localized redness, flaky patches, or noticeable excess oil).
-    - 0-49: High Attention Required (active inflamed breakouts, severe barrier compromise, intense redness/irritation, or extreme sebum overproduction).
+    FIRST, strictly inspect photo quality before scoring:
+    - "photoQuality": return one of:
+      * "good" — a clear, real human face visible in decent lighting without heavy beauty filters.
+      * "no_face" — no human face is clearly visible (object, blank image, wall, animal, etc.).
+      * "dim_lighting" — too dark, heavily backlit, or strong yellow/colored light distorting redness/tone.
+      * "blurry_or_filtered" — heavily blurred, extreme angle, sunglasses/mask hiding skin, or heavy smoothing filter.
+    - "photoQualityNote": 1 concise sentence explaining the quality check (e.g., "Clear natural lighting and framing." or "Photo is too dark around the cheeks—face a window and retake.").
+    If "photoQuality" is NOT "good", still return valid JSON with the fields below (fill scores as 0 and empty arrays) so the user can retake cleanly without consuming their weekly scan.
+${climatePromptBlock}${prevScanPromptBlock}${sensitivityPromptBlock}
+    When photoQuality is "good", analyze and evaluate:
+    1. Moisture barrier health (hydration, TEWL, flaking, tight/dry patches).
+    2. Acne/congestion (comedones, whiteheads, blackheads, active breakouts, pore congestion).
+    3. Redness/sensitivity (inflammation, irritation, flushing, sensitive zones).
+    4. Sebum/oiliness balance (T-zone shine vs matte/balanced finish).
 
-    Provide:
-    - "summary": A detailed, clinical-grade synthesis (3-4 sentences) outlining the main observations, skin type classification, and overall condition. Keep the tone professional, authoritative, yet warm and encouraging.
-    - "concerns": A list of 2-4 highly specific observed concerns (e.g., "Mild redness around the nasal folds", "Congestion on the forehead", "Dehydrated cheeks").
-    - "routineAdjustments": A list of 3 specific, actionable product adjustments or active ingredient recommendations (e.g., "Introduce a 2% Salicylic Acid (BHA) toner 2 nights a week to clear forehead comedones", "Apply a ceramide-rich barrier repair cream in your PM routine to soothe cheek redness", "Use a daily broad-spectrum SPF 50 sunscreen to prevent UV-induced redness"). Specify the active ingredients, concentration if applicable, and recommended application time (AM/PM).
-    - "agentWelcomeMessage": A warm, personalized introduction from "Mirha", your virtual skincare consultant, summarizing the key finding and inviting the user to ask questions (e.g., "Hi! I'm Mirha, your skincare guide. I've finished analyzing your scan and noticed some mild redness around the cheeks along with forehead congestion. Would you like me to help you design a daily routine with Ceramides and BHA to address these areas?").
+    Scoring Rubric (0 to 100 where HIGHER = BETTER/HEALTHIER):
+    - 85-100: Excellent (balanced, calm, strong barrier).
+    - 70-84: Good (minor localized concerns).
+    - 50-69: Moderate (visible congestion, dehydration, redness, or excess oil).
+    - 0-49: Needs Care (active inflammation, barrier compromise, or heavy congestion).
 
-    Return ONLY a JSON object with this exact structure:
+    Return ONLY valid JSON with this exact structure (no markdown fences):
     {
-      "barrierScore": 85,
-      "acneScore": 90,
-      "rednessScore": 95,
-      "oilinessScore": 80,
-      "summary": "Your skin displays...",
-      "concerns": ["Concern 1", "Concern 2"],
-      "routineAdjustments": ["Adjustment 1", "Adjustment 2"],
-      "agentWelcomeMessage": "Greeting message..."
+      "photoQuality": "good",
+      "photoQualityNote": "Clear natural lighting and framing.",
+      "skinTypeLabel": "Combination · Slightly Dehydrated",
+      "headline": "Short 8-12 word plain-English verdict",
+      "barrierScore": 82,
+      "acneScore": 76,
+      "rednessScore": 88,
+      "oilinessScore": 72,
+      "summary": "3-4 concise, encouraging sentences combining visual findings with climate/water context when provided. No medical diagnoses.",
+      "concerns": ["Specific observed concern 1", "Specific observed concern 2"],
+      "routineAdjustments": ["Specific active + concentration + AM/PM timing"],
+      "amPlan": ["Step 1: Gentle cleanse...", "Step 2: Treat...", "Step 3: Protect with SPF 50..."],
+      "pmPlan": ["Step 1: Cleanse...", "Step 2: Repair...", "Step 3: Seal..."],
+      "agentWelcomeMessage": "Warm 1-2 sentence greeting from Mirha summarizing the top takeaway."
     }
     `;
 
@@ -214,18 +343,86 @@ export async function POST(req: Request) {
       throw primaryErr;
     }
     const cleanText = responseText.replace(/```json|```/g, "").trim();
-    
-    let analysisData;
+
+    let analysisData: any;
     try {
-      analysisData = JSON.parse(cleanText);
-    } catch (parseErr) {
+      const jsonStart = cleanText.indexOf("{");
+      const jsonEnd = cleanText.lastIndexOf("}");
+      const jsonSlice = jsonStart >= 0 && jsonEnd > jsonStart ? cleanText.slice(jsonStart, jsonEnd + 1) : cleanText;
+      analysisData = JSON.parse(jsonSlice);
+    } catch {
       console.error("Gemini failed to return valid JSON. Raw response:", responseText);
       return NextResponse.json({ error: "Failed to parse skin analysis report" }, { status: 500 });
     }
 
-    // Record the free weekly scan rate limit usage in Redis (7-day TTL)
-    await redisCache.set(ipScanKey, "1", { ex: SEVEN_DAYS_SECS });
-    await redisCache.set(userScanKey, "1", { ex: SEVEN_DAYS_SECS });
+    // Photo quality guardrail — do NOT consume weekly scan slot on bad/non-face photos
+    const validQualityValues = new Set(["good", "no_face", "dim_lighting", "blurry_or_filtered"]);
+    const photoQuality = validQualityValues.has(analysisData?.photoQuality)
+      ? analysisData.photoQuality
+      : "good";
+    if (photoQuality !== "good") {
+      const defaultNotes: Record<string, string> = {
+        no_face: "We couldn't detect a clear face in this photo. Please upload a straight-on selfie.",
+        dim_lighting: "Lighting is too dim to score redness and barrier texture accurately. Face a window and try again.",
+        blurry_or_filtered: "This photo looks blurry or heavily filtered. Use a sharp, filter-free selfie for an accurate read.",
+      };
+      return NextResponse.json(
+        {
+          photoQualityIssue: true,
+          photoQuality,
+          error: analysisData?.photoQualityNote || defaultNotes[photoQuality],
+          message:
+            (analysisData?.photoQualityNote || defaultNotes[photoQuality]) +
+            " Your free weekly scan slot was NOT used.",
+        },
+        { status: 422 }
+      );
+    }
+
+    // Normalize scores & arrays
+    analysisData.barrierScore = clampScore(analysisData.barrierScore, 70);
+    analysisData.acneScore = clampScore(analysisData.acneScore, 70);
+    analysisData.rednessScore = clampScore(analysisData.rednessScore, 70);
+    analysisData.oilinessScore = clampScore(analysisData.oilinessScore, 70);
+    analysisData.concerns = Array.isArray(analysisData.concerns) ? analysisData.concerns.slice(0, 5) : [];
+    analysisData.routineAdjustments = Array.isArray(analysisData.routineAdjustments) ? analysisData.routineAdjustments.slice(0, 4) : [];
+    analysisData.amPlan = Array.isArray(analysisData.amPlan) ? analysisData.amPlan.slice(0, 4) : [];
+    analysisData.pmPlan = Array.isArray(analysisData.pmPlan) ? analysisData.pmPlan.slice(0, 4) : [];
+    if (climateContext) {
+      analysisData.climateContext = climateContext;
+    }
+
+    const deltas = previousScan
+      ? {
+          barrier: analysisData.barrierScore - previousScan.barrierScore,
+          acne: analysisData.acneScore - previousScan.acneScore,
+          redness: analysisData.rednessScore - previousScan.rednessScore,
+          oiliness: analysisData.oilinessScore - previousScan.oilinessScore,
+        }
+      : null;
+
+    if (deltas) {
+      analysisData.deltas = deltas;
+      analysisData.previousScanDate = previousScan?.createdAt.toISOString() || null;
+    }
+
+    // Detect any overlap with the user's saved Sensitivity Profile / Avoid list
+    const fullAdviceText = [
+      ...(analysisData.routineAdjustments || []),
+      ...(analysisData.amPlan || []),
+      ...(analysisData.pmPlan || []),
+    ]
+      .join(" ")
+      .toLowerCase();
+    const flaggedSensitivities = userBlacklist.filter((item) =>
+      fullAdviceText.includes(item.toLowerCase())
+    );
+
+    // Record the free weekly scan rate limit usage in Redis (7-day TTL) ONLY for non-admins after valid scan
+    if (!user?.isAdmin) {
+      await redisCache.set(ipScanKey, "1", { ex: SEVEN_DAYS_SECS });
+      await redisCache.set(userScanKey, "1", { ex: SEVEN_DAYS_SECS });
+    }
 
     // 5. Query products that match the AI's actual ingredient recommendations
     // Extract keywords from routineAdjustments text so products align with
@@ -293,7 +490,7 @@ export async function POST(req: Request) {
     let recommendedProducts = await prisma.product.findMany({
       where: { OR: orConditions },
       orderBy: { rating: "desc" },
-      take: 3,
+      take: 10,
       select: {
         asin: true,
         name: true,
@@ -304,16 +501,31 @@ export async function POST(req: Request) {
         reviewUrl: true,
         rating: true,
         category: true,
+        ingredients: true,
       },
     });
 
-    if (recommendedProducts.length < 3) {
-      // Ordered fallback: highest-rated products not already in results
+    // Exclude products containing ingredients from user's saved Sensitivity Profile
+    if (userBlacklist.length > 0) {
+      const lowerAvoid = userBlacklist.map((b) => b.toLowerCase());
+      recommendedProducts = recommendedProducts.filter((p) => {
+        const hay = `${p.name} ${p.ingredients || ""}`.toLowerCase();
+        return !lowerAvoid.some((avoid) => hay.includes(avoid));
+      });
+    }
+    if (isNonIndiaCity) {
+      const GLOBAL_BRAND_RE = /^(cerave|la roche|bioderma|cetaphil|the ordinary|skin1004|beauty of joseon|cosrx|eucerin|vichy|neutrogena|isdin)/i;
+      recommendedProducts = recommendedProducts.filter((p) => GLOBAL_BRAND_RE.test(p.brand));
+    }
+    recommendedProducts = recommendedProducts.slice(0, 3);
+
+    if (!isNonIndiaCity && recommendedProducts.length < 3) {
+      // Ordered fallback: highest-rated products not already in results (still respecting blacklist)
       const existingAsins = new Set(recommendedProducts.map((p) => p.asin));
-      const fallbackProducts = await prisma.product.findMany({
+      let fallbackProducts = await prisma.product.findMany({
         where: { asin: { notIn: Array.from(existingAsins) } },
         orderBy: { rating: "desc" },
-        take: 3 - recommendedProducts.length,
+        take: 10,
         select: {
           asin: true,
           name: true,
@@ -324,10 +536,28 @@ export async function POST(req: Request) {
           reviewUrl: true,
           rating: true,
           category: true,
+          ingredients: true,
         },
       });
-      recommendedProducts = [...recommendedProducts, ...fallbackProducts];
+      if (userBlacklist.length > 0) {
+        const lowerAvoid = userBlacklist.map((b) => b.toLowerCase());
+        fallbackProducts = fallbackProducts.filter((p) => {
+          const hay = `${p.name} ${p.ingredients || ""}`.toLowerCase();
+          return !lowerAvoid.some((avoid) => hay.includes(avoid));
+        });
+      }
+      recommendedProducts = [
+        ...recommendedProducts,
+        ...fallbackProducts.slice(0, 3 - recommendedProducts.length),
+      ];
     }
+
+    // Strip internal ingredients field from API response if not needed
+    const safeRecommendedProducts = recommendedProducts.map(({ ingredients: _ing, ...rest }) => rest);
+
+    // Persist matched products & sensitivity flags inside detailedJson so history & Back button keep them
+    analysisData.recommendedProducts = safeRecommendedProducts;
+    analysisData.flaggedSensitivities = flaggedSensitivities;
 
     // Save to Database if user exists
     let savedAnalysis = null;
@@ -365,9 +595,21 @@ export async function POST(req: Request) {
         detailedJson: analysisData,
         createdAt: new Date().toISOString(),
       },
-      recommendedProducts,
+      recommendedProducts: safeRecommendedProducts,
+      climateContext,
+      previousScores: previousScan
+        ? {
+            barrierScore: previousScan.barrierScore,
+            acneScore: previousScan.acneScore,
+            rednessScore: previousScan.rednessScore,
+            oilinessScore: previousScan.oilinessScore,
+            createdAt: previousScan.createdAt.toISOString(),
+          }
+        : null,
+      deltas,
+      flaggedSensitivities,
       isGuest: !user,
-      freeScanUsedToday: true,
+      freeScanUsedToday: !user?.isAdmin,
     });
   } catch (error: any) {
     console.error("AI Analysis API Error:", error);

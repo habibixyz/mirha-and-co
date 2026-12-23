@@ -239,15 +239,19 @@ export async function SeoBlogPost({
 
   const hasInlinePicks = sections.some(s => s.sectionAsins && s.sectionAsins.length > 0);
   const showFallbackPicks = !hasInlinePicks && asins && asins.length > 0;
-  const FOREIGN_TAGS = new Set(["us", "usa", "uk", "ca", "au", "canada", "australia", "europe", "north america", "global"]);
+  const hasAnyAsins = hasInlinePicks || (asins && asins.length > 0);
+  const FOREIGN_TAGS = new Set([
+    "us", "usa", "uk", "ca", "au", "canada", "australia", "europe", "north america", "global",
+    "dubai", "uae", "saudi", "saudi arabia", "riyadh", "gcc", "middle east",
+  ]);
   const hasIndiaTag = (tags || []).some((t) => t.trim().toLowerCase() === "india");
   const hasForeignTag = (tags || []).some((t) => FOREIGN_TAGS.has(t.trim().toLowerCase()));
   const isForeignTargetedPost =
     !hasIndiaTag &&
     (hasForeignTag ||
-      /\b(us|uk|canada|australia|north america|europe|nyc|london|toronto|sydney)\b/i.test(title) ||
-      /-(us|uk|ca|au|canada|australia|global)\b/i.test(slug || ""));
-  const showAmazonAffiliatePicks = currency === "INR" && !isForeignTargetedPost;
+      /\b(us|uk|canada|australia|north america|europe|nyc|london|toronto|sydney|dubai|uae|saudi|riyadh|gcc|middle east|gulf)\b/i.test(title) ||
+      /-(us|uk|ca|au|canada|australia|global|dubai|saudi|uae|gcc)\b/i.test(slug || ""));
+  const showAmazonAffiliatePicks = Boolean(hasAnyAsins && currency === "INR" && !isForeignTargetedPost);
 
   const postUrl = slug ? `https://www.mirhaandco.com/blog/${slug}` : "https://www.mirhaandco.com/blog";
 
@@ -927,6 +931,9 @@ export async function SeoBlogPost({
         html.dark .post-section p, .dark .post-section p,
         html.dark .post-section li, .dark .post-section li {
           color: #c8c2ba !important;
+        }
+        html.dark .post-section em, .dark .post-section em {
+          color: #e2dcd5 !important;
         }
         html.dark .post-section blockquote, .dark .post-section blockquote {
           background: #181615 !important;

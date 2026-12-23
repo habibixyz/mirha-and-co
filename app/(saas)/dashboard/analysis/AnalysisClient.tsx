@@ -22,6 +22,12 @@ interface AnalysisReport {
  concerns: string[];
  routineAdjustments: string[];
  agentWelcomeMessage: string;
+ recommendedProducts?: {
+   asin: string;
+   name: string;
+   brand: string;
+   imageUrl?: string | null;
+ }[];
 }
 
 interface PastAnalysis {
@@ -118,7 +124,8 @@ function parseReportSafely(json: any, fallbackScores?: { barrier?: number; acne?
     summary: parsed?.summary || "Clinical skin analysis complete.",
     concerns: Array.isArray(parsed?.concerns) ? parsed.concerns : (parsed?.concerns ? [String(parsed.concerns)] : []),
     routineAdjustments: Array.isArray(parsed?.routineAdjustments) ? parsed.routineAdjustments : (parsed?.routineAdjustments ? [String(parsed.routineAdjustments)] : []),
-    agentWelcomeMessage: parsed?.agentWelcomeMessage || "Consultation for this skin analysis is active. Feel free to ask any questions!"
+    agentWelcomeMessage: parsed?.agentWelcomeMessage || "Consultation for this skin analysis is active. Feel free to ask any questions!",
+    recommendedProducts: Array.isArray(parsed?.recommendedProducts) ? parsed.recommendedProducts : [],
   };
 }
 
@@ -958,6 +965,58 @@ export function AnalysisClient({
  ))}
  </div>
  </div>
+
+ {Array.isArray(report.recommendedProducts) && report.recommendedProducts.length > 0 && (
+ <div style={{ marginTop: "1.5rem", borderTop: "1px solid var(--rule)", paddingTop: "1.25rem" }}>
+ <h3 style={{ fontSize: "0.95rem", fontWeight: 700, margin: "0 0 0.85rem", color: "var(--ink)" }}>
+ Recommended Products from This Scan
+ </h3>
+ <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "0.65rem" }}>
+ {report.recommendedProducts.map((prod) => (
+ <a
+ key={prod.asin}
+ href={`/product/${prod.asin}`}
+ style={{
+ display: "flex",
+ alignItems: "center",
+ gap: "0.65rem",
+ padding: "0.55rem 0.7rem",
+ borderRadius: "10px",
+ border: "1px solid var(--rule)",
+ background: "var(--sand)",
+ textDecoration: "none",
+ color: "var(--ink)",
+ minWidth: 0,
+ }}
+ >
+ {prod.imageUrl && (
+ <img
+ src={prod.imageUrl}
+ alt={prod.name}
+ style={{
+ width: "44px",
+ height: "44px",
+ objectFit: "contain",
+ background: "#fff",
+ borderRadius: "6px",
+ padding: "3px",
+ flexShrink: 0,
+ }}
+ />
+ )}
+ <div style={{ minWidth: 0, flex: 1 }}>
+ <div style={{ fontSize: "0.68rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--rose)" }}>
+ {prod.brand}
+ </div>
+ <div style={{ fontSize: "0.82rem", fontWeight: 600, lineHeight: 1.25, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+ {prod.name}
+ </div>
+ </div>
+ </a>
+ ))}
+ </div>
+ </div>
+ )}
 
  <div style={{ marginTop: "2rem" }}>
  <button

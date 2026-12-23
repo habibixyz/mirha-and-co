@@ -134,7 +134,7 @@ export default function B2BPage() {
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6b625a] dark:text-[#aba49d]">
               <Zap size={14} className="text-[#fc2779]" /> Free Sandbox
             </div>
-            <div className="mt-2 font-serif text-3xl">₹0</div>
+            <div className="mt-2 font-serif text-3xl">$0</div>
             <p className="mt-2 text-xs leading-relaxed text-[#6b625a] dark:text-[#aba49d]">
               Test the widget and JSON API immediately using <code className="font-semibold">b2b_trial_key</code>.
             </p>
@@ -149,14 +149,14 @@ export default function B2BPage() {
               <ShieldCheck size={14} /> Brand Pilot
             </div>
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="font-serif text-3xl">₹4,999</span>
+              <span className="font-serif text-3xl">$59</span>
               <span className="text-xs text-[#8c8179] dark:text-[#aba49d]">/ month</span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[#6b625a] dark:text-[#aba49d]">
               Custom-mapped to your brand&apos;s SKUs, domain-locked API key, and light/dark theme matching.
             </p>
             <CollabEmailButton
-              subject="Start B2B Widget Pilot (₹4,999/mo) — Mirha & Co."
+              subject="Start B2B Widget Pilot ($59/mo) — Mirha & Co."
               label="Start Pilot via Email →"
               className="mt-5 block rounded-xl bg-[#fc2779] py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white transition hover:opacity-90"
             />

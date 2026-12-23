@@ -888,6 +888,7 @@ const mappedHighIntent = HIGH_INTENT_POSTS.map(p => ({
 export const POSTS: Post[] = [
   // Global US/UK/CA/AU & High Intent Series (Placed at absolute top per workspace rule 5)
   ...mappedHighIntent.filter(p => [
+    "dubai-saudi-skincare-paradox-desalinated-water-clinical-boom",
     "conscious-chemist-vs-minimalist-india",
     "christmas-holiday-party-skincare-guide-india-global",
     "chelating-shampoos-hard-water-hair-us-uk-canada-australia",

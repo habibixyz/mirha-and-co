@@ -444,8 +444,8 @@ export function getLocalizedPrices(text: string, targetCurrency: Currency): stri
     return `${config.symbol}${rounded.toLocaleString(config.locale)}`;
   };
 
-  // Replace ranges like $30-50 or $200–400 (hyphen or en-dash)
-  let result = text.replace(/\$([0-9,]+)\s*[-–]\s*([0-9,]+)/g, (match, minStr, maxStr) => {
+  // Replace ranges like $30-50 or $200–400 (hyphen or en-dash), skipping macro stats like $7-8 billion
+  let result = text.replace(/\$([0-9,]+)\s*[-–]\s*([0-9,]+)(?!\s*(?:million|billion|trillion|bn|mn|[kmb])\b)/gi, (match, minStr, maxStr) => {
     const min = parseInt(minStr.replace(/,/g, ""), 10);
     const max = parseInt(maxStr.replace(/,/g, ""), 10);
     if (isNaN(min) || isNaN(max)) return match;
@@ -462,10 +462,10 @@ export function getLocalizedPrices(text: string, targetCurrency: Currency): stri
     }
   });
 
-  // Replace single prices like $345, $20, $1,000 (avoid matching already-converted prices)
-  result = result.replace(/\$([0-9,]+)(?!\s*[-–]\s*[0-9,]+)/g, (match, priceStr) => {
+  // Replace single prices like $345, $20, $1,000 (skip ranges, decimals followed by macro units, and $8 Billion / $7.5 billion)
+  result = result.replace(/\$([0-9,]+(?:\.[0-9]+)?)(?![0-9.]|\s*[-–]\s*[0-9,]|\s*(?:million|billion|trillion|bn|mn|[kmb])\b)/gi, (match, priceStr) => {
     const cleanPrice = priceStr.replace(/,/g, "");
-    const val = parseInt(cleanPrice, 10);
+    const val = parseFloat(cleanPrice);
     if (isNaN(val)) return match;
     return convertValue(val);
   });
