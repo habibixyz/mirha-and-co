@@ -50,7 +50,7 @@ export const HIGH_INTENT_POSTS: HighIntentPost[] = [
       {
         title: "2. Same Factory, 5x Price Tag",
         body: [
-          "Two serums sitting on opposite shelves—one affordable everyday bottle, one luxury minimalist jar—are frequently made by the **exact same third-party contract manufacturer** using nearly identical base formulas.",
+          "Two serums sitting on opposite shelves—one affordable everyday bottle, one luxury boutique jar—are frequently made by the **exact same third-party contract manufacturer** using nearly identical base formulas.",
           "Swap the scent, pour it into frosted heavy glass, shoot an editorial campaign, and the exact same chemistry suddenly carries a **5x to 10x price markup**."
         ]
       },
