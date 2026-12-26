@@ -4,7 +4,6 @@ import Image from "next/image";
 import { POSTS, getRelevantImage } from "@/lib/posts";
 import MoleculeWrapper from "@/components/MoleculeWrapper";
 import BlogSearchClient from "./BlogSearchClient";
-import RegionalGuidesSelector from "@/components/RegionalGuidesSelector";
 import { getLocalizedContent, Currency } from "@/lib/globalization";
 import { prisma } from "@/lib/prisma";
 
@@ -1027,20 +1026,20 @@ export default async function BlogIndex() {
  Climate-Specific Skincare by Region
  </h2 >
  
- <RegionalGuidesSelector currency={currency} />
+ {/* Replaced templated city selector with curated regional guides */}
 
  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "1.5rem" }}>
   {[
-    { cityName: "Mumbai", citySlug: "mumbai", concernName: "Oily Skin", concernSlug: "oily-skin" },
-    { cityName: "Delhi", citySlug: "delhi", concernName: "Dry Skin", concernSlug: "dry-skin" },
-    { cityName: "London", citySlug: "london", concernName: "Dry Skin", concernSlug: "dry-skin" },
-    { cityName: "New York", citySlug: "new-york", concernName: "Oily Skin", concernSlug: "oily-skin" },
-    { cityName: "Toronto", citySlug: "toronto", concernName: "Dry Skin", concernSlug: "dry-skin" },
-    { cityName: "Sydney", citySlug: "sydney", concernName: "Acne", concernSlug: "acne" }
+    { region: "Dubai & Riyadh", title: "The $8 Billion Gulf Skincare Paradox: Why Luxury Routines Fail in Dubai & Riyadh", slug: "dubai-saudi-skincare-paradox-desalinated-water-clinical-boom" },
+    { region: "Global Cities", title: "London vs New York vs Mumbai vs Bangkok vs Dubai: Which City Ages Skin Fastest?", slug: "city-skin-aging-comparison" },
+    { region: "US, UK & Canada", title: "Winter & Indoor Heating Skin Barrier Repair Guide", slug: "winter-indoor-heating-skin-barrier-repair-us-uk-canada" },
+    { region: "Indian Metros", title: "Hard Water & Hair Loss in Indian Cities: The Real Fix", slug: "hard-water-hair-loss-india" },
+    { region: "Indoor AC", title: "AC Face: Why Air Conditioning Quietly Dehydrates Your Skin", slug: "ac-face-air-conditioning-dehydration-fix" },
+    { region: "Label Audit", title: "8 Beauty Industry Secrets Brands Don't Print on the Bottle", slug: "8-beauty-industry-secrets-brands-dont-print" }
   ].map((guide) => (
- <a 
- key={guide.citySlug+"-"+guide.concernSlug} 
- href={"/blog/best-moisturizer-for-"+guide.concernSlug+"-in-"+guide.citySlug}
+ <Link 
+ key={guide.slug} 
+ href={`/blog/${guide.slug}`}
  style={{
  display: "flex",
  flexDirection: "column",
@@ -1057,16 +1056,16 @@ export default async function BlogIndex() {
  >
  <div>
  <span style={{ fontSize: "0.58rem", color: "#a27b5c", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em" }}>
- {guide.cityName}
+ {guide.region}
  </span>
  <h4 style={{ fontFamily: "var(--font-playfair), serif", fontSize: "1.1rem", margin: "0.5rem 0 1rem", color: "var(--dash-ink, #1a1714)", fontWeight: 400, lineHeight: 1.35 }}>
- Best Moisturizer for {guide.concernName} in {guide.cityName}
+ {guide.title}
  </h4>
  </div>
  <span style={{ fontSize: "0.72rem", color: "#fc2779", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>
  Read Guide &rarr;
  </span>
- </a>
+ </Link>
  ))}
  </div>
  </section>

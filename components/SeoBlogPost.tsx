@@ -1107,7 +1107,7 @@ export async function SeoBlogPost({
           <h1>{localizeContent(title)}</h1>
           <p className="post-description">{localizeContent(description)}</p>
           <div className="post-meta">
-            Updated {date} &nbsp;·&nbsp; {readTime} read{views ? ` · ${views.toLocaleString()} reads` : ""}{showAmazonAffiliatePicks ? <> &nbsp;·&nbsp; Affiliate links disclosed</> : null}
+            By <Link href="/about" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "3px" }}>Tanvir Khan</Link> &nbsp;·&nbsp; Updated {date} &nbsp;·&nbsp; {readTime} read{views ? ` · ${views.toLocaleString()} reads` : ""}{showAmazonAffiliatePicks ? <> &nbsp;·&nbsp; Affiliate links disclosed</> : null}
           </div>
           <hr className="hero-meta-sep" />
         </header>
